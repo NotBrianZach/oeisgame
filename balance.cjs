@@ -1,42 +1,69 @@
-const fs=require("node:fs")
-eval(fs.readFileSync("dist/engine.js","utf8")+`
-for(let mode=0;mode<3;mode++){
- let wins=0,turns=0,loss=0
- for(let seed=1;seed<=150;seed++){
-  let z=seed
+// Reproducible policy comparisons, never a prediction of human win rates.
+// node balance.cjs [runs per policy] [mode, ...]  (ENGINE can point at a baseline)
+const fs=require('node:fs')
+const runs=Number(process.argv[2]||60),modes=process.argv.length>3?process.argv.slice(3):['normal','hard']
+eval(fs.readFileSync(process.env.ENGINE||'dist/engine.js','utf8')+`
+for(const mode of modes)for(const policy of ['strike','guard','adapt']){
+ let losses=Array(7).fill(0),turns=losses.slice(),visits=losses.slice(),damage=losses.slice(),wins=0,one=0,casts=0,linksMade=0,escape=0
+ let bossesFaced={}
+ for(let seed=1;seed<=runs;seed++){
+  let z=(seed*2654435761)%2147483647
   Math.random=()=>((z=z*16807%2147483647)/2147483647)
-  newGame(false,'',mode,7)
+  meta={wins:0,best:0,known:[],sound:false}
+  newGame(mode==='hard','',(seed-1)%3,7,mode)
   let s=state
-  function score(m){return m?m.dmg+1.5*Math.min(m.block,Math.max(0,intent()-s.block))+(m.dmg>=s.life+s.armor?100:0):0}
   while(s.mode==='battle'){
-   turns++
+   let i=s.floor-1
+   if(s.turn===1)visits[i]++
+   turns[i]++
+   if(s.turn>50)throw Error('Stalled run')
    while(s.casts&&s.mode==='battle'){
-    let pick=options().sort((a,b)=>score(b)-score(a))[0]
-    if(!indexed()&&!s.focusUsed){
-     let trial
-     for(let mask=3;mask<1<<s.hand.length;mask++){
-      let cards=visibleHand().filter((_,i)=>mask>>i&1)
-      for(let [i] of matches(cards.map(c=>c.v)))if(!s.patterns.includes(i)){
-       s.focus=i
-       let m=match(cards)
-       if(score(m)>score(pick)){pick=m;trial=i}
-      }
-     }
-     s.focus=trial
+    let attack=intent()
+    function score(m){
+     let f=m.fx
+     if(m.loss>=s.life)return 999
+     let value=m.loss+(policy==='strike'?0:1.2*Math.min(m.block,Math.max(0,attack-s.block)))
+     if(policy==='adapt')value+= (m.counter?4:0)+(f.draw||0)*1.1+(f.weak||0)+(f.burn||0)*1.8+(f.echo||0)*.7+(f.bank||0)*.55+(f.heal||0)*2+(f.reflect||0)*.6
+     return value
     }
-    if(!pick)break
-    cast(pick.ids)
+    let opts=options()
+    if(policy==='adapt'){
+     let a=visibleHand()
+     if(indexed()){
+      s.indexMode=false
+      opts.push(...options().map(m=>({...m,plain:true})))
+      s.indexMode=true
+     }
+     if(s.charges)for(let n of [3,4])if(a.length>=n)opts.push(...transformChoices(a.slice(0,n)))
+    }
+    let pick=opts.sort((a,b)=>score(b)-score(a))[0]
+    if(!pick){
+     if(policy==='adapt'&&s.redraw&&s.hand.length>=2){redraw([]);continue}
+     break
+    }
+    if(pick.plain)s.indexMode=false
+    if(!cast(pick.ids,pick.trans))throw Error('Invalid move')
+    casts++
    }
-   if(s.mode==='battle')loss+=endTurn()
-   if(s.mode==='reward'){
-    reward(mode===2?1:0)
-    if(s.hp<s.max-6)buy('rest')
-    if(s.gold>=32)buy('shop')
-    onward(0)
+   if(s.mode==='battle')damage[i]+=endTurn()
+   if(s.mode==='reward'||s.mode==='won'){
+    if(s.turn===1)one++
+    if(s.mode==='reward'){
+     reward(0)
+     if(process.env.TALENTS&&typeof skillOptions==='function'&&skillOptions().length)studyPath(skillOptions()[seed%2])
+     if(s.event!=null&&typeof roadside==='function')roadside(-1)
+     if(s.hp<=s.max-8)buy('rest')
+     if(s.gold>=32)buy('shop')
+     onward(0)
+    }
    }
   }
   if(s.mode==='won')wins++
+  else losses[s.floor-1]++
+  if(s.floor===7){let b=bossesFaced[s.foe]??=[0,0];b[0]+=+(s.mode==='won');b[1]++}
+  linksMade+=s.links.length
  }
- console.log({mode,wins,turns:turns/150,loss:loss/150})
+ const means=xs=>xs.map((x,i)=>+(x/(visits[i]||1)).toFixed(1))
+ console.log(JSON.stringify({mode,policy,runs,wins,losses,meanTurns:means(turns),meanLoss:means(damage),oneTurn:one,bossesFaced,linksPerRun:+(linksMade/runs).toFixed(1)}))
 }
 `)

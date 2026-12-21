@@ -35,7 +35,7 @@ for(let i=1;i<=6;i++){
  s.life=0;win();reward(1)
  if(i%2===0){
   let id=s.event;assert.equal(id,i/2-1)
-  roadside(lessonsOfRoad[id][3])
+  roadside(currentTrial()[3])
   assert(has(lessonsOfRoad[id][5]))
   let old=JSON.stringify(s);roadside(-1);assert.equal(JSON.stringify(s),old)
  }

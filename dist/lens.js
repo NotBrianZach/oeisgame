@@ -26,6 +26,7 @@ function lensBar(){
  let title=list.length?(fx?list.map(k=>abilities[k][0]).join(' + '):'3+ cards · '+abilities[list[0]][0]):'Number spells'
  if(m?.link>=0){title='✦ '+linkTitle(m.link);description=linkPay(m.link)+' · Why?'}
  else if(m?.notes.length){title=m.notes[0];description=fx||description}
+ if(m?.fatigue||m?.tiredBlock){title='Repeat · −'+m.fatigue+' damage, −'+m.tiredBlock+' block';description='Switch primary spell to avoid this.'}
  return `<section class="lensbar">
  <div class="toggle">${btn('plain','Numbers',on?'':'on')}${btn('index',s.indexSpent?'Index used':'Index',on?'on':'','',!indexAvailable())}</div>
  <div class="dial">${btn('lenses',icon('book')+'<strong>'+(on?seqs[i][0]:s.indexSpent?'Spellbook':'Choose sequence')+'</strong><span>⌄</span>','picklens','Choose sequence')}

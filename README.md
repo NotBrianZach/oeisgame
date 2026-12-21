@@ -16,7 +16,7 @@ Visit [localhost:8000](http://localhost:8000/). The game runs entirely in the br
 
 ## First expedition
 
-1. Pick the **Analyst** and select the first four cards in the normal opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
+1. Pick the **Analyst** and select the first four cards in your first Expedition opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
 2. Open **Transform** and choose **Differences**. The gaps are 3, 5 and 7. Play them as Primes to pierce armor or as Odds to draw cards.
 3. Tap the enemy pattern for its counter. Switch to **Numbers** to play the ranks printed in the corners.
 4. Open the **Atlas** to explore connections between sequences. The **Codex** contains worked examples, practice questions and links to the [On-Line Encyclopedia of Integer Sequences](https://oeis.org/).
@@ -31,11 +31,27 @@ Visit [localhost:8000](http://localhost:8000/). The game runs entirely in the br
 | E | End turn |
 | Esc | Clear selection or dismiss a dialog |
 
+## Difficulty and progression
+
+| Mode | HP | Goals | Market rest |
+| --- | ---: | --- | ---: |
+| Study | 56 | Optional on every floor, with two redraws per turn | 12 HP |
+| Expedition | 44 | Practice on floors 1–3, then two turns per goal | 12 HP |
+| Expert | 44 | Two turns per goal from floor 2. Repeating a primary spell costs up to 4 damage and 4 block | 8 HP |
+| Master | 40 | One turn per goal from floor 2. Repeats cost up to 6 damage and 6 block | 6 HP |
+
+The first regular path introduces three-term casts, enemy counters, transformations and Atlas links in order. Tap a goal for a worked hint. The first goal you solve in each battle earns 4 gold. On a deadline, the attack preview includes the penalty. Select cards to see how much HP you would lose if you cast them and ended your turn.
+
+After floors 2 and 4, choose a specialization for the rest of the climb. An Analyst can take Cascade for switching transformations, then Synthesis for activating Atlas links. The three roadside trials vary between runs. Their explanations show the steps behind the answer.
+
+After a win, the opening hand shuffles and the first four regular paths favor skills you have practiced less. Study keeps the guided opening. Open the **Field journal** from the route or settings to see your practice log and records. Older saves keep their original rules until you start a new run.
+
 ## Development
 
 The files in `dist/` are the editable source and the complete static game. No build step or dependency installation is required.
 
 - `engine.js` implements the sequences, matching, transformations, enemy rules and campaign.
+- `journey.js` renders the difficulty picker, goals, forecast, specializations and journal.
 - `game.js`, `lens.js` and `encounters.js` render battles, card controls and enemy counters.
 - `atlas.js`, `lessons.js` and `study.js` handle the discovery graph, character selection and math lessons.
 - `style.css`, `icons.js` and the PNG sprite sheets and backgrounds provide the artwork and layout.
@@ -43,10 +59,16 @@ The files in `dist/` are the editable source and the complete static game. No bu
 Run the checks from the repository root with Node.js (tested on Node 24).
 
 ```sh
-node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs
+node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs
 ```
 
-Use `node balance.cjs` for seven-floor balance simulations and `node sim.cjs` for the earlier five-floor route.
+Run a reproducible comparison with 75 seeds for each policy and mode.
+
+```sh
+TALENTS=1 node balance.cjs 75 study normal hard master
+```
+
+The three policies prioritize immediate damage, balance damage with block, or also consider counters, effects and transformations. Each takes the regular path, rests at trials and picks relic rewards. Specialization choices alternate by seed. The output tracks wins, deaths, turns, damage per visited floor and boss results. These are simulated policies with limited choices, so human win rates may differ. Omit `TALENTS` to measure the effect of skipping upgrades. Use `node sim.cjs` for the earlier five-floor route.
 
 ## History
 

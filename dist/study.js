@@ -92,7 +92,7 @@ function why(){
  let main=m?'<div class="total"><b>Cast total</b>'+amounts(m)+'</div>':''
  if(m){
   let base=m.hits.map(i=>parts(i,n))
-  let rest={dmg:m.dmg+m.penalty-base.reduce((t,f)=>t+f.dmg,0),block:m.block-base.reduce((t,f)=>t+f.block,0)}
+  let rest={dmg:m.dmg+m.penalty+(m.fatigue||0)-base.reduce((t,f)=>t+f.dmg,0),block:m.block+(m.tiredBlock||0)-base.reduce((t,f)=>t+f.block,0)}
   main+='<small>Includes '+rest.dmg+' damage and '+rest.block+' block from cards, relics, abilities and other bonuses. After armor, this deals '+m.loss+' damage.</small>'
   if(indexed()){
    let bonus=indexBonus(cards)

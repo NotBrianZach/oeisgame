@@ -60,7 +60,7 @@ function runMap(){
  popup('The Last Observatory',range(finalFloor(),i=>{
   let f=s.route[i-1]||(i===finalFloor()?s.boss:null)
   return (s.stages===7&&[1,2,4,6].includes(i)?'<h3>'+zone(i)+'</h3><small>'+terrain[chapter(i)]+'</small>':'')+'<div class="line"><b>Floor '+i+'</b>'+(f?btn('profile:'+f,foes[f][0],'link'):'Fork in the road')+'<aside>'+(i<s.floor?'Cleared':i===s.floor?'Current':i===finalFloor()?icon('crown'):'')+'</aside></div>'
- }).join('')+'<p>Every victory brings a reward and a market stop. Elite fights grant an extra relic and more gold.</p>'+btn('bestiary','Bestiary · 11 foes','basic full'),'Run map')
+ }).join('')+'<p>Every victory brings a reward and a market stop. Elite fights grant an extra relic and more gold.</p>'+btn('journal','Field journal','basic full')+btn('bestiary','Bestiary · 11 foes','basic full'),'Run map')
 }
 // Try a short consecutive stretch in the enemy's own sequence or a close counter.
 // This is a preview only. It never changes the hand or spends a cast.

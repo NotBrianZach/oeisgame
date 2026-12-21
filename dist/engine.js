@@ -460,6 +460,7 @@ function finishCast(m,cards,source=[]){
   if([1,5].includes(s.foe))fx.weak=(fx.weak||0)+3
   if(s.foe===11)fx.burn=(fx.burn||0)+3
  }
+ journeyPreview(m,cards)
  m.penalty=s.foe===8&&!answer?Math.ceil(m.dmg/2):0
  m.dmg-=m.penalty
  m.loss=Math.min(s.life,Math.max(0,m.dmg-(fx.pierce||fx.shatter?0:s.armor)))
@@ -495,10 +496,183 @@ function migrate(){
  initLens(s);s.stages??=5;s.charges??=recharge(s);s.fired??=[];s.lastHits??=[]
  meta.links??=[];s.links??=[];s.weaves??=0
 }
+// Campaign rules are fixed at the start of a run. Old saves keep their original balance.
+const levels={
+ study:['Study','56 HP, two redraws, lighter attacks and optional goals.',56,.88,-2],
+ normal:['Expedition','44 HP. Practice for three floors, then face two-turn challenges.',44,1,0],
+ hard:['Expert','44 HP. Challenges start on floor 2. Repeating a spell costs 4 damage and block.',44,1.12,2],
+ master:['Master','40 HP. A new challenge every turn from floor 2. Repeats cost 6 damage and block.',40,1.19,4]
+}
+const disciplines=[
+ ['Three terms','Cast at least three terms.','Look for three neighboring ranks in Index. A three-term spell activates its special effect.',m=>m.nums.length>=3],
+ ['Counter','Meet the enemy’s pattern.','Tap the enemy pattern for a worked example. You can change the sequence or starting index before committing.',m=>m.counter],
+ ['Transform','Cast a transformation.','Open Δ Transform with no cards selected to explore your hand. Try printed ranks if you need smaller values.',m=>!!m.trans],
+ ['Link','Activate an Atlas link.','Index Squares from n = 1. Transform three adjacent squares with Differences and choose Odds. You can also play connected spells in succession.',m=>m.link>=0],
+ ['Three suits','Use a sword, shield and flame together.','Suits stay fixed in Index. Shift a rank to close a gap and use all three suits in one cast.',(m,c)=>new Set(c.map(x=>x.k)).size===3],
+ ['Two spells','Match two spells in one cast.','Try 2, 3, 5 in Numbers. It belongs to both Primes and Fibonacci. A pair of 2 and 3 works too.',m=>m.hits.length>=2],
+ ['Deep index','Cast 3+ terms, including a value of 100 or more.','Index Factorials starting at n = 5. Three adjacent ranks will usually do it.',m=>m.nums.length>=3&&m.nums.some(n=>n>=100)],
+ ['Prime sum','Make the sum of a cast prime.','Two consecutive counting numbers such as 3 and 4 total a prime. Index Counting to try another pair.',m=>prime(m.nums.reduce((x,y)=>x+y,0))],
+ ['Alter a rank','Cast a card changed by Shift or Double.','Change 1 to 2 using Shift, then match 2 and 3. Modifiers affect ranks before indexing.',(m,c)=>c.some(x=>(x.rank??x.v)!==x.base)],
+ ['Perfect square','Include a perfect square greater than 1.','Try Squares in Index. Playing 4, 9 or 16 in another sequence works as well.',m=>m.nums.some(x=>x>1&&Number.isInteger(Math.sqrt(x)))],
+ ['Change spell','Cast a different primary spell from your last one.','Check your previous spell, then switch your Index or play a different sequence in Numbers.',m=>state.lastHits.length>0&&state.lastHits[0]!==m.hits[0]],
+ ['Even sum','Cast values whose total is even.','Two odd numbers always total an even number. Use the Odds sequence or a pair of evens.',m=>m.nums.reduce((x,y)=>x+y,0)%2===0]
+]
+const pathsOfStudy=[
+ [['Sieve','If your cast totals a prime, inflict 3 burn.'],['Divisor','A common factor above 1 between the extremes grants 6 block.']],
+ [['Cascade','A change of transform type adds 6 damage, including the first transform.'],['Reserve','A Numbers cast of 3+ terms recovers a transform once per turn.']],
+ [['Rampart','A cast of 3+ terms with a perfect square banks 4 block.'],['Spikes','Every cast that grants reflection inflicts 2 burn.']],
+ [['Riposte','A counter adds 7 damage.'],['Shelter','A counter heals 2 HP once per turn.']],
+ [['Synthesis','An Atlas link adds 8 damage.'],['Momentum','An Atlas link draws 2 cards and grants a Shift.']],
+ [['Precision','A two-term cast grants 4 block.'],['Reach','A cast of 4+ terms deals 6 extra damage.']]
+]
+function startJourney(mode){
+ let s=state
+ if(!Object.hasOwn(levels,mode))mode='normal'
+ if(meta.lastBoss===s.boss)s.boss=shuffle(bosses.filter(b=>b!==s.boss))[0]
+ if(s.planning!==true)meta.lastBoss=s.boss
+ s.journey={mode,skills:[],cleared:[],misses:0,answered:0,attempts:0,log:[],runDamage:0}
+ s.max=s.hp=levels[mode][2];s.hard=mode==='hard'||mode==='master'
+ meta.records??={};meta.badges??={}
+ if(meta.wins&&mode!=='study'){
+  // Replay the skills the player has practiced least, with random tie breaks.
+  s.journey.practice=shuffle([0,1,2,3,5,7,8,9,11]).sort((a,b)=>(meta.badges[a]||0)-(meta.badges[b]||0)).slice(0,4)
+  s.journey.pending=s.journey.practice[0]
+ }
+}
+function fatigue(){
+ return state.journey?.mode==='master'?6:state.journey?.mode==='hard'?4:0
+}
+function pressure(floor=state.floor,elite=state.elite){
+ let mode=state.journey?.mode
+ if(!mode||mode==='study'||floor<(mode==='normal'?4:2))return 0
+ return (mode==='master'?6:mode==='hard'?5:4)+(elite?2:0)+(floor>=6?2:0)
+}
+function nextTask(floor,elite=false){
+ let s=state,deck=[4,5,6,7,8,9,11]
+ if(!elite&&floor<=4)return s.journey.practice?.[floor-1]??floor-1
+ if(floor===7)return 1
+ let recent=s.journey.log.slice(-2).map(x=>x.id)
+ return shuffle(deck.filter(x=>!recent.includes(x)))[0]
+}
+function advanceTask(){
+ let s=state,p=s.journey
+ if(!p)return
+ if(s.turn>1&&s.turn<=p.until)return
+ if(s.turn>1&&!p.done)p.misses++
+ let rotation=s.foe===5?[7,5,8]:s.foe===10?[10,6,8]:[5,9,11]
+ let id=s.turn===1?p.first:isBoss(s.foe)?rotation[(p.cycle-1)%rotation.length]:
+  shuffle([0,4,5,6,7,8,9,10,11].filter(x=>x!==p.id&&(x!==10||s.lastHits.length)))[0]
+ if(id===10&&!s.lastHits.length)id=8
+ p.id=id;p.cycle++;p.done=false;p.attempts++
+ let span=pressure()?(p.mode==='master'?1:2):Infinity
+ p.until=Number.isFinite(span)?s.turn+span-1:99999
+}
+function danger(){
+ let p=state.journey
+ return p&&!p.done&&state.turn===p.until?pressure():0
+}
+function journeyPreview(m,cards){
+ let s=state,p=s.journey
+ if(!p)return
+ let grant=(key,n)=>m.fx[key]=(m.fx[key]||0)+n
+ let perk=(id)=>p.skills.includes(id)
+ let note=id=>m.notes.push(pathsOfStudy[id>>1][id%2][0])
+ if(perk(0)&&disciplines[7][3](m)){grant('burn',3);note(0)}
+ if(perk(1)&&gcd(m.nums[0],m.nums.at(-1))>1){m.block+=6;note(1)}
+ if(perk(2)&&m.trans&&p.previousOp!==m.trans.op){m.dmg+=6;note(2)}
+ if(perk(3)&&!indexed()&&!m.trans&&m.nums.length>=3&&!p.restored){m.restore=1;note(3)}
+ if(perk(4)&&m.nums.length>=3&&disciplines[9][3](m)){grant('bank',4);note(4)}
+ if(perk(5)&&m.fx.reflect){grant('burn',2);note(5)}
+ if(perk(6)&&m.counter){m.dmg+=7;note(6)}
+ if(perk(7)&&m.counter&&!p.mended){grant('heal',2);note(7);m.mend=true}
+ if(perk(8)&&m.link>=0){m.dmg+=8;note(8)}
+ if(perk(9)&&m.link>=0){grant('draw',2);grant('shift',1);note(9)}
+ if(perk(10)&&m.nums.length===2){m.block+=4;note(10)}
+ if(perk(11)&&m.nums.length>=4){m.dmg+=6;note(11)}
+ m.goal=!p.done&&disciplines[p.id][3](m,cards)
+ if(m.goal)m.notes.push('✓ '+disciplines[p.id][0]+' · '+(danger()?'−'+danger()+' attack':!p.hits?'+4 gold':'Goal met'))
+ if(fatigue()&&m.hits[0]===s.lastHits[0]){
+  m.fatigue= Math.min(m.dmg,fatigue());m.tiredBlock=Math.min(m.block,fatigue())
+  m.dmg-=m.fatigue;m.block-=m.tiredBlock
+  m.notes.push('Repeated spell · −'+m.fatigue+' damage, −'+m.tiredBlock+' block')
+ }
+}
+function recordCast(m){
+ let s=state,p=s.journey
+ if(!p)return
+ if(m.trans)p.previousOp=m.trans.op
+ if(m.mend)p.mended=true
+ if(m.restore){p.restored=true;s.charges++}
+ if(m.goal){
+  p.done=true;p.answered++;p.hits++;p.cleared.push(p.id)
+  meta.badges[p.id]=(meta.badges[p.id]||0)+1
+  if(p.hits===1)s.gold+=4
+ }
+}
+function closeFloor(won){
+ let s=state,p=s.journey
+ if(!p||p.log.length>=s.floor)return
+ if(!p.done&&!won)p.misses++
+ p.log.push({id:p.first,foe:s.foe,turns:s.turn,damage:p.damage,hits:p.hits})
+ let r=meta.records[p.mode]??={best:0,wins:0,skills:0}
+ if(won){r.best=Math.max(r.best,s.floor);if(s.floor===7)r.wins++}
+ r.skills=Math.max(r.skills,new Set(p.cleared).size)
+}
+function skillOptions(){
+ let s=state,p=s.journey
+ if(!p||s.job==null||s.mode!=='road'||![2,4].includes(s.floor)||p.skills.length>=s.floor/2)return []
+ let i=2*(s.job+(s.floor===4?3:0));return [i,i+1]
+}
+function studyPath(id){if(skillOptions().includes(id))state.journey.skills.push(id)}
+function puzzle(index){
+ // Vary the numbers but keep the concept, worked answer and relic linked.
+ let [title,,,,,r]=lessonsOfRoad[index],n=2+Math.floor(Math.random()*8),v=1+Math.floor(Math.random()*6)
+ let opts,answer,why,q
+ let variant=Math.floor(Math.random()*3)
+ if(variant===1){
+  if(index===0){
+   q='What is the greatest common divisor of '+(3*n)+' and '+(5*n)+'?';answer=n;opts=[n,2*n,3*n]
+   why='Remove the shared factor '+n+' and you are left with 3 and 5, which are coprime.'
+  }else if(index===1){
+   q='A hand starts at '+v+' on a dial marked 0–6. After '+(n*7+3)+' ticks, where is it?';answer=(v+3)%7;opts=[answer,(answer+2)%7,(answer+4)%7]
+   why='Skip '+n+' whole turns of the dial. The final 3 ticks take you from '+v+' to '+answer+'.'
+  }else{
+   q='The square numbers have a constant second difference. What comes after '+range(3,k=>(n+k)**2).join(', ')+'?';answer=(n+4)**2;opts=[answer,answer-2,answer+2]
+   why='Add the next odd border of '+(2*(n+4)-1)+' to '+(n+3)**2+' to get '+answer+'.'
+  }
+ }else if(variant===2){
+  if(index===0){
+   q='Which pair has greatest common divisor '+n+'?';answer=n+' and '+2*n;opts=[answer,2*n+' and '+4*n,n+' and '+(n+1)]
+   why='The smaller value '+n+' divides both members. No larger number can divide the smaller one.'
+  }else if(index===1){
+   q='Which remainder does '+(n*7+v)+' leave when divided by 7?';answer=v;opts=[v,(v+2)%7,(v+5)%7]
+   why='Subtract '+n+' groups of 7 to leave '+v+'.'
+  }else{
+   q='Which is the next gap between successive cubes after '+[n,n+1,n+2].map(x=>(x+1)**3-x**3).join(', ')+'?'
+   answer=(n+4)**3-(n+3)**3;opts=[answer,answer-6,answer+6]
+   why='The gaps are a quadratic sequence. Their differences grow by 6 each time. The next gap is '+(n+4)+'³ − '+(n+3)+'³ = '+answer+'.'
+  }
+ }else if(index===0){
+  let k=2*n
+  q='Which value is coprime to '+k+'?';answer=k+1;opts=[k+2,k*2,answer]
+  why='Consecutive integers '+k+' and '+answer+' differ by 1, so any common divisor must divide 1. The other two choices are even.'
+ }else if(index===1){
+  q='Which value leaves remainder '+v+' when divided by 7?';answer=7*n+v;opts=[answer,answer-1,answer+1]
+  why=answer+' = 7 × '+n+' + '+v+'. Removing '+n+' whole cycles leaves '+v+'.'
+ }else{
+  let series=range(4,x=>n*x*x+v)
+  q='Find the constant second difference of '+series.join(', ')+'.';answer=n*2;opts=[n,answer,3*n]
+  why='First differences are '+[3*n,5*n,7*n].join(', ')+'. Subtract neighbors again to get '+answer+'.'
+ }
+ opts=shuffle(opts)
+ return [title,q,opts.map(String),opts.indexOf(answer),why,r]
+}
+function currentTrial(){return state.journey?.puzzle??lessonsOfRoad[state.event]}
+
 function roadside(answer){
  let s=state
  if(s.mode!=='road'||s.event==null||s.solved!=null)return
- let [,,,correct,why,relic]=lessonsOfRoad[s.event]
+ let [,,,correct,why,relic]=currentTrial()
  s.solved=answer
  if(answer===-1){heal(10);s.eventResult='You rested and recovered up to 10 HP.'}
  else if(answer===correct){
@@ -522,17 +696,22 @@ const relics={
 const starter=[ [1,0],[2,1],[3,0],[4,2],[5,1],[7,0],[8,2],[1,1],[2,0],[3,2],[4,1],[5,0],[6,1],[6,0],[7,1],[8,0],[9,2],[10,0]]
 let state,meta={wins:0,best:0,known:[],sound:true}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newGame(hard=false,boon='',job=null,stages=5){
- state={mode:'battle',boss:shuffle(bosses)[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,patterns:seqs.slice(0,8).map((_,i)=>i),relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
+function newGame(hard=false,boon='',job=null,stages=5,mode=hard?'hard':'normal',planning=false){
+ state={planning,mode:'battle',boss:shuffle(bosses)[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,patterns:seqs.slice(0,8).map((_,i)=>i),relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
  if(stages===7||job!=null){
   state.stages=stages;migrate()
  }
+ if(stages===7)startJourney(mode)
  battle(1)
  if(job!=null)adventurer(job)
 }
 const has=id=>state.relics.includes(id)
 const cap=()=>has('loop')?3:2
 function health(f,floor=state.floor,elite=false){
+ if(state.journey){
+  let base=isBoss(f)?({5:196,10:184,11:199})[f]:[0,44,73,88,105,123,140][floor]+(floor===1?0:foes[f][1]-56)
+  return Math.ceil(base*levels[state.journey.mode][3]*(elite?1.16:1))
+ }
  if(state.stages===7){
   let base=foes[f][1]+(isBoss(f)?66:Math.max(0,floor-2)*14)
   return Math.ceil(base*(floor===1?1:1.17)*(elite?1.2:1)*(state.hard?1.18:1))
@@ -543,13 +722,30 @@ function battle(f,elite=false){
  initLens(s)
  for(let k of ['weak','reflect','burn','bank','prior','extra','echo','guard'])s[k]=0
  s.projected=null;s.lastHits=[];s.fired=[];s.charges=recharge(s);s.step=0;s.broken=false;s.mode='battle';s.focus=null;s.focusUsed=false;s.tried=null;s.foe=f;s.elite=elite;s.life=s.full=health(f,s.floor,elite);s.turn=0;s.route.push(f);s.pile=shuffle(s.deck.map(c=>c.id));s.hand=[];s.used=[]
- if(f===1&&!s.hard){s.pile=s.pile.filter(i=>i>=7).concat([6,5,4,3,2,1,0])}
+ if(s.journey){
+  let p=s.journey
+  Object.assign(p,{hits:0,cycle:0,damage:0,previousOp:null,first:p.pending??0,pending:null})
+ }
+ if(f===1&&!s.hard&&(!s.journey||s.journey.mode==='study'||!meta.wins)){s.pile=s.pile.filter(i=>i>=7).concat([6,5,4,3,2,1,0])}
  turn()
 }
 function angry(){return state.foe===5&&state.life*2<=state.full}
-function intent(){
+function intent(after=null){
  let {foe:f,turn:t,elite,floor,hard}=state,p=foes[f][2]
- return Math.max(0,p[(t-1)%p.length]+(state.broken?0:threat().bonus)+(elite?3:0)+(hard?3:0)+(f===1?0:2)+(state.stages===7?(isBoss(f)?5:Math.ceil(1.7*Math.max(0,floor-2))):!isBoss(f)?2*Math.max(0,floor-2):0)+Math.max(0,t-5)*3-(state.weak||0))
+ let bonus=state.broken||after?.counter?0:threat().bonus
+ if(after&&f===5&&!state.broken&&!after.counter&&(state.life-after.loss)*2<=state.full)bonus=5
+ let weak=(state.weak||0)+(after?.fx?.weak||0)
+ if(state.journey){
+  let rank=levels[state.journey.mode][4]
+  let extra=rank>0?Math.min(Math.max(0,floor-2)*2,rank+3):0
+  let late=Math.max(0,t-(isBoss(f)?7:5))*(rank>0?3:2)
+  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?2:0)+rank+extra+[0,0,2,4,8,11,12,7][floor]+(after?.goal?0:danger())+late-weak)
+ }
+ return Math.max(0,p[(t-1)%p.length]+bonus+(elite?3:0)+(hard?3:0)+(f===1?0:2)+(state.stages===7?(isBoss(f)?5:Math.ceil(1.7*Math.max(0,floor-2))):!isBoss(f)?2*Math.max(0,floor-2):0)+Math.max(0,t-5)*3-weak)
+}
+function predictedLoss(m=null){
+ if(state.life<=(m?.loss||0)+(state.burn||0)+(m?.fx?.burn||0))return 0
+ return Math.max(0,intent(m)-state.block-(m?.block||0))
 }
 function turn(){
  let s=state,f=s.foe,miss=s.turn>0&&!s.broken
@@ -558,6 +754,11 @@ function turn(){
  s.broken=false;s.indexSpent=false;s.indexMode=s.preferIndex??true;s.turn++
  s.block=s.bank||0;s.bank=0;s.reflect=0;s.weak=0;s.armor=threat().armor
  s.casts=cap()-(stolen?1:0);s.startCasts=s.casts;s.shift=has('shift')?2:1;s.double=1;s.redraw=1
+ if(s.journey){
+  s.journey.restored=false;s.journey.mended=false
+  if(s.journey.mode==='study')s.redraw++
+  advanceTask()
+ }
  let n=ash?5:7,extra=Math.min(8-n,s.extra||0)
  draw(n+extra);s.extra=(s.extra||0)-extra
 }
@@ -631,6 +832,7 @@ function cast(ids,spec){
   if(!meta.links.includes(m.link))meta.links.push(m.link)
   if(s.stages===7&&chapter(s.floor)===3)s.charges++
  }
+ recordCast(m)
  s.lastHits=m.hits.slice()
  if(indexed()){
   s.indexSpent=true
@@ -648,9 +850,10 @@ function endTurn(){
  let {loss,burn,reflect}=retaliation()
  let returned=Math.min(s.life,burn+reflect)
  s.total+=returned;s.life-=returned;s.burn=Math.max(0,burn-1)
+ if(s.journey){s.journey.damage+=Math.min(loss,s.hp);s.journey.runDamage+=Math.min(loss,s.hp)}
  s.hp=Math.max(0,s.hp-loss)
  if(!loss&&has('thorn'))heal(3)
- if(!s.hp){s.mode='lost';return loss}
+ if(!s.hp){s.mode='lost';closeFloor(false);return loss}
  if(!s.life){win();return loss}
  if(s.foe===7&&!s.broken)s.life=Math.min(s.full,s.life+threat().heal)
  discard(s.hand.map(c=>c.id));turn()
@@ -658,6 +861,7 @@ function endTurn(){
 }
 function win(){
  let s=state
+ closeFloor(true)
  meta.best=Math.max(meta.best,s.floor)
  if(s.floor===finalFloor()){s.mode='won';meta.wins++;return}
  s.earned=(s.elite?36:18)+(has('ink')?10:0);s.gold+=s.earned
@@ -683,12 +887,20 @@ function reward(index){
  s.mode='road';s.bought=[];s.solved=null;s.event=null
  if(s.stages===7&&[2,4,6].includes(s.floor))s.event=s.floor/2-1
  let paths=shuffle([2,3,4,6,7,8,9].filter(f=>!s.route.includes(f)));s.paths=s.floor===finalFloor()-1?[s.boss]:paths.slice(0,2)
+ if(s.journey){
+  let p=s.journey
+  p.puzzle=s.event!=null?puzzle(s.event):null
+  p.routes=s.paths.map((_,i)=>nextTask(s.floor+1,i>0))
+  if(p.routes[1]===p.routes[0])p.routes[1]=[4,5,6,7,8,9,11].find(x=>!p.routes.includes(x))
+  if(s.shop===p.puzzle?.[5])s.shop=Object.keys(relics).find(x=>!has(x)&&x!==s.shop)
+ }
 }
+function restAmount(){return state.journey?.mode==='master'?6:state.journey?.mode==='hard'?8:12}
 const prices={rest:18,forge:20,remove:16,shop:32}
 function buy(k,id){
  let s=state;if(s.mode!=='road'||s.gold<prices[k]||s.bought.includes(k))return
  let c=s.deck.find(c=>c.id===id)
- if(k==='rest')heal(12)
+ if(k==='rest')heal(restAmount())
  else if(k==='forge'&&c)c.p+=3
  else if(k==='remove'&&c)s.deck=s.deck.filter(x=>x!==c)
  else if(k==='shop'&&s.shop)s.relics.push(s.shop)
@@ -698,5 +910,6 @@ function buy(k,id){
 function onward(index){
  let s=state;if(s.mode!=='road'||!s.paths[index])return
  if(s.event!=null&&s.solved==null)roadside(-1)
+ if(s.journey){s.journey.pending=s.journey.routes[index];s.journey.puzzle=null}
  s.floor++;battle(s.paths[index],index>0)
 }

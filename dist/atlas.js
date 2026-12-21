@@ -13,7 +13,7 @@ function school(){
   popup('Choose your scholar','<p>'+(s.stages===7&&s.castsMade===0?'Seven floors, three trials and one final boss. Choose a talent for this run.':'Choose a talent for the rest of this run. Your cards, route and progress stay with you.')+'</p>'+scholarOptions()+'<small>Try the Analyst to explore transformations. Tap your character’s name to check their ability.</small>',zone(s.floor))
  }else{
   let [name,talent,text]=scholars[s.job]
-  popup(name,'<div class="rivalintro">'+badgeHero(s.job)+'<section><b>'+talent+'</b><p>'+text+'</p></section></div><h3>'+zone(s.floor)+'</h3><p>'+(s.stages===7&&terrain[chapter(s.floor)]||'No regional bonus on this floor.')+'</p><div class="summary"><b>'+s.charges+' transforms left</b><b>'+s.links.length+' links this run</b></div><div class="choices">'+btn('weave','Transform','basic')+btn('atlas','Link atlas','basic')+btn('deck','Deck & relics','basic')+'</div>','Scholar · Floor '+s.floor)
+  popup(name,'<div class="rivalintro">'+badgeHero(s.job)+'<section><b>'+talent+'</b><p>'+text+'</p></section></div><h3>'+zone(s.floor)+'</h3><p>'+(s.stages===7&&terrain[chapter(s.floor)]||'No regional bonus on this floor.')+'</p>'+skillsPanel()+'<div class="summary"><b>'+s.charges+' transforms left</b><b>'+s.links.length+' links this run</b></div><div class="choices">'+btn('weave','Transform','basic')+btn('atlas','Link atlas','basic')+btn('deck','Deck & relics','basic')+'</div>','Scholar · Floor '+s.floor)
  }
 }
 function transformationGuide(){
@@ -35,16 +35,16 @@ function weave(all=false){
    if(!all&&!chosen.every(x=>group.some(c=>c.id===x)))continue
    for(let m of transformChoices(group)){
     let key=m.trans.op+'-'+m.trans.target
-    let score=x=>x.dmg+x.block+Number(x.counter)*6+(x.link>=0?6:0)
+    let score=x=>x.dmg+x.block+Number(x.counter)*6+(x.goal?12:0)+(x.link>=0?6:0)
     if(!found.has(key)||score(m)>score(found.get(key)))found.set(key,m)
    }
   }
-  transformList=[...found.values()].sort((x,y)=>Number(y.link>=0)-Number(x.link>=0)||y.dmg+y.block-x.dmg-x.block)
+  transformList=[...found.values()].sort((x,y)=>(y.goal?1:0)-(x.goal?1:0)||Number(y.link>=0)-Number(x.link>=0)||y.dmg+y.block-x.dmg-x.block)
  }
  let intro=examples?'Try one of these plays, or select cards first to see just their transformations.':'Selected · '+written(selected().map(c=>c.v).sort((a,b)=>a-b))
  let content=transformList.map((m,i)=>{
   let {op,input,out,target}=m.trans
-  return btn('recipe:'+i,'<section><b>'+transforms[op][0]+' '+transforms[op][1]+' → '+seqs[target][0]+'</b>'+(examples?'<small>'+written(input)+'</small>':'')+'<div class="nums">→ '+written(out)+'</div>'+(m.link>=0?'<small class="prize">'+linkTitle(m.link)+'</small>':'')+(m.counter?'<small class="yes">✓ Counters '+foes[s.foe][0]+'</small>':'')+'</section><aside>'+amounts(m)+'</aside>','line')
+  return btn('recipe:'+i,'<section><b>'+transforms[op][0]+' '+transforms[op][1]+' → '+seqs[target][0]+'</b>'+(examples?'<small>'+written(input)+'</small>':'')+'<div class="nums">→ '+written(out)+'</div>'+(m.link>=0?'<small class="prize">'+linkTitle(m.link)+'</small>':'')+(m.goal?'<small class="yes">✓ Floor goal</small>':'')+(m.counter?'<small class="yes">✓ Counters '+foes[s.foe][0]+'</small>':'')+'</section><aside>'+amounts(m)+'</aside>','line')
  }).join('')
  let fallback=indexed()&&s.charges&&s.casts?btn('plainweave','Try printed ranks','basic full'):''
  let none=!s.charges?'No transforms left in this battle.':!s.casts?'No casts left this turn.':'No output matches a sequence. Try another selection, change Index or switch to Numbers.'
@@ -52,7 +52,7 @@ function weave(all=false){
 }
 function recipe(idx){
  let m=transformList[idx],{op,target,input,out,j}=m.trans,[sign,title,desc]=transforms[op]
- popup(title+' → '+seqs[target][0],'<p>'+desc+'</p><div class="workbox">'+written(input)+'<strong>'+sign+' ↓</strong>'+written(out)+'</div><small>'+seqs[target][0]+' · n = '+nAt(target,j)+' to '+nAt(target,j+out.length-1)+' · '+ref(target)+'</small><p>'+seqs[target][5]+'</p><div class="total"><b>Cast total</b>'+amounts(m)+'</div><small>'+m.loss+' HP damage after armor. '+fxText(m.fx)+'</small>'+counterLine(m)+mathNotes(m)+'<div class="choices">'+btn('weave','Back','basic')+btn('sendspell:'+idx,'Cast '+seqs[target][0],'primary')+'</div>','1 cast · 1 transform'+(indexed()?' · Uses Index':''))
+ popup(title+' → '+seqs[target][0],'<p>'+desc+'</p><div class="workbox">'+written(input)+'<strong>'+sign+' ↓</strong>'+written(out)+'</div><small>'+seqs[target][0]+' · n = '+nAt(target,j)+' to '+nAt(target,j+out.length-1)+' · '+ref(target)+'</small><p>'+seqs[target][5]+'</p><div class="total"><b>Cast total</b>'+amounts(m)+'</div><small>'+m.loss+' HP damage after armor. Incoming hit after cast · '+predictedLoss(m)+' HP. '+fxText(m.fx)+'</small>'+counterLine(m)+mathNotes(m)+'<div class="choices">'+btn('weave','Back','basic')+btn('sendspell:'+idx,'Cast '+seqs[target][0],'primary')+'</div>','1 cast · 1 transform'+(indexed()?' · Uses Index':''))
 }
 function mathNotes(m){
  return (m.notes||[]).map(x=>'<small class="prize">'+x+'</small>').join('')+(m.link>=0?'<div class="spell"><b>Link · '+linkPay(m.link)+'</b><small>'+links[m.link][4]+'</small></div>':'')
@@ -79,7 +79,7 @@ function edgeInfo(j,center){
  popup(linkTitle(j),'<p>'+text+'</p>'+work+'<div class="spell"><b>'+linkPay(j)+'</b><small>'+(state.fired.includes(j)?'Already used in this fight.':'Play the two spells together, in succession, or by transforming one into the other.')+'</small></div><div class="choices">'+btn('atlas:'+center,'Back','basic')+btn('atlas:'+other,'Explore '+seqs[other][0],'basic')+'</div>'+(indexAvailable()?'<div class="choices">'+[a,b].map(i=>btn('equip:'+i+':0','Index '+seqs[i][0],'basic')).join('')+'</div>':'')+linkGuide(),meta.links.includes(j)?'Discovered':'Undiscovered')
 }
 function trialStage(){
- let s=state,[title,q,answers,right,why,r]=lessonsOfRoad[s.event]
+ let s=state,[title,q,answers,right,why,r]=currentTrial()
  let solved=s.solved!=null
  popup(title,'<div class="vista region'+chapter(s.floor+1)+'"></div>'+(solved?'<h3>'+s.eventResult+'</h3>'+(s.solved<0?'':'<p>'+q+'</p><div class="spell"><b>'+answers[right]+'</b><small>'+why+'</small></div>')+btn('camp','Continue to market','primary full'):'<p>'+q+'</p><div class="line item">'+relic(r)+'</div><small>Choose correctly to earn this relic. A miss grants 5 gold. You can rest instead.</small><div class="choices">'+answers.map((x,i)=>btn('trial:'+i,x,'basic')).join('')+'</div>'+btn('trial:-1','Rest · Heal 10 HP','link')),'Crossing into '+zone(s.floor+1),true)
 }
