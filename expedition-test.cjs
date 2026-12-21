@@ -1,0 +1,94 @@
+const assert=require('node:assert/strict'),fs=require('node:fs')
+eval(fs.readFileSync('dist/engine.js','utf8')+`
+newGame(false,'',1,7)
+let s=state,visited=new Set([0])
+for(let i=0;i<40;i++)for(let [a,b] of links)if(visited.has(a)||visited.has(b)){visited.add(a);visited.add(b)}
+assert.equal(visited.size,40)
+for(let j=0;j<links.length;j++){
+ let [a,b,op,input]=links[j]
+ assert.equal(chooseIdentity([a],[b]),j)
+ if(op>=0){
+  assert(matches(input).has(a))
+  assert(matches(transforms[op][3](input)).has(b))
+ }
+}
+let hand=visibleHand().slice(0,4),list=transformChoices(hand)
+let odd=list.find(x=>x.trans.target===5&&x.trans.op===0)
+assert.deepEqual(odd.trans.out,[3,5,7])
+assert.equal(odd.link,links.findIndex(l=>l[0]===6&&l[1]===5))
+assert.equal(s.charges,4)
+assert.deepEqual(odd,cast(odd.ids,odd.trans))
+assert.equal(s.charges,3);assert.equal(s.casts,1);assert.equal(s.weaves,1)
+assert.equal(s.bank,3);assert(s.indexSpent);assert(meta.links.includes(odd.link))
+assert.equal(chooseIdentity([6],[5]),-1)
+newGame(false,'',0,7);s=state;s.indexMode=false
+assert.equal(match(visibleHand().slice(0,3)).fx.pierce,1)
+newGame(false,'',2,7);s=state
+assert.equal(match(visibleHand().slice(0,3)).fx.reflect,4)
+s.relics=Object.keys(mathRelics);s.indexMode=false
+let t=match(visibleHand().slice(2,5))
+assert.equal(t.fx.heal,3);assert(t.notes.some(x=>x.includes('Right Angle')))
+s.relics=Object.keys(relics);s.life=0;win()
+assert.equal(s.gifts[0].type,'vitality')
+newGame(false,'',0,7);s=state
+for(let i=1;i<=6;i++){
+ s.life=0;win();reward(1)
+ if(i%2===0){
+  let id=s.event;assert.equal(id,i/2-1)
+  roadside(lessonsOfRoad[id][3])
+  assert(has(lessonsOfRoad[id][5]))
+  let old=JSON.stringify(s);roadside(-1);assert.equal(JSON.stringify(s),old)
+ }
+ onward(0);assert.equal(s.floor,i+1);assert.equal(s.mode,'battle')
+}
+assert.equal(s.foe,s.boss);assert.equal(new Set(s.route).size,7)
+s.life=0;win();assert.equal(s.mode,'won')
+newGame();s=state;delete s.charges;delete s.fired;delete s.boss
+migrate();adventurer(1);assert.equal(finalFloor(),5);assert.equal(s.charges,4)
+let counts=new Set(),runs=0
+for(let i=0;i<40;i++){
+ newGame(false,'',i%3,7);s=state
+ for(let j=0;j<seqs[i][2].length;j++){
+  useLens(i,j)
+  for(let n=2;n<=5;n++){
+   let cards=visibleHand().slice(0,n)
+   for(let m of transformChoices(cards)){
+    assert.deepEqual(m,castPreview(cards,m.trans))
+    assert(m.trans.out.every(Number.isSafeInteger))
+    counts.add(m.trans.op);runs++
+   }
+  }
+ }
+}
+assert.equal(counts.size,12)
+console.log({links:links.length,spells:visited.size,previews:runs,operations:counts.size})
+let count=0
+for(let i=0;i<100;i++){
+ newGame(i%4===0,'',i%3,7)
+ let s=state
+ for(let j=0;j<120&&s.mode==='battle';j++){
+  while(s.casts&&s.mode==='battle'){
+   let pick=options()[0]
+   if(s.charges&&s.hand.length>=2){
+    let variants=transformChoices(visibleHand().slice(0,Math.min(2+i%4,s.hand.length)))
+    if(variants.length)pick=variants[i%variants.length]
+   }
+   if(!pick)break
+   if(pick.trans)count++
+   assert.deepEqual(cast(pick.ids,pick.trans),pick)
+   assert.equal(new Set([...s.used,...s.pile,...s.hand.map(c=>c.id)]).size,s.deck.length)
+   assert(s.hand.length<=8)
+   assert(Number.isFinite(s.life)&&Number.isFinite(s.hp))
+  }
+  if(s.mode==='battle')endTurn()
+  if(s.mode==='reward'){
+   reward(i%4)
+   if(s.event!=null)roadside(i%4-1)
+   if(s.hp<s.max-4)buy('rest')
+   onward(i%s.paths.length)
+  }
+ }
+ assert(['won','lost'].includes(s.mode))
+}
+console.log('100 randomized seven-floor runs passed, '+count+' transformed casts.')
+`)
