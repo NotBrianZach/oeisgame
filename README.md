@@ -46,6 +46,26 @@ After floors 2 and 4, choose a specialization for the rest of the climb. An Anal
 
 After a win, the opening hand shuffles and the first four regular paths favor skills you have practiced less. Study keeps the guided opening. Open the **Field journal** from the route or settings to see your practice log and records. Older saves keep their original rules until you start a new run.
 
+## Music
+
+The Observatory Suite is an original score with four region themes, one camp theme, three boss themes and two endings. Click or press a key to start the audio. **Settings → Music box** lets you audition every piece and read about the pattern behind it. Music volume and sound effects are independent. The speaker in the header mutes both.
+
+| Listen for | Pattern |
+| --- | --- |
+| The Rabbit Garden | Fibonacci scale degrees in D minor |
+| Primeval | Harp plucks on prime sixteenths |
+| Mirror Engine | Thue–Morse switches register and stereo position |
+| A Room Between Numbers | Bells outline Fibonacci positions in a chord |
+| A Staircase of Stars | Chimes mark triangular numbers |
+| Crown of Primes | Prime steps split between two percussion sounds |
+| The Stolen Hour | Recamán jumps choose chimes modulo seven |
+| Tail into Teeth | Low drums mark groups of 3, 5 and 8 |
+| Q.E.D. and Loose Ends | Major and minor endings |
+
+The MP3s in `dist/music/` are ready to play. Serve over HTTP for Web Audio looping, crossfades and position memory. Opening the HTML file directly uses simpler native audio playback.
+
+To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libmp3lame. Run `python3 compose.py /tmp/sequencebreaker-masters` to regenerate the game tracks and save stereo WAV masters and a continuous MP3 suite in the specified directory. The synths, drums and reverb are generated in code without external samples.
+
 ## Development
 
 The files in `dist/` are the editable source and the complete static game. No build step or dependency installation is required.
@@ -59,7 +79,7 @@ The files in `dist/` are the editable source and the complete static game. No bu
 Run the checks from the repository root with Node.js (tested on Node 24).
 
 ```sh
-node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs
+node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs && node music-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.

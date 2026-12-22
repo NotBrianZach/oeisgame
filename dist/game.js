@@ -9,7 +9,7 @@ if(firstVisit)newGame(false,'',null,7,'normal',true)
 migrate()
 pendingLevel=state.journey?.mode||'normal'
 function sfx(notes,d=.11,type='sine'){
- if(!meta.sound)return
+ if(!meta.sound||meta.effects===false)return
  try{
   audio??=new AudioContext()
   audio.resume()
@@ -77,7 +77,7 @@ function panel(){
  <div class="end">${btn('hint',icon('bulb')+'<span>Hints</span>','hint','Show possible sequences',!ready)}${btn('end','End Turn','endbtn '+(!ready?'primary':''))}</div></div></div>`
 }
 function render(){
- save()
+ save();score.sync()
  game.classList.toggle('journey',!!state.journey&&state.mode==='battle')
  game.innerHTML=head()+scene()+goalBar()+lensBar()+panel()
  if(state.mode!=='battle')stage()
@@ -118,7 +118,7 @@ function deck(k){
  popup(all?'Your deck':k==='draw'?'Draw pile':'Discard pile',(cards.length?list(cards):'<p>This pile is empty.</p>')+(all?'<h3>Relics</h3>'+(s.relics.map(r=>'<div class="line item">'+relic(r)+'</div>').join('')||'<p>Defeat a foe to draft your first relic.</p>'):'<p>Cards are shown in numerical order.</p>'),cards.length+' cards')
 }
 function settings(){
- popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p><div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' Sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div>`,'Best floor '+meta.best+' · '+meta.wins+' victories')
+ popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p><div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' All sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div><h3>Soundtrack</h3>${score.controls()}${btn('jukebox','♫ Music box · 10 themes','basic full')}`,'Best floor '+meta.best+' · '+meta.wins+' victories')
 }
 function setup(){planRun()}
 function stage(){
@@ -158,7 +158,7 @@ function animate(enemy,spec){
  save();resetSelection()
  setTimeout(()=>{busy=false;render()
  if(state.mode==='reward'||state.mode==='won')sfx([392,523,659,784,1046],.28)
- if(state.mode==='lost')sfx([220,196,164,110],.36)
+ if(state.mode==='lost')sfx([220,196,174.61,146.83],.36)
  },550)
 }
 function apply(id,k){
@@ -170,8 +170,8 @@ function apply(id,k){
 function action(cmd){
  if(busy)return
  let [k,arg]=cmd.split(':'),id=Number(arg),s=state
- if(k==='close'){close();if(s.mode!=='battle')stage();return}
- if(journeyAction(cmd)||atlasAction(cmd))return
+ if(k==='close'){score.leave();close();if(s.mode!=='battle')stage();return}
+ if(score.action(k,arg)||journeyAction(cmd)||atlasAction(cmd))return
  if(k==='codex')return codex()
  if(lensAction(cmd))return
  if(studyAction(cmd))return
@@ -185,7 +185,7 @@ function action(cmd){
   chosen=ids.split(',').map(Number);op='';close();return update()
  }
  if(k==='counterpick'){chosen=arg.split(',').map(Number);op='';close();return update()}
- if(k==='sound'||k==='toggle'){meta.sound=!meta.sound;save();game.querySelector('header').outerHTML=head();sfx([523,659]);if(k==='toggle')settings();return}
+ if(k==='sound'||k==='toggle'){meta.sound=!meta.sound;score.sync();save();game.querySelector('header').outerHTML=head();sfx([523,659]);if(k==='toggle')settings();return}
  if(k==='settings')return settings()
  if(k==='deck'||k==='draw'||k==='discard')return deck(k)
  if(k==='enemy')return enemyInfo()
@@ -209,7 +209,7 @@ function action(cmd){
  if(k==='card'){
   if(op)return apply(id,op)
   if(chosen.includes(id)){chosen=chosen.filter(i=>i!==id);sfx([280])}
-  else{chosen.push(id);sfx([293.66*2**(chosen.length/7)])}
+  else{chosen.push(id);sfx([[293.66,349.23,392,440,523.25,587.33,698.46,783.99][chosen.length-1]])}
   update()
  }
  if(k==='hint'&&s.hand.length>1)return hints()

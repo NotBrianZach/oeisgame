@@ -84,7 +84,7 @@ function journeyAction(cmd){
  let [key,arg]=cmd.split(':'),p=state.journey
  switch(key){
  case 'level':pendingLevel=arg;planRun();break
- case 'begin':close();newGame(false,boon,pendingJob,7,pendingLevel);resetSelection();render();sfx([330,392,523]);break
+ case 'begin':close();score.fresh();newGame(false,boon,pendingJob,7,pendingLevel);resetSelection();render();sfx([330,392,523]);break
  case 'talent':studyPath(+arg);save();stage();break
  case 'goal':if(p)challengeInfo();break
  case 'forecast':forecast();break

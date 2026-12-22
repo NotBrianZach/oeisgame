@@ -518,3 +518,17 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
  #game.journey{grid-template-rows:40px 1fr 34px auto 40dvh;min-height:510px}
  .journey .zone{display:none}.journey .scene:has(.zone) .tell{top:5%}
 }
+
+/* Score controls share the settings and journal palette. */
+.mixer{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.mixer label{display:flex;gap:8px;align-items:center;flex:1;font-size:15px;min-width:142px}
+.mixer input{width:100%;min-width:65px;accent-color:#f7ce77;cursor:pointer}
+.mixer output{color:#ffdc99;min-width:41px;font-variant-numeric:tabular-nums}
+.mixer .basic{font-size:15px;min-height:39px;padding:8px 12px}
+#scoreStatus{color:#a9f2de}
+#tracklist{margin:17px 0}
+.tune span{color:#f6ce80;font-size:14px}
+.tune.active{border-color:#90dec8;background:#21363c}
+.tune.active span{color:#a9f2de}
+#tracklist .pattern{margin:0 3px 18px;color:#ddd6ed;font-size:16px;line-height:1.5}
+@media(max-width:530px){.mixer .basic{flex:1 1 40%}.mixer label,.mixer output{order:1}}
