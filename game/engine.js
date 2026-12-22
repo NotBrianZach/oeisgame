@@ -1,4 +1,27 @@
 'use strict'
+// A seeded stream makes a whole run reproducible, so a seed can be shared or
+// replayed. Seed 0 means "use the system source", which keeps the balance
+// harness free to substitute its own Math.random.
+let seedState=0
+function setSeed(seed){seedState=(seed>>>0)%4294967296;return seedState}
+function seedOf(text){
+ // FNV-1a over the text, so a date or a typed code maps to one stream.
+ let h=2166136261
+ for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+ return (h>>>0)||1
+}
+const seedCode=n=>(n>>>0).toString(36).toUpperCase().padStart(6,'0')
+function rnd(){
+ if(!seedState)return Math.random()
+ // mulberry32, chosen for passing basic randomness checks in nine lines.
+ seedState=(seedState+0x6D2B79F5)>>>0
+ let t=seedState
+ t=Math.imul(t^t>>>15,t|1)
+ t^=t+Math.imul(t^t>>>7,t|61)
+ if(typeof state==='object'&&state)state.rng=seedState
+ return ((t^t>>>14)>>>0)/4294967296
+}
+const roll=n=>Math.floor(rnd()*n)
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i+1))
 const first=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 const grow=(a,count,f)=>{while(a.length<count)a.push(f(a,a.length));return a}
@@ -87,11 +110,12 @@ function payoff(i,n){
 // Indexing changes the view of a hand, never the ranks stored in the deck.
 // A rank can wrap onto the displayed list. Legal runs never wrap across its ends.
 const wrap=(x,n)=>((x%n)+n)%n
-const indexed=()=>!!state.indexMode&&!state.indexSpent&&state.mode==='battle'
-const indexAvailable=()=>!state.indexSpent&&state.casts>0&&state.hand.length>=2&&state.mode==='battle'
+const indexed=()=>canIndex()&&!!state.indexMode&&!state.indexSpent&&state.mode==='battle'
+const indexAvailable=()=>canIndex()&&!state.indexSpent&&state.casts>0&&state.hand.length>=2&&state.mode==='battle'
 function initLens(s){
  s.boss??=isBoss(s.foe)?s.foe:s.floor===4&&s.paths?.length===1?s.paths[0]:5
- if(s.lens==null){s.lens=18;s.page=3;s.indexMode=true}
+ let hasIndex=(s.tier??GRADE_DEFAULT)>=2
+ if(s.lens==null){s.lens=hasIndex?18:6;s.page=hasIndex?3:0;s.indexMode=hasIndex}
  s.indexSpent??=false;s.page??=0
 }
 function useLens(i,page=0){
@@ -200,7 +224,7 @@ function resolveEffects(m,cards){
  // Unspent bonus draws survive a last cast, with an eight-card hand limit.
  let extra=(f.draw||0)+(s.extra||0)
  if(s.casts){
-  let now=Math.min(extra,Math.max(0,8-s.hand.length))
+  let now=Math.min(extra,Math.max(0,handLimit()-s.hand.length))
   draw(now);extra-=now
  }
  s.extra=extra
@@ -411,7 +435,7 @@ function addMath(m,cards,source=[]){
   if(chapter(s.floor)===1&&prime(a.reduce((x,y)=>x+y,0))){m.dmg+=3;notes.push('Forest · Prime sum +3 damage')}
   if(chapter(s.floor)===2&&(hi-lo)%3===0){m.block+=4;notes.push('Clockwork · +4 block')}
  }
- m.link=s.stages?chooseIdentity(m.hits,source):-1
+ m.link=s.stages&&canLink()?chooseIdentity(m.hits,source):-1
  if(m.link>=0){
   let [i,j,,,,k,v]=links[m.link]
   give(k,v*(has('kepler')?2:1));notes.push(seqs[i][0]+' ↔ '+seqs[j][0])
@@ -421,7 +445,7 @@ function addMath(m,cards,source=[]){
 function castPreview(cards,spec){
  let s=state
  if(!spec)return match(cards)
- if(!s.charges||cards.length<2||!transforms[spec.op])return null
+ if(!s.charges||cards.length<2||!transforms[spec.op]||!opPool().includes(spec.op))return null
  let input=cards.map(c=>c.v).sort((a,b)=>a-b),out=transforms[spec.op][3](input)
  let j=matches(out).get(spec.target)
  if(j==null)return null
@@ -468,9 +492,11 @@ function finishCast(m,cards,source=[]){
 }
 function transformChoices(cards){
  let list=[]
- if(!state.charges||!state.casts||state.mode!=='battle'||cards.length<2)return list
+ if(!canTransform()||!state.charges||!state.casts||state.mode!=='battle'||cards.length<2)return list
  let a=cards.map(c=>c.v).sort((a,b)=>a-b)
+ let open=opPool()
  transforms.forEach(([,,,fn],op)=>{
+  if(!open.includes(op))return
   let out=fn(a)
   if(!out.every(x=>x>0&&Number.isSafeInteger(x)))return
   for(let target of matches(out).keys()){
@@ -481,18 +507,25 @@ function transformChoices(cards){
  return list
 }
 
-function recharge(s=state){return 2+(s.job===1?2:0)+(s.relics.includes('newton')?1:0)}
+function recharge(s=state){
+ if((s.tier??GRADE_DEFAULT)<1)return 0
+ return 2+(s.job===1?2:0)+(s.relics.includes('newton')?1:0)
+}
 function adventurer(job){
  let s=state
- if(s.job!=null||!scholars[job])return
+ if(s.job!=null||!scholars[job]||!jobPool().includes(job))return
  s.job=job;s.charges=recharge(s);s.stages??=5
- if(s.castsMade===0&&s.turn===1&&s.floor===1){
+ if(canIndex()&&s.castsMade===0&&s.turn===1&&s.floor===1){
   s.lens=scholars[job][3];s.page=0
   s.indexMode=true;s.preferIndex=true
  }
 }
 function migrate(){
  let s=state
+ // Complexity predates nothing: a save without it kept Index and the Atlas.
+ s.tier??=GRADE_DEFAULT
+ s.seed??=0
+ if(s.rng)setSeed(s.rng)
  initLens(s);s.stages??=5;s.charges??=recharge(s);s.fired??=[];s.lastHits??=[]
  meta.links??=[];s.links??=[];s.weaves??=0
 }
@@ -503,6 +536,59 @@ const levels={
  hard:['Expert','44 HP. Challenges start on floor 2. Repeating a spell costs 4 damage and block.',44,1.12,2],
  master:['Master','40 HP. A new challenge every turn from floor 2. Repeats cost 6 damage and block.',40,1.19,4]
 }
+// ===== Complexity =====
+// Difficulty decides how hard the enemies hit. Complexity decides which
+// mechanics exist at all, and how much of the interface is drawn. The two are
+// independent: a Doctorate run can be set to Study, and an Elementary run to
+// Master. Saves made before complexity existed default to College, which is
+// exactly the old behaviour.
+const grades=[
+ ['Elementary','Count, add and spot shapes. One way to cast, a six-card hand and eleven sequences.'],
+ ['High school','Adds \u0394 Transform, algebra and solid shapes. Twenty-two sequences.'],
+ ['College','Adds Index mode, the Link Atlas and every specialization. Thirty-four sequences.'],
+ ['Doctorate','The whole catalogue, including self-referential and sieve sequences, and no worked hints.']
+]
+// One rating per entry, aligned by index with the table it grades.
+const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1]
+const opGrade=[1,1,1,1,2,1,1,1,1,2,2,2]
+const goalGrade=[0,0,1,2,0,0,2,0,0,0,0,0]
+const perkGrade=[0,0,1,1,0,0,0,0,2,2,0,0]
+const foeGrade=[0,0,0,0,0,0,0,0,2,1,2,0]
+const jobGrade=[0,1,0]
+const relicGrade={newton:1,kepler:2}
+const GRADE_DEFAULT=2
+const grade=()=>(typeof state==='object'&&state?state.tier:null)??GRADE_DEFAULT
+const allows=g=>grade()>=g
+const canTransform=()=>allows(1)
+const canIndex=()=>allows(2)
+const canLink=()=>allows(2)
+const handSize=()=>grade()>0?7:6
+const handLimit=()=>grade()>0?8:7
+const inPool=i=>seqGrade[i]<=grade()
+const seqPool=(t=grade())=>seqs.map((_,i)=>i).filter(i=>seqGrade[i]<=t)
+const goalPool=(t=grade())=>disciplines.map((_,i)=>i).filter(i=>goalGrade[i]<=t)
+const bossPool=(t=grade())=>bosses.filter(f=>foeGrade[f]<=t)
+const foePool=(t=grade())=>[2,3,4,6,7,8,9].filter(f=>foeGrade[f]<=t)
+const jobPool=(t=grade())=>scholars.map((_,i)=>i).filter(i=>jobGrade[i]<=t)
+const opPool=(t=grade())=>transforms.map((_,i)=>i).filter(i=>opGrade[i]<=t)
+const relicPool=(t=grade())=>Object.keys(relics).filter(k=>(relicGrade[k]??0)<=t)
+// Gating a mechanic withholds output as well as interface. Index is barely
+// stronger per cast than Numbers; what it removes is the ability to choose,
+// since it reaches the whole catalogue and can always be dialled to fit. The
+// opposition scales to match, so that complexity stays a choice about what to
+// think about and difficulty stays the only choice about how hard it is.
+// Tuned against balance.cjs; see docs/analysis.md §3.
+const gradeHP=[.82,.92,1,1.04]
+const gradeAtk=[-3,-1,0,1]
+// Expert and Master tax you for repeating a primary spell and put a deadline on
+// every goal. Both assume you can switch spells freely, which needs Index, a
+// transform or a wide catalogue. A narrow tier pays a proportionally smaller
+// tax rather than an impossible one.
+const gradeTax=[.25,1,1,1]
+// The attack surcharge is a stronger lever than the repeat tax, so it gets its
+// own gentler curve. Both are tuned against balance.cjs; see docs/analysis.md §3.
+const gradeSurcharge=[.6,1,1,1]
+
 const disciplines=[
  ['Three terms','Cast at least three terms.','Look for three neighboring ranks in Index. A three-term spell activates its special effect.',m=>m.nums.length>=3],
  ['Counter','Meet the enemy’s pattern.','Tap the enemy pattern for a worked example. You can change the sequence or starting index before committing.',m=>m.counter],
@@ -527,44 +613,50 @@ const pathsOfStudy=[
 ]
 function startJourney(mode){
  let s=state
+ meta.grades??={}
  if(!Object.hasOwn(levels,mode))mode='normal'
- if(meta.lastBoss===s.boss)s.boss=shuffle(bosses.filter(b=>b!==s.boss))[0]
+ if(meta.lastBoss===s.boss)s.boss=shuffle(bossPool().filter(b=>b!==s.boss))[0]??s.boss
  if(s.planning!==true)meta.lastBoss=s.boss
  s.journey={mode,skills:[],cleared:[],misses:0,answered:0,attempts:0,log:[],runDamage:0}
  s.max=s.hp=levels[mode][2];s.hard=mode==='hard'||mode==='master'
  meta.records??={};meta.badges??={}
  if(meta.wins&&mode!=='study'){
   // Replay the skills the player has practiced least, with random tie breaks.
-  s.journey.practice=shuffle([0,1,2,3,5,7,8,9,11]).sort((a,b)=>(meta.badges[a]||0)-(meta.badges[b]||0)).slice(0,4)
+  let teachable=[0,1,2,3,5,7,8,9,11].filter(i=>goalGrade[i]<=grade())
+  s.journey.practice=shuffle(teachable).sort((a,b)=>(meta.badges[a]||0)-(meta.badges[b]||0)).slice(0,4)
   s.journey.pending=s.journey.practice[0]
  }
 }
 function fatigue(){
- return state.journey?.mode==='master'?6:state.journey?.mode==='hard'?4:0
+ let full=state.journey?.mode==='master'?6:state.journey?.mode==='hard'?4:0
+ return full?Math.max(2,Math.round(full*gradeTax[grade()])):0
 }
 function pressure(floor=state.floor,elite=state.elite){
  let mode=state.journey?.mode
  if(!mode||mode==='study'||floor<(mode==='normal'?4:2))return 0
- return (mode==='master'?6:mode==='hard'?5:4)+(elite?2:0)+(floor>=6?2:0)
+ let base=(mode==='master'?6:mode==='hard'?5:4)+(elite?2:0)+(floor>=6?2:0)
+ return Math.max(2,Math.round(base*gradeTax[grade()]))
 }
 function nextTask(floor,elite=false){
- let s=state,deck=[4,5,6,7,8,9,11]
- if(!elite&&floor<=4)return s.journey.practice?.[floor-1]??floor-1
+ let s=state,open=goalPool(),deck=[4,5,6,7,8,9,11].filter(x=>open.includes(x))
+ // The first regular path walks the tier's goals in teaching order.
+ if(!elite&&floor<=4)return s.journey.practice?.[floor-1]??open[Math.min(floor-1,open.length-1)]
  if(floor===7)return 1
  let recent=s.journey.log.slice(-2).map(x=>x.id)
- return shuffle(deck.filter(x=>!recent.includes(x)))[0]
+ return shuffle(deck.filter(x=>!recent.includes(x)))[0]??deck[0]
 }
 function advanceTask(){
  let s=state,p=s.journey
  if(!p)return
  if(s.turn>1&&s.turn<=p.until)return
  if(s.turn>1&&!p.done)p.misses++
- let rotation=s.foe===5?[7,5,8]:s.foe===10?[10,6,8]:[5,9,11]
+ let open=goalPool()
+ let rotation=(s.foe===5?[7,5,8]:s.foe===10?[10,6,8]:[5,9,11]).filter(x=>open.includes(x))
  let id=s.turn===1?p.first:isBoss(s.foe)?rotation[(p.cycle-1)%rotation.length]:
-  shuffle([0,4,5,6,7,8,9,10,11].filter(x=>x!==p.id&&(x!==10||s.lastHits.length)))[0]
+  shuffle([0,4,5,6,7,8,9,10,11].filter(x=>x!==p.id&&open.includes(x)&&(x!==10||s.lastHits.length)))[0]??open[0]
  if(id===10&&!s.lastHits.length)id=8
  p.id=id;p.cycle++;p.done=false;p.attempts++
- let span=pressure()?(p.mode==='master'?1:2):Infinity
+ let span=pressure()?(p.mode==='master'&&grade()>0?1:2):Infinity
  p.until=Number.isFinite(span)?s.turn+span-1:99999
 }
 function danger(){
@@ -614,21 +706,49 @@ function closeFloor(won){
  if(!p||p.log.length>=s.floor)return
  if(!p.done&&!won)p.misses++
  p.log.push({id:p.first,foe:s.foe,turns:s.turn,damage:p.damage,hits:p.hits})
- let r=meta.records[p.mode]??={best:0,wins:0,skills:0}
- if(won){r.best=Math.max(r.best,s.floor);if(s.floor===7)r.wins++}
- r.skills=Math.max(r.skills,new Set(p.cleared).size)
+ for(let r of [meta.records[p.mode]??={best:0,wins:0,skills:0},(meta.grades??={})[grade()]??={best:0,wins:0,skills:0}]){
+  if(won){r.best=Math.max(r.best,s.floor);if(s.floor===7)r.wins++}
+  r.skills=Math.max(r.skills,new Set(p.cleared).size)
+ }
 }
 function skillOptions(){
  let s=state,p=s.journey
  if(!p||s.job==null||s.mode!=='road'||![2,4].includes(s.floor)||p.skills.length>=s.floor/2)return []
- let i=2*(s.job+(s.floor===4?3:0));return [i,i+1]
+ let i=2*(s.job+(s.floor===4?3:0)),pair=[i,i+1].filter(x=>perkGrade[x]<=grade())
+ // Cascade, Reserve, Synthesis and Momentum need mechanics a low tier does not
+ // have. Backfill in a fixed order so the offer is stable across re-renders.
+ for(let x of [0,1,4,5,6,7,10,11]){
+  if(pair.length>=2)break
+  if(perkGrade[x]<=grade()&&!pair.includes(x)&&!p.skills.includes(x))pair.push(x)
+ }
+ return pair
 }
 function studyPath(id){if(skillOptions().includes(id))state.journey.skills.push(id)}
 function puzzle(index){
  // Vary the numbers but keep the concept, worked answer and relic linked.
- let [title,,,,,r]=lessonsOfRoad[index],n=2+Math.floor(Math.random()*8),v=1+Math.floor(Math.random()*6)
+ let [title,,,,,r]=lessonsOfRoad[index],n=2+roll(8),v=1+roll(6)
  let opts,answer,why,q
- let variant=Math.floor(Math.random()*3)
+ if(grade()===0){
+  // Same three concepts, asked without algebra.
+  if(index===0){
+   let k=2*n
+   answer=(k+1)+' and '+(k+3);opts=[answer,k+' and '+(k+2),k+' and '+(2*k)]
+   q='Which pair has no shared factor bigger than 1?'
+   why=answer+' are both odd, so 2 cannot divide them, and they are only 2 apart. Both other pairs are even.'
+  }else if(index===1){
+   q='You count around a 7-hour clock starting at 0. Where do you stop after '+(7*n+v)+' steps?'
+   answer=v;opts=[v,(v+1)%7,(v+3)%7]
+   why='Every 7 steps brings you back to 0. Take away '+n+' full loops and '+v+' steps are left.'
+  }else{
+   let k=1+roll(5)
+   q='The squares are 1, 4, 9, 16, 25, 36. How much is added to get from '+(k*k)+' to '+((k+1)*(k+1))+'?'
+   answer=2*k+1;opts=[answer,answer+2,Math.max(1,answer-2)]
+   why=(k+1)+' × '+(k+1)+' = '+((k+1)*(k+1))+' and '+k+' × '+k+' = '+(k*k)+'. The gap is '+(2*k+1)+', and every such gap is odd.'
+  }
+  opts=shuffle(opts)
+  return [title,q,opts.map(String),opts.indexOf(answer),why,r]
+ }
+ let variant=roll(3)
  if(variant===1){
   if(index===0){
    q='What is the greatest common divisor of '+(3*n)+' and '+(5*n)+'?';answer=n;opts=[n,2*n,3*n]
@@ -676,8 +796,9 @@ function roadside(answer){
  s.solved=answer
  if(answer===-1){heal(10);s.eventResult='You rested and recovered up to 10 HP.'}
  else if(answer===correct){
-  if(has(relic)){s.gold+=25;s.eventResult='Correct! You own this relic, so take 25 gold.'}
-  else{s.relics.push(relic);s.eventResult='Correct! You gained '+relics[relic][0]+'.'}
+  let prize=(relicGrade[relic]??0)<=grade()?relic:relicPool().find(k=>!has(k))
+  if(!prize||has(prize)){s.gold+=25;s.eventResult='Correct! You own this relic, so take 25 gold.'}
+  else{s.relics.push(prize);s.eventResult='Correct! You gained '+relics[prize][0]+'.'}
  }else{s.gold+=5;s.eventResult='You found 5 gold in the ruins.'}
 }
 const relics={
@@ -695,9 +816,13 @@ const relics={
 }
 const starter=[ [1,0],[2,1],[3,0],[4,2],[5,1],[7,0],[8,2],[1,1],[2,0],[3,2],[4,1],[5,0],[6,1],[6,0],[7,1],[8,0],[9,2],[10,0]]
 let state,meta={wins:0,best:0,known:[],sound:true}
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newGame(hard=false,boon='',job=null,stages=5,mode=hard?'hard':'normal',planning=false){
- state={planning,mode:'battle',boss:shuffle(bosses)[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,patterns:seqs.slice(0,8).map((_,i)=>i),relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=roll(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(hard=false,boon='',job=null,stages=5,mode=hard?'hard':'normal',planning=false,opts={}){
+ let tier=grades[opts.tier]?opts.tier:GRADE_DEFAULT
+ // Seeding before the first shuffle puts the boss, the route and every reward
+ // inside the seeded stream, so one code replays the whole run.
+ setSeed(opts.seed||0)
+ state={planning,tier,seed:opts.seed||0,rng:seedState,mode:'battle',boss:shuffle(bossPool(tier))[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,patterns:seqPool(tier).slice(0,8),relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
  if(stages===7||job!=null){
   state.stages=stages;migrate()
  }
@@ -710,7 +835,7 @@ const cap=()=>has('loop')?3:2
 function health(f,floor=state.floor,elite=false){
  if(state.journey){
   let base=isBoss(f)?({5:196,10:184,11:199})[f]:[0,44,73,88,105,123,140][floor]+(floor===1?0:foes[f][1]-56)
-  return Math.ceil(base*levels[state.journey.mode][3]*(elite?1.16:1))
+  return Math.ceil(base*levels[state.journey.mode][3]*gradeHP[grade()]*(elite?1.16:1))
  }
  if(state.stages===7){
   let base=foes[f][1]+(isBoss(f)?66:Math.max(0,floor-2)*14)
@@ -738,8 +863,12 @@ function intent(after=null){
  if(state.journey){
   let rank=levels[state.journey.mode][4]
   let extra=rank>0?Math.min(Math.max(0,floor-2)*2,rank+3):0
+  // Expert and Master add a surcharge over the base attack. Relieve that
+  // surcharge for a narrow catalogue rather than the base, so complexity does
+  // not quietly soften Study and Expedition too.
+  let surcharge=rank>0?Math.round((rank+extra)*gradeSurcharge[grade()]):rank+extra
   let late=Math.max(0,t-(isBoss(f)?7:5))*(rank>0?3:2)
-  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?2:0)+rank+extra+[0,0,2,4,8,11,12,7][floor]+(after?.goal?0:danger())+late-weak)
+  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?2:0)+surcharge+gradeAtk[grade()]+[0,0,2,4,8,11,12,7][floor]+(after?.goal?0:danger())+late-weak)
  }
  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?3:0)+(hard?3:0)+(f===1?0:2)+(state.stages===7?(isBoss(f)?5:Math.ceil(1.7*Math.max(0,floor-2))):!isBoss(f)?2*Math.max(0,floor-2):0)+Math.max(0,t-5)*3-weak)
 }
@@ -759,7 +888,7 @@ function turn(){
   if(s.journey.mode==='study')s.redraw++
   advanceTask()
  }
- let n=ash?5:7,extra=Math.min(8-n,s.extra||0)
+ let n=ash?handSize()-2:handSize(),extra=Math.min(handLimit()-n,s.extra||0)
  draw(n+extra);s.extra=(s.extra||0)-extra
 }
 function draw(n){
@@ -866,12 +995,15 @@ function win(){
  if(s.floor===finalFloor()){s.mode='won';meta.wins++;return}
  s.earned=(s.elite?36:18)+(has('ink')?10:0);s.gold+=s.earned
  if(has('ink'))heal(4)
- let pool=shuffle(Object.keys(relics).filter(k=>!has(k)))
+ let pool=shuffle(relicPool().filter(k=>!has(k)))
  if(s.elite&&pool.length){s.bonus=pool.shift();s.relics.push(s.bonus)}else s.bonus=null
- let choices=shuffle(seqs.map((_,i)=>i).filter(i=>!s.patterns.includes(i)))
- let id=s.tried??s.projected??choices[0]
+ // A small catalogue can be learned out entirely, so the draft slot has to
+ // survive having nothing left to teach.
+ let choices=shuffle(seqPool().filter(i=>!s.patterns.includes(i)))
+ let id=[s.tried,s.projected,choices[0]].find(i=>i!=null&&!s.patterns.includes(i))
  s.alt=s.projected!=null&&s.projected!==id?s.projected:choices.find(i=>i!==id)
- s.gifts=[{type:'relic',id:pool.shift()},{type:'pattern',id},{type:'card',v:shuffle([1,2,3,4,5,6,8,9,11,12,13,16])[0],k:Math.floor(Math.random()*3),p:4}]
+ if(s.alt==null)delete s.alt
+ s.gifts=[{type:'relic',id:pool.shift()},id==null?{type:'vitality'}:{type:'pattern',id},{type:'card',v:shuffle([1,2,3,4,5,6,8,9,11,12,13,16])[0],k:roll(3),p:4}]
  if(!s.gifts[0].id)s.gifts[0]={type:'vitality'}
  s.shop=pool.shift()
  s.mode='reward'
@@ -886,13 +1018,17 @@ function reward(index){
  else s.deck.push({v:g.v,k:g.k,p:g.p,id:s.serial++})
  s.mode='road';s.bought=[];s.solved=null;s.event=null
  if(s.stages===7&&[2,4,6].includes(s.floor))s.event=s.floor/2-1
- let paths=shuffle([2,3,4,6,7,8,9].filter(f=>!s.route.includes(f)));s.paths=s.floor===finalFloor()-1?[s.boss]:paths.slice(0,2)
+ // A small tier can run out of unseen foes, so fall back to repeats rather
+ // than offering a single path.
+ let open=foePool(),fresh=open.filter(f=>!s.route.includes(f))
+ let paths=shuffle(fresh.length>=2?fresh:open.filter(f=>f!==s.foe))
+ s.paths=s.floor===finalFloor()-1?[s.boss]:paths.slice(0,2)
  if(s.journey){
   let p=s.journey
   p.puzzle=s.event!=null?puzzle(s.event):null
   p.routes=s.paths.map((_,i)=>nextTask(s.floor+1,i>0))
   if(p.routes[1]===p.routes[0])p.routes[1]=[4,5,6,7,8,9,11].find(x=>!p.routes.includes(x))
-  if(s.shop===p.puzzle?.[5])s.shop=Object.keys(relics).find(x=>!has(x)&&x!==s.shop)
+  if(s.shop===p.puzzle?.[5])s.shop=relicPool().find(x=>!has(x)&&x!==s.shop)
  }
 }
 function restAmount(){return state.journey?.mode==='master'?6:state.journey?.mode==='hard'?8:12}

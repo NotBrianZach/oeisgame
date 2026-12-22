@@ -1,5 +1,5 @@
 const fs=require('fs')
-eval(fs.readFileSync('dist/engine.js','utf8')+`
+eval(fs.readFileSync('game/engine.js','utf8')+`
 function assert(ok){if(!ok)throw Error(JSON.stringify(state))}
 newGame()
 console.log(options().slice(0,8))

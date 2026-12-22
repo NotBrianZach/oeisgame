@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-eval(fs.readFileSync('dist/engine.js','utf8')+`
+eval(fs.readFileSync('game/engine.js','utf8')+`
 function encounter(f){
  newGame()
  state.floor=isBoss(f)?5:2

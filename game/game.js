@@ -2,6 +2,10 @@ const $=id=>document.getElementById(id)
 const game=$('game'),modal=$('modal'),storeKey='breaker.v1'
 let chosen=[],op='',busy=false,toastTimer,audio,undo=null,viewList=[],boon='',saved=true
 const suits=['sword','shield','fire'],suitnames=['Sword','Shield','Flame']
+// One stream per UTC day, so everyone gets the same climb without a server.
+const dayKey=()=>new Date().toISOString().slice(0,10)
+const dailySeed=()=>seedOf('sequencebreaker/'+dayKey())
+const gradeSummary=t=>[['Numbers',0],['Δ Transform',1],['Index',2],['Atlas',2]].map(([x,need])=>(t>=need?'✓ ':'· ')+x).join('  ')
 function save(){try{localStorage.setItem(storeKey,JSON.stringify({state,meta}))}catch{saved=false}}
 try{let data=JSON.parse(localStorage.getItem(storeKey));if(data?.state){state=data.state;meta=data.meta}}catch{saved=false}
 const firstVisit=!state
@@ -26,7 +30,7 @@ function head(){
  let s=state
  return `<header><div class="left"><span class="title">${icon('logo')}Sequencebreaker</span><span class="gold" title="Gold to spend between battles">${icon('coin')} ${s.gold}</span></div>
  ${btn('map','<span>'+(s.journey?'<span class="levelname">'+levelName()+' · </span>':s.hard?'Hard · ':'')+'Floor '+s.floor+' <em>/ '+finalFloor()+'</em></span><div class="track">'+range(finalFloor(),i=>'<i class="'+(i===s.floor?'current':i<s.floor?'done':'')+'">'+(i===finalFloor()?icon('crown'):'')+'</i>').join('')+'</div>','progress','View route')}
- <nav>${btn('atlas',icon('map')+'<span>Atlas</span>','codex atlasnav','Link atlas')}${btn('codex',icon('book')+'<span>Codex</span>','codex','Sequence codex and rules')}${btn('deck',icon('deck'),'navicon','Deck and relics')}${btn('sound',icon(meta.sound?'sound':'mute'),'navicon',meta.sound?'Mute sound':'Enable sound')}${btn('settings',icon('settings'),'navicon','Settings')}</nav></header>`
+ <nav>${canLink()?btn('atlas',icon('map')+'<span>Atlas</span>','codex atlasnav','Link atlas'):''}${btn('codex',icon('book')+'<span>Codex</span>','codex','Sequence codex and rules')}${btn('deck',icon('deck'),'navicon','Deck and relics')}${btn('sound',icon(meta.sound?'sound':'mute'),'navicon',meta.sound?'Mute sound':'Enable sound')}${btn('settings',icon('settings'),'navicon','Settings')}</nav></header>`
 }
 function fighter(enemy){
  let s=state,f=enemy?s.foe:0,name=enemy?(s.elite?'Elite ':'')+foes[f][0]:heroName(),hp=enemy?s.life:s.hp,max=enemy?s.full:s.max,block=enemy?s.armor:s.block
@@ -71,18 +75,36 @@ function panel(){
  return `<div class="board"><div class="toolbar"><div class="energy" title="Casts remaining this turn">${range(cap(),i=>'<span class="'+(i>s.casts?'spent':'')+'">'+icon('gem')+'</span>').join('')}<span>${s.casts} / ${s.startCasts||cap()} <em>Casts</em></span></div>
  <div class="note" aria-live="polite">${note}${chosen.length||op?btn('clear',icon('close'),'clear','Clear selection'):''}</div>
  ${btn('redraw',icon('redraw')+' <span>Redraw</span> <b>'+s.redraw+'</b>','redraw',chosen.length?'Replace selected cards':'Replace the remaining hand',!s.redraw||!s.hand.length||!s.casts)}</div>
- <div class="handrow">${pile(true)}<div class="hand ${s.hand.length>7?'eight':''} ${op?'editing':''}">${visibleHand().map(card).join('')||'<span>Hand spent</span>'}</div>${pile(false)}</div>
- <div class="controls"><div class="ops">${btn('weave','<b>Δ</b><span>Transform</span> '+s.charges,'op weave','Transform cards · '+s.charges+' charges',!ready||!s.charges)}${['shift','double'].map((k,i)=>btn(k,'<b>'+(i?'×2':'+1')+'</b><span>'+(i?'Double':'Shift')+'</span>'+(s[k]>1?' ×'+s[k]:''),'op '+(op===k?'active':''),(i?'Double':'Add 1 to')+' one card this turn. '+s[k]+' use(s) left.',!s[k]||!ready)).join('')}${undo?btn('undo',icon('redraw'),'undo','Undo last operator'):''}</div>
+ <div class="handrow">${pile(true)}<div class="hand ${s.hand.length>handSize()?'eight':''} ${op?'editing':''}">${visibleHand().map(card).join('')||'<span>Hand spent</span>'}</div>${pile(false)}</div>
+ <div class="controls"><div class="ops">${canTransform()?btn('weave','<b>Δ</b><span>Transform</span> '+s.charges,'op weave','Transform cards · '+s.charges+' charges',!ready||!s.charges):''}${['shift','double'].map((k,i)=>btn(k,'<b>'+(i?'×2':'+1')+'</b><span>'+(i?'Double':'Shift')+'</span>'+(s[k]>1?' ×'+s[k]:''),'op '+(op===k?'active':''),(i?'Double':'Add 1 to')+' one card this turn. '+s[k]+' use(s) left.',!s[k]||!ready)).join('')}${undo?btn('undo',icon('redraw'),'undo','Undo last operator'):''}</div>
  ${btn('cast',icon('cast')+' Cast Sequence','primary castbtn','',!m||!ready||!!op)}
  <div class="end">${btn('hint',icon('bulb')+'<span>Hints</span>','hint','Show possible sequences',!ready)}${btn('end','End Turn','endbtn '+(!ready?'primary':''))}</div></div></div>`
 }
+// Rebuilding innerHTML drops focus to the body. Remember which control was
+// focused and give it back afterwards, matched on its command rather than a
+// node reference, since the node itself is replaced.
+function keepFocus(redraw){
+ let el=document.activeElement
+ let key=el&&el!==document.body?el.dataset?.cmd||el.id||'':''
+ redraw()
+ if(!key)return
+ let back=game.querySelector('[data-cmd="'+key+'"]')||document.getElementById(key)
+ if(back&&!back.disabled)back.focus({preventScroll:true})
+}
+function swap(sel,html){let el=game.querySelector(sel);if(el)el.outerHTML=html}
 function render(){
  save();score.sync()
  game.classList.toggle('journey',!!state.journey&&state.mode==='battle')
- game.innerHTML=head()+scene()+goalBar()+lensBar()+panel()
+ keepFocus(()=>{game.innerHTML=head()+scene()+goalBar()+lensBar()+panel()})
  if(state.mode!=='battle')stage()
 }
-function update(){if(game.querySelector('.taskbar'))game.querySelector('.taskbar').outerHTML=goalBar();game.querySelector('.tell').outerHTML=tell();game.querySelector('.lensbar').outerHTML=lensBar();game.querySelector('.board').outerHTML=panel();save()}
+function update(){
+ keepFocus(()=>{
+  swap('.taskbar',goalBar());swap('.tell',tell())
+  swap('.lensbar',lensBar());swap('.board',panel())
+ })
+ save()
+}
 function resetSelection(){chosen=[];op='';undo=null}
 function popup(title,html,sub='',locked=false){
  modal.innerHTML=`<div class="popup">${!locked?btn('close',icon('close'),'x','Close'):''}${sub?'<div class="eyebrow">'+sub+'</div>':''}<h2>${title}</h2>${html}</div>`
@@ -91,12 +113,12 @@ function popup(title,html,sub='',locked=false){
 }
 function close(){modal.close()}
 function rules(){
- popup('How to play',`${state.journey?'<p>Open the goal bar to see a worked tip. The first goal you complete per fight gives 4 gold. A timed goal adds attack on its last turn if you miss it. Watch the damage forecast while selecting cards.</p>':''}<p>Δ Transform can rescue a hand. Select cards, open Transform and check which new sequences they can make. For example, differences take 1, 4, 9, 16 to 3, 5, 7.</p>${transformationGuide()}${linkGuide()}${btn('indexhelp','Index mode & spell effects','link')}<p>Tap the enemy’s pattern to see its counter. The badge turns green when a valid selection answers it. You can cast even if it misses.</p><p>Select two or more <b>consecutive terms</b> in any order. Every matching row adds its effect. Longer runs hit harder. Try <b>2, 3, 5</b> for Fibonacci and Primes together.</p>
+ popup('How to play',`${state.journey?'<p>Open the goal bar to see a worked tip. The first goal you complete per fight gives 4 gold. A timed goal adds attack on its last turn if you miss it. Watch the damage forecast while selecting cards.</p>':''}${canTransform()?'<p>Δ Transform can rescue a hand. Select cards, open Transform and check which new sequences they can make. For example, differences take 1, 4, 9, 16 to 3, 5, 7.</p>'+transformationGuide():''}${canLink()?linkGuide()+btn('indexhelp','Index mode & spell effects','link'):''}<p>Tap the enemy’s pattern to see its counter. The badge turns green when a valid selection answers it. You can cast even if it misses.</p><p>Select two or more <b>consecutive terms</b> in any order. Every matching row adds its effect. Longer runs hit harder. Try <b>2, 3, 5</b> for Fibonacci and Primes together.</p>
  <div class="legend">${suits.map((k,i)=>'<span>'+icon(k)+['+1 damage','+1 block','+1 both'][i]+'</span>').join('')}</div>
  <details><summary>Combat rules & controls</summary>
  <p>Each cast spends the selected cards. Unused cards go to discard at turn end. Block absorbs the enemy’s attack, then expires. Enemy armor absorbs damage first. Long battles increase enemy attack after turn 5.${state.journey?' Bosses wait until after turn 7.':''}</p>
  <p>Shift (+1) and Double (×2) each change one card for this hand only, before index conversion. Click a single card then the operator, or the operator first. Redraw replaces selected cards, or the whole remaining hand when none are selected. Each tool refreshes next turn.</p>
- <p>Codex values are for three cards in Numbers mode before suit bonuses. At three cards each spell also activates its special effect. Burn hits before the enemy attacks and fades by one each turn. Reflection returns blocked damage. Bonus draws wait for space in your eight-card hand, including on later turns of this fight. Pairs give roughly a third of the listed effect. Each additional card after three adds another copy of the three-card effect, rounded after scaling. Only positive terms appear.</p>
+ <p>${grades[grade()][0]} · ${seqPool().length} sequences. Codex values are for three cards in Numbers mode before suit bonuses. At three cards each spell also activates its special effect. Burn hits before the enemy attacks and fades by one each turn. Reflection returns blocked damage. Bonus draws wait for space in your eight-card hand, including on later turns of this fight. Pairs give roughly a third of the listed effect. Each additional card after three adds another copy of the three-card effect, rounded after scaling. Only positive terms appear.</p>
  <p>Press 1–8 for cards, Enter to cast, T to transform, A for the atlas, H for hints, E to end the turn, and Esc to cancel.</p></details>
  <p>Cards can be selected in any order. The game checks the OEIS order, including repeats and backward jumps. It uses positive stretches only and stops at the end of the included terms. The first match in each sequence scores once.</p>
  <p>Open the Codex and pick a sequence to try. Switch freely until you cast it. Its effect applies once, then your next trial is available in the next battle.</p>
@@ -118,7 +140,9 @@ function deck(k){
  popup(all?'Your deck':k==='draw'?'Draw pile':'Discard pile',(cards.length?list(cards):'<p>This pile is empty.</p>')+(all?'<h3>Relics</h3>'+(s.relics.map(r=>'<div class="line item">'+relic(r)+'</div>').join('')||'<p>Defeat a foe to draft your first relic.</p>'):'<p>Cards are shown in numerical order.</p>'),cards.length+' cards')
 }
 function settings(){
- popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p><div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' All sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div><h3>Soundtrack</h3>${score.controls()}${btn('jukebox','♫ Music box · 10 themes','basic full')}`,'Best floor '+meta.best+' · '+meta.wins+' victories')
+ popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p>
+ <div class="ledger"><b>${grades[grade()][0]}</b><span>${gradeSummary(grade())}</span></div>
+ ${state.seed?'<div class="ledger"><b>Seed '+seedCode(state.seed)+'</b><span>'+(state.seed===dailySeed()?'Today\u2019s daily challenge':'Shared seed')+'</span></div>':''}<div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' All sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div><h3>Soundtrack</h3>${score.controls()}${btn('jukebox','♫ Music box · 10 themes','basic full')}`,'Best floor '+meta.best+' · '+meta.wins+' victories')
 }
 function setup(){planRun()}
 function stage(){
@@ -127,6 +151,7 @@ function stage(){
   let [r,p,c]=s.gifts
   popup('Choose a reward',`<p>${foes[s.foe][0]} defeated. You found <b>${s.earned} gold</b>.${s.bonus?' Elite relic gained · '+relics[s.bonus][0]+'.':''}</p>
   ${reviewFight()}${btn('gift:0',r.id?relic(r.id):icon('heart')+'<section><b>Vitality</b><small>Gain 8 max HP and heal 8 HP.</small></section>','line item')}
+  ${p.type==='vitality'?btn('gift:1',icon('heart')+'<section><b>Vitality</b><small>Gain 8 max HP and heal 8 HP. You have learned every sequence in this catalogue.</small></section>','line item'):''}
   ${[p.id,s.alt].filter(i=>i!=null).map((i,k)=>'<div class="draft">'+btn('gift:'+(k?4:1),icon('book')+'<section><b>Learn '+seqs[i][0]+'</b><small>'+joinTerms(seqs[i][2].slice(0,6))+' …</small><small>'+abilities[i][0]+' · '+abilities[i][1]+'</small></section>','line item')+btn('preview:'+i,'Study','link')+'</div>').join('')}
   ${btn('gift:2',icon(suits[c.k])+'<section><b>Add a '+c.v+' · '+suitnames[c.k]+'</b><small>Enhanced card with '+bonus(c)+' per cast.</small></section>','line item')}
   ${btn('gift:3','Skip and heal 6 HP','basic full')}`,'Floor '+s.floor+' cleared · '+s.hp+' / '+s.max+' HP',true)
@@ -140,7 +165,12 @@ function stage(){
   ${s.paths.map((f,i)=>btn('go:'+i,portrait(f)+'<section><b>'+(i?'Elite ':isBoss(f)?'Boss · ':'')+foes[f][0]+'</b><small class="prize">'+seqs[foes[f][4]][0]+'</small><small>'+foes[f][3]+'</small>'+pathGoal(i)+(i?'<small class="prize">Bonus relic and 18 extra gold</small>':'')+'</section><aside>'+health(f,s.floor+1,!!i)+' HP</aside>','line')).join('')}`,'Camp · Floor '+s.floor,true)
  }else if(s.mode==='lost'||s.mode==='won'){
   let win=s.mode==='won'
-  popup(win?'The tower falls':'Expedition ended',`<p>${win?'You defeated '+foes[s.foe][0]+' and reached the observatory.':foes[s.foe][0]+' stopped your climb on floor '+s.floor+'.'}</p><div class="summary"><b>${s.total} damage</b><b>${s.castsMade} casts</b><b>${s.longest} longest run</b></div><p>${s.weaves} transforms · ${s.links.length} links activated</p><p>Largest indexed term · ${pretty(s.peak||0)}</p><p>Sequences cast · ${s.seen.map(i=>seqs[i][0]).join(', ')||'None'}</p><p>${meta.best>=3?'Starting relics unlocked.':'Clear floor 3 to unlock starting relics.'}</p>${reviewRun()}${btn('restart','Play again','primary full')}`,levelName()+' · Floor '+s.floor+' / '+finalFloor(),true)
+  if(s.seed&&s.seed===dailySeed()){
+   meta.daily??={}
+   meta.daily[dayKey()]={floor:s.floor,won:win,tier:grade(),mode:s.journey?.mode||'normal'}
+   save()
+  }
+  popup(win?'The tower falls':'Expedition ended',`<p>${win?'You defeated '+foes[s.foe][0]+' and reached the observatory.':foes[s.foe][0]+' stopped your climb on floor '+s.floor+'.'}</p><div class="summary"><b>${s.total} damage</b><b>${s.castsMade} casts</b><b>${s.longest} longest run</b></div><p>${s.weaves} transforms · ${s.links.length} links activated</p><p>Largest indexed term · ${pretty(s.peak||0)}</p><p>Sequences cast · ${s.seen.map(i=>seqs[i][0]).join(', ')||'None'}</p><p>${meta.best>=3?'Starting relics unlocked.':'Clear floor 3 to unlock starting relics.'}</p>${reviewRun()}${state.seed?'<p class="seedline">Seed <b>'+seedCode(state.seed)+'</b> · share it to set someone the same climb.</p>':''}${btn('restart','Play again','primary full')}`,grades[grade()][0]+' · '+levelName()+' · Floor '+s.floor+' / '+finalFloor(),true)
  }
 }
 function hit(enemy,loss,extra){
@@ -239,6 +269,8 @@ document.addEventListener('keydown',e=>{
  if(c)action('card:'+c.id)
  if(k==='enter'&&document.activeElement.tagName==='BUTTON')return
  let cmd={enter:'cast',h:'hint',t:'weave',a:'atlas',escape:'clear',e:'end',c:'codex'}[k]
+ if(cmd==='weave'&&!canTransform())cmd=null
+ if(cmd==='atlas'&&!canLink())cmd=null
  if(cmd){e.preventDefault();action(cmd)}
 })
 render()

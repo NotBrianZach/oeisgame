@@ -1,6 +1,6 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const script=fs.readFileSync('dist/engine.js','utf8')
+const script=fs.readFileSync('game/engine.js','utf8')
 eval(script+`
 newGame();state.indexMode=false
 let s=state

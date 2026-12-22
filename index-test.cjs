@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-eval(['engine','lessons','study','lens'].map(f=>fs.readFileSync('dist/'+f+'.js','utf8')).join('\n')+`
+eval(['engine','lessons','study','lens'].map(f=>fs.readFileSync('game/'+f+'.js','utf8')).join('\n')+`
 newGame()
 let total=0,high=0,triggers=new Set()
 assert.equal(abilities.length,seqs.length)

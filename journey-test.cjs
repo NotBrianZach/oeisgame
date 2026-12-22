@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
-eval(fs.readFileSync('dist/engine.js','utf8')+`
+eval(fs.readFileSync('game/engine.js','utf8')+`
 let seed=123
 Math.random=()=>((seed=seed*16807%2147483647)/2147483647)
 function roundTrip(){

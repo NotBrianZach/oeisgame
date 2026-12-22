@@ -1,8 +1,10 @@
 // Reproducible policy comparisons, never a prediction of human win rates.
 // node balance.cjs [runs per policy] [mode, ...]  (ENGINE can point at a baseline)
+// TIER=0..3 selects a complexity grade; the default is College.
 const fs=require('node:fs')
 const runs=Number(process.argv[2]||60),modes=process.argv.length>3?process.argv.slice(3):['normal','hard']
-eval(fs.readFileSync(process.env.ENGINE||'dist/engine.js','utf8')+`
+const tier=process.env.TIER==null?2:Number(process.env.TIER)
+eval(fs.readFileSync(process.env.ENGINE||'game/engine.js','utf8')+`
 for(const mode of modes)for(const policy of ['strike','guard','adapt']){
  let losses=Array(7).fill(0),turns=losses.slice(),visits=losses.slice(),damage=losses.slice(),wins=0,one=0,casts=0,linksMade=0,escape=0
  let bossesFaced={}
@@ -10,7 +12,8 @@ for(const mode of modes)for(const policy of ['strike','guard','adapt']){
   let z=(seed*2654435761)%2147483647
   Math.random=()=>((z=z*16807%2147483647)/2147483647)
   meta={wins:0,best:0,known:[],sound:false}
-  newGame(mode==='hard','',(seed-1)%3,7,mode)
+  let jobs=typeof jobPool==='function'?jobPool(tier):[0,1,2]
+  newGame(mode==='hard','',jobs[(seed-1)%jobs.length],7,mode,false,{tier})
   let s=state
   while(s.mode==='battle'){
    let i=s.floor-1
@@ -64,6 +67,6 @@ for(const mode of modes)for(const policy of ['strike','guard','adapt']){
   linksMade+=s.links.length
  }
  const means=xs=>xs.map((x,i)=>+(x/(visits[i]||1)).toFixed(1))
- console.log(JSON.stringify({mode,policy,runs,wins,losses,meanTurns:means(turns),meanLoss:means(damage),oneTurn:one,bossesFaced,linksPerRun:+(linksMade/runs).toFixed(1)}))
+ console.log(JSON.stringify({mode,policy,tier,runs,wins,losses,meanTurns:means(turns),meanLoss:means(damage),oneTurn:one,bossesFaced,linksPerRun:+(linksMade/runs).toFixed(1)}))
 }
 `)

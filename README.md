@@ -1,33 +1,52 @@
 # Sequencebreaker
 
-A browser roguelite about finding patterns in integer sequences. Choose a scholar, build a deck and climb seven floors to face one of three bosses. Each enemy has a mathematical rule you can use against it.
+A browser roguelite about finding patterns in integer sequences. Choose a complexity and a scholar, build a deck and climb seven floors to face one of three bosses. Each enemy has a mathematical rule you can use against it.
 
-<img src="dist/scholars.png" alt="The Arithmetician, Analyst and Geometer" width="540">
+<img src="game/scholars.webp" alt="The Arithmetician, Analyst and Geometer" width="540">
 
 ## Play locally
 
-Open [dist/index.html](dist/index.html) from a local checkout in a modern browser. You can also serve the game over HTTP from the repository root.
+Open [game/index.html](game/index.html) from a local checkout in a modern browser. You can also serve the game over HTTP from the repository root.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory game
 ```
 
 Visit [localhost:8000](http://localhost:8000/). The game runs entirely in the browser. Progress is saved in local storage for that browser and origin. Use the same address and port to resume your run.
 
+## Complexity
+
+Complexity decides which mechanics exist and how much of the interface is drawn. It is independent of difficulty: any complexity can be played on any of the four difficulty modes.
+
+| Complexity | Sequences | Adds | Interface |
+| --- | ---: | --- | --- |
+| Elementary | 11 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
+| **High school** (default) | 22 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
+| College | 34 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
+| Doctorate | 40 | Self-referential and sieve sequences | The full interface, with worked goal hints withheld |
+
+Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
+
+A save written before complexity existed keeps College rules, which is exactly the previous behaviour.
+
+## Seeds and the daily challenge
+
+A run can draw from a seeded stream instead of the system one. The seed fixes the boss, the route, every reward, every roadside trial and every shuffle, so a six-character code replays the whole climb. **Daily** derives one seed per UTC day, so everyone gets the same climb without a server. The code appears in Settings and on the end-of-run summary.
+
 ## First expedition
 
-1. Pick the **Analyst** and select the first four cards in your first Expedition opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
+1. Pick **College**, then the **Analyst**, and select the first four cards in your first Expedition opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
 2. Open **Transform** and choose **Differences**. The gaps are 3, 5 and 7. Play them as Primes to pierce armor or as Odds to draw cards.
 3. Tap the enemy pattern for its counter. Switch to **Numbers** to play the ranks printed in the corners.
 4. Open the **Atlas** to explore connections between sequences. The **Codex** contains worked examples, practice questions and links to the [On-Line Encyclopedia of Integer Sequences](https://oeis.org/).
 
 | Key | Action |
 | --- | --- |
-| 1–8 | Select or deselect a card |
+| 1–6 or 1–8 | Select or deselect a card |
 | Enter | Cast the selection |
-| T | Preview transformations |
+| T | Preview transformations (High school and up) |
 | H | See available plays |
-| A / C | Open Atlas / Codex |
+| A / C | Open Atlas (College and up) / Codex |
 | E | End turn |
 | Esc | Clear selection or dismiss a dialog |
 
@@ -62,24 +81,32 @@ The Observatory Suite is an original score with four region themes, one camp the
 | Tail into Teeth | Low drums mark groups of 3, 5 and 8 |
 | Q.E.D. and Loose Ends | Major and minor endings |
 
-The MP3s in `dist/music/` are ready to play. Serve over HTTP for Web Audio looping, crossfades and position memory. Opening the HTML file directly uses simpler native audio playback.
+The MP3s in `game/music/` are ready to play. Serve over HTTP for Web Audio looping, crossfades and position memory. Opening the HTML file directly uses simpler native audio playback.
 
 To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libmp3lame. Run `python3 compose.py /tmp/sequencebreaker-masters` to regenerate the game tracks and save stereo WAV masters and a continuous MP3 suite in the specified directory. The synths, drums and reverb are generated in code without external samples.
 
 ## Development
 
-The files in `dist/` are the editable source and the complete static game. No build step or dependency installation is required.
+The files in `game/` are the editable source and the complete static game. No build step or dependency installation is required. The artwork is WebP; regenerate it from any source with `ffmpeg -i art.png -c:v libwebp -quality 88`.
 
-- `engine.js` implements the sequences, matching, transformations, enemy rules and campaign.
+- `engine.js` implements the sequences, matching, transformations, enemy rules, complexity grading, the seeded stream and the campaign.
 - `journey.js` renders the difficulty picker, goals, forecast, specializations and journal.
 - `game.js`, `lens.js` and `encounters.js` render battles, card controls and enemy counters.
 - `atlas.js`, `lessons.js` and `study.js` handle the discovery graph, character selection and math lessons.
 - `style.css`, `icons.js` and the PNG sprite sheets and backgrounds provide the artwork and layout.
 
-Run the checks from the repository root with Node.js (tested on Node 24).
+Run the checks from the repository root with Node.js (tested on Node 20, 22 and 24).
 
 ```sh
-node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs && node music-test.cjs
+npm test
+```
+
+Or individually:
+
+```sh
+node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs &&
+node expedition-test.cjs && node journey-test.cjs && node music-test.cjs &&
+node tier-test.cjs && node seed-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.
@@ -88,7 +115,11 @@ Run a reproducible comparison with 75 seeds for each policy and mode.
 TALENTS=1 node balance.cjs 75 study normal hard master
 ```
 
-The three policies prioritize immediate damage, balance damage with block, or also consider counters, effects and transformations. Each takes the regular path, rests at trials and picks relic rewards. Specialization choices alternate by seed. The output tracks wins, deaths, turns, damage per visited floor and boss results. These are simulated policies with limited choices, so human win rates may differ. Omit `TALENTS` to measure the effect of skipping upgrades. Use `node sim.cjs` for the earlier five-floor route.
+Set `TIER=0..3` to measure one complexity; the default is College. The three policies prioritize immediate damage, balance damage with block, or also consider counters, effects and transformations. Each takes the regular path, rests at trials and picks relic rewards. Specialization choices alternate by seed. The output tracks wins, deaths, turns, damage per visited floor and boss results. These are simulated policies with limited choices, so human win rates may differ. Omit `TALENTS` to measure the effect of skipping upgrades. Use `node sim.cjs` for the earlier five-floor route.
+
+## Design notes
+
+[docs/analysis.md](docs/analysis.md) covers the mechanics, the balance data behind the complexity tiers, and future directions.
 
 ## History
 

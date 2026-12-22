@@ -19,15 +19,15 @@ const ctx=vm.createContext({document:dom,window:dom,location:{protocol:'https:'}
  game:{querySelector:()=>({})},modal:{},save:noop,popup:noop,btn:noop,head:noop,settings:noop,
  fetch(url){
   requests.push(url)
-  assert(fs.statSync('dist/'+url).size>50000)
+  assert(fs.statSync('game/'+url).size>50000)
   return Promise.resolve({ok:true,arrayBuffer:async()=>url})
  }})
-vm.runInContext(['engine','music'].map(n=>fs.readFileSync('dist/'+n+'.js','utf8')).join('\n')+
+vm.runInContext(['engine','music'].map(n=>fs.readFileSync('game/'+n+'.js','utf8')).join('\n')+
  '\nlet audio;newGame(false,"",1,7);Object.assign(globalThis,{score,state,meta,getContext:()=>audio})',ctx)
 const {state:s,score,meta}=ctx
 const tick=()=>new Promise(r=>setImmediate(r))
 async function test(){
- assert.deepEqual(fs.readdirSync('dist/music').sort(),Object.keys(score.tracks).map(k=>k+'.mp3').sort())
+ assert.deepEqual(fs.readdirSync('game/music').sort(),Object.keys(score.tracks).map(k=>k+'.mp3').sort())
  for(let [i,name] of ['garden','forest','forest','city','city','stars'].entries())
   assert.equal(score.cue({mode:'battle',floor:i+1,foe:1}),name)
  for(let [id,name] of [[5,'king'],[10,'meridian'],[11,'serpent']])

@@ -1,5 +1,26 @@
 'use strict'
-let pendingLevel='normal'
+let pendingLevel='normal',pendingTier=1,pendingSeed=0
+// Complexity is remembered across runs; most players settle on one and stay.
+function gradeDetail(t){
+ let extra=t===0?'A six-card hand and one way to cast.':t===3?'Worked hints are withheld.':''
+ return grades[t][1]+(extra?' '+extra:'')
+}
+function complexityPicker(){
+ let best=meta.grades?.[pendingTier]
+ return '<div class="levelset">'+grades.map(([label],i)=>btn('grade:'+i,label,pendingTier===i?'current':'')).join('')+'</div>'+
+ '<div class="levelhint">'+gradeDetail(pendingTier)+'<small class="gradefeat">'+gradeSummary(pendingTier)+'</small>'+
+ (best?'<small>Best floor cleared · '+best.best+' / 7 · '+best.wins+' wins</small>':'')+'</div>'
+}
+function seedPicker(){
+ let today=dailySeed(),isDaily=pendingSeed===today
+ let done=meta.daily?.[dayKey()]
+ return '<h3>Seed</h3><div class="levelset">'+
+ btn('seed:0','Random',pendingSeed?'':'current')+
+ btn('seed:'+today,'Daily',isDaily?'current':'')+
+ btn('seedask','Enter code…',pendingSeed&&!isDaily?'current':'')+'</div>'+
+ '<div class="levelhint">'+(pendingSeed?'Seed <b>'+seedCode(pendingSeed)+'</b> fixes the boss, the route, every reward and every trial. Share the code to set the same climb.':'A fresh stream each run.')+
+ (isDaily&&done?'<small>Today · reached floor '+done.floor+(done.won?', cleared':'')+'.</small>':'')+'</div>'
+}
 const levelName=()=>state.journey?levels[state.journey.mode][0]:(state.hard?'Hard':'Classic')
 function difficultyPicker(){
  let best=meta.records?.[pendingLevel]
@@ -8,10 +29,15 @@ function difficultyPicker(){
 function planRun(){
  let s=state,fresh=!!s.planning,scroll=modal.querySelector('[data-cmd=begin]')&&modal.open?modal.scrollTop:0
  let replay=meta.wins&&pendingLevel!=='study'?'<small>After a win, opening hands shuffle and the first four floors favor your least practiced goals.</small>':''
+ // A scholar whose talent needs a gated mechanic cannot be carried into a run.
+ if(!jobPool(pendingTier).includes(pendingJob))pendingJob=jobPool(pendingTier)[0]
+ // The simulations clear this pairing on roughly one seed in fifteen. Say so
+ // rather than hiding the combination.
+ let extreme=pendingTier===0&&pendingLevel==='master'?'<small class="prize">Elementary on Master is a stunt run. The narrow catalogue leaves very little room against the final floors.</small>':''
  let start=btn('begin','Start as '+scholars[pendingJob][0],'primary full')
  let boons=meta.best>=3?'<h3>Starting relic</h3>'+['shift','prism','ink'].map(k=>btn('boon:'+k,relic(k),'line item '+(boon===k?'active':''))).join(''):''
  let warn=fresh||['won','lost'].includes(s.mode)?'':'<small class="prize">Starting a new expedition replaces your current run.</small>'
- popup('Choose your scholar',difficultyPicker()+replay+scholarOptions(true)+boons+warn+start,'Seven floors · Two specializations · One final boss',fresh)
+ popup('Choose your scholar','<h3>Complexity</h3>'+complexityPicker()+'<h3>Difficulty</h3>'+difficultyPicker()+extreme+replay+seedPicker()+'<h3>Scholar</h3>'+scholarOptions(true)+boons+warn+start,'Seven floors · Two specializations · One final boss',fresh)
  modal.scrollTop=scroll
 }
 function skillsPanel(){
@@ -42,7 +68,8 @@ function challengeInfo(){
  let s=state,p=s.journey,[name,desc,hint]=disciplines[p.id],risk=pressure()
  let note=p.done?'Goal complete. '+(risk?'The next goal appears on turn '+(p.until+1)+'.':'You can focus on defeating the enemy now.'):risk?'Meet this goal by the end of turn '+p.until+' to cancel '+risk+' extra attack. '+(danger()?'The current attack already includes this penalty.':'The penalty applies only on the final turn of the challenge.'):'This is a practice goal. There’s no penalty for missing it.'
  let context=fatigue()&&s.lastHits.length?'<p>Last spell · '+seqs[s.lastHits[0]][0]+'. Repeating it immediately cuts damage and block by '+fatigue()+'.</p>':''
- popup(name,'<p>'+desc+' '+note+'</p><div class="spell"><b>Try this</b><small>'+hint+'</small></div>'+context+'<p>The first completed goal in a battle earns 4 gold. Each completion goes into your journal.</p><div class="choices">'+btn('journal','Journal','basic')+btn('enemy','Enemy pattern','basic')+(s.casts&&s.hand.length>1?btn('all','Find plays','basic')+btn('weaveall','Transforms','basic'):'')+'</div>',levelName()+' · Floor '+s.floor+' · Turn '+s.turn)
+ let coaching=grade()>=3?'':'<div class="spell"><b>Try this</b><small>'+hint+'</small></div>'
+ popup(name,'<p>'+desc+' '+note+'</p>'+coaching+context+'<p>The first completed goal in a battle earns 4 gold. Each completion goes into your journal.</p><div class="choices">'+btn('journal','Journal','basic')+btn('enemy','Enemy pattern','basic')+(s.casts&&s.hand.length>1?btn('all','Find plays','basic')+btn('weaveall','Transforms','basic'):'')+'</div>',levelName()+' · Floor '+s.floor+' · Turn '+s.turn)
 }
 function forecast(){
  let s=state,m=match(selected()),hit=predictedLoss(m),attack=intent(m),shield=s.block+(m?.block||0)
@@ -84,7 +111,19 @@ function journeyAction(cmd){
  let [key,arg]=cmd.split(':'),p=state.journey
  switch(key){
  case 'level':pendingLevel=arg;planRun();break
- case 'begin':close();score.fresh();newGame(false,boon,pendingJob,7,pendingLevel);resetSelection();render();sfx([330,392,523]);break
+ case 'grade':pendingTier=Number(arg);planRun();break
+ case 'seed':pendingSeed=Number(arg)>>>0;planRun();break
+ case 'seedask':{
+  let code=prompt('Enter a seed code, or a word to turn into one.','')
+  if(code!=null){
+   code=code.trim()
+   // A six-digit base-36 code round-trips exactly; anything else is hashed.
+   let exact=/^[0-9a-z]{1,7}$/i.test(code)?parseInt(code,36)>>>0:0
+   pendingSeed=!code?0:exact&&seedCode(exact)===code.toUpperCase().padStart(6,'0')?exact:seedOf(code)
+  }
+  planRun();break
+ }
+ case 'begin':close();score.fresh();newGame(false,boon,pendingJob,7,pendingLevel,false,{tier:pendingTier,seed:pendingSeed});resetSelection();render();sfx([330,392,523]);break
  case 'talent':studyPath(+arg);save();stage();break
  case 'goal':if(p)challengeInfo();break
  case 'forecast':forecast();break
