@@ -1,7 +1,8 @@
 # Crediting Codex practice to bza's `knowledge_nodes`
 
-The game half of this is implemented (`game/study.js`, the `breaker.obs.v1`
-outbox). The host half below is **not applied anywhere** — see Blockers.
+The game half is implemented (`game/study.js`, the `breaker.obs.v1` outbox) and the
+outbox now has a reader in bza. The **crediting** half below — writing to
+`knowledge_nodes` — is still applied nowhere. See Status.
 
 ## What the game now emits
 
@@ -123,16 +124,23 @@ This path credits an *answered question*, not a game move, so it is arguably
 outside that rule — but it is close enough to it that the §9 author should say so
 rather than have it inferred here.
 
+## Status, 2026-12-23
+
+The outbox now HAS a reader, and it is not this one. bza's `frontend/lib/games/practiceOutbox.ts` drains `breaker.obs.v1` and `components/games/PracticeRecord.tsx` shows the session's practice on the landing page. It writes to no graph. Three counts — first pick, after a miss, revealed — never a rate, which is the only reason recording per attempt was worth doing.
+
+The crediting path below is still unimplemented and the reasons have narrowed to one that matters: `knowledge_nodes.book_id` is `not null references books (id)`, confirmed in `supabase/setup/archive/62_knowledge_graph_ddl.sql`, so crediting game practice means minting a synthetic `books` row per user. That is a product decision about what a book is, not a wiring detail, and it is the thing to settle before any of the code below runs.
+
 ## Blockers
 
-1. **No writable bza source exists on this machine.** `/tmp/bza` (TempleDB's
-   `repo_url` for project 22) is 41 MB with exactly one non-empty `.ts` file and
-   no `.git`. `~/.local/share/templedb/fhs-deployments/bza/working/` is complete
-   but is a deploy staging directory and not a repo. There is nowhere to commit
-   the code above.
-2. **`knowledge_nodes` has no DDL on disk.** `supabase/setup/15_knowledge_graph.sql`
-   is a 0-byte placeholder. Column shapes here come from `types/index.ts` and the
-   queries, so nullability and foreign keys are inferred, not verified.
+1. ~~No writable bza source exists on this machine.~~ **Resolved.** `templedb edit bza`
+   gives a writable 610-file workspace from the DB, which is authoritative; the
+   GitHub mirror had simply never been published past 552 files.
+2. ~~`knowledge_nodes` has no DDL on disk.~~ **Resolved.** It is at
+   `supabase/setup/archive/62_knowledge_graph_ddl.sql`, read back out of
+   production with information_schema. The earlier claim came from reading the
+   deployment copy, where the older setup files are 0-byte placeholders. The
+   column shapes quoted above are confirmed against it, including that `book_id`
+   is NOT NULL.
 3. The `books` row this hangs off has no design. A synthetic book is a hack; the
    honest home is the concept atlas, which has no per-sequence node yet — see
    `docs/concept-map.json`.
