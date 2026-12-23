@@ -1039,7 +1039,7 @@ function cast(ids,spec){
  if(m.link>=0){
   s.fired.push(m.link)
   if(!s.links.includes(m.link))s.links.push(m.link)
-  if(!meta.links.includes(m.link))meta.links.push(m.link)
+  if(!meta.links.includes(m.link)){meta.links.push(m.link);exportLink(m.link)}
   if(s.stages===7&&chapter(s.floor)===3)s.charges++
  }
  recordCast(m)
@@ -1106,6 +1106,65 @@ function reward(index){
   p.routes=s.ahead.map(n=>n.g)
   if(s.shop===p.puzzle?.[5])s.shop=relicPool().find(x=>!has(x)&&x!==s.shop)
  }
+}
+// A first-time Atlas discovery, written out as a correlation-game offering.
+//
+// ── THERE IS NO postMessage HERE, AND THERE CANNOT BE ─────────────────────
+//
+// The obvious design is to message a host page. It does not work: this bundle is
+// reached by a plain <a> to a static asset and is never framed, so
+// `window.parent === window` and there is nobody on the other end. The host and
+// the bundle do share an origin, which is what makes an outbox work and is also
+// why the bundle must not reach for the host's credentials. So: write a queue,
+// send nothing, and let the host collect on its own terms. Same contract as
+// `breaker.obs.v1` in study.js.
+//
+// ── ONLY LINKS WITH A TRANSFORM ──────────────────────────────────────────
+//
+// A composed offering must carry ordered concrete steps that a second person
+// could perform — that is the guard which keeps composed media honest, and a
+// derivation satisfies it exactly. 15 of the 45 links name a transform and the
+// input it applies to, so those 15 become steps. The other 30 carry prose and no
+// construction; exporting them as composed offerings would be asserting a
+// derivation that does not exist, so they are skipped rather than padded.
+//
+// `framing` is required and never defaulted. The link's own sentence IS the
+// framing — it already says which part of the identity is being pointed at —
+// which is the one piece of luck in this mapping.
+const EXPORTS='breaker.offer.v1'
+function exportLink(j){
+ let [a,b,op,input,text]=links[j]
+ if(op<0||!input?.length)return
+ let out=transforms[op][3](input)
+ try{
+  let q=JSON.parse(localStorage.getItem(EXPORTS)||'[]')
+  if(!Array.isArray(q))q=[]
+  q.push({
+   medium:'theorem',
+   composed:{
+    title:seqs[a][0]+' and '+seqs[b][0],
+    steps:[
+     'Take these terms of '+seqs[a][0]+': '+input.join(', ')+'.',
+     transforms[op][2],
+     'Read the result: '+out.join(', ')+'.',
+     'Those are terms of '+seqs[b][0]+'. '+text
+    ],
+    intent:'shown'
+   },
+   framing:text,
+   // Not `translation`: that one requires the medium to change and the server
+   // refuses a cross-media claim that stayed put. Held constant is the figure,
+   // inverted is which construction reaches it — which is transformation.
+   claimedRelation:'transformation',
+   meta:{
+    a_number_from:seqs[a][1],a_number_to:seqs[b][1],
+    transform:transforms[op][1],witness:input.join(','),
+    complexity:grades[grade()][0],seed:state.seed?seedCode(state.seed):null
+   },
+   at:Date.now()
+  })
+  localStorage.setItem(EXPORTS,JSON.stringify(q.slice(-100)))
+ }catch{}
 }
 // Which nodes are still reachable from where the player stands.
 //

@@ -1,0 +1,2122 @@
+[
+ {
+  "id": "oeis-fibonacci",
+  "name": "Fibonacci (A000045)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fibonacci",
+   "label": "Fibonacci",
+   "hint": "recurrences fibonacci sequence f(n) = f(n−1) + f(n−2)",
+   "match": "^Fibonacci\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000045.",
+  "objectives": [
+   {
+    "id": "oeis-fibonacci-name-from-terms",
+    "statement": "Name Fibonacci from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fibonacci-next-term",
+    "statement": "Compute the next term of Fibonacci from the rule F(n) = F(n−1) + F(n−2).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fibonacci-rule",
+    "conceptId": "oeis-fibonacci",
+    "statement": "Add the two preceding terms. Start with 0 and 1.",
+    "workedExample": {
+     "setup": "F(n) = F(n−1) + F(n−2)",
+     "work": "A staircase with 4 steps has 5 routes if each stride is 1 or 2 steps. Three routes end with a single step and two with a double.",
+     "answer": "The last stride puts each route in exactly one group. That split explains why the two earlier counts add up."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-fibonacci-connection",
+    "conceptId": "oeis-fibonacci",
+    "statement": "The last stride puts each route in exactly one group. That split explains why the two earlier counts add up.",
+    "workedExample": {
+     "setup": "F(n) = F(n−1) + F(n−2)",
+     "work": "A staircase with 4 steps has 5 routes if each stride is 1 or 2 steps. Three routes end with a single step and two with a double.",
+     "answer": "It meets Lucas (A000032)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-primes",
+  "name": "Primes (A000040)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-primes",
+   "label": "Primes",
+   "hint": "factors primes sequence p > 1 with divisors 1 and p",
+   "match": "^Primes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000040.",
+  "objectives": [
+   {
+    "id": "oeis-primes-name-from-terms",
+    "statement": "Name Primes from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-primes-next-term",
+    "statement": "Compute the next term of Primes from the rule p > 1 with divisors 1 and p.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-primes-rule",
+    "conceptId": "oeis-primes",
+    "statement": "Keep integers greater than 1 with exactly two positive divisors.",
+    "workedExample": {
+     "setup": "p > 1 with divisors 1 and p",
+     "work": "Between 7 and 11, the candidates 8, 9 and 10 all fail. The first and last are even, and 9 = 3 × 3.",
+     "answer": "To test a candidate, try prime divisors through its square root. In any factor pair, at least one member is at most that large."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-primes-connection",
+    "conceptId": "oeis-primes",
+    "statement": "To test a candidate, try prime divisors through its square root. In any factor pair, at least one member is at most that large.",
+    "workedExample": {
+     "setup": "p > 1 with divisors 1 and p",
+     "work": "Between 7 and 11, the candidates 8, 9 and 10 all fail. The first and last are even, and 9 = 3 × 3.",
+     "answer": "It meets Semiprimes (A001358)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-powers-of-2",
+  "name": "Powers of 2 (A000079)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-powers-of-2",
+   "label": "Powers of 2",
+   "hint": "powers powers of 2 sequence a(n) = 2ⁿ",
+   "match": "^Powers of 2\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000079.",
+  "objectives": [
+   {
+    "id": "oeis-powers-of-2-name-from-terms",
+    "statement": "Name Powers of 2 from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-powers-of-2-next-term",
+    "statement": "Compute the next term of Powers of 2 from the rule a(n) = 2ⁿ.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-powers-of-2-rule",
+    "conceptId": "oeis-powers-of-2",
+    "statement": "Start at 1. Double at each step.",
+    "workedExample": {
+     "setup": "a(n) = 2ⁿ",
+     "work": "Three switches have 8 settings. A fourth switch gives each old setting an off version and an on version, making 16.",
+     "answer": "In base two each doubling appends a zero. Every power of two has exactly one 1 in binary."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-powers-of-2-connection",
+    "conceptId": "oeis-powers-of-2",
+    "statement": "In base two each doubling appends a zero. Every power of two has exactly one 1 in binary.",
+    "workedExample": {
+     "setup": "a(n) = 2ⁿ",
+     "work": "Three switches have 8 settings. A fourth switch gives each old setting an off version and an on version, making 16.",
+     "answer": "It meets Binary weight (A000120)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-counting",
+  "name": "Counting (A000027)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-counting",
+   "label": "Counting",
+   "hint": "counting counting sequence a(n) = n",
+   "match": "^Counting\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000027.",
+  "objectives": [
+   {
+    "id": "oeis-counting-name-from-terms",
+    "statement": "Name Counting from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-counting-next-term",
+    "statement": "Compute the next term of Counting from the rule a(n) = n.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-counting-rule",
+    "conceptId": "oeis-counting",
+    "statement": "Start at 1 and add 1 at every step.",
+    "workedExample": {
+     "setup": "a(n) = n",
+     "work": "The fifth positive integer is 5. Taking the gap between each pair produces 1, 1, 1, 1, …",
+     "answer": "Running totals turn counting numbers into triangular numbers. Taking differences reverses that operation."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-counting-connection",
+    "conceptId": "oeis-counting",
+    "statement": "Running totals turn counting numbers into triangular numbers. Taking differences reverses that operation.",
+    "workedExample": {
+     "setup": "a(n) = n",
+     "work": "The fifth positive integer is 5. Taking the gap between each pair produces 1, 1, 1, 1, …",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-evens",
+  "name": "Evens (A005843)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-evens",
+   "label": "Evens",
+   "hint": "counting evens sequence a(n) = 2n",
+   "match": "^Evens\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A005843.",
+  "objectives": [
+   {
+    "id": "oeis-evens-name-from-terms",
+    "statement": "Name Evens from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-evens-next-term",
+    "statement": "Compute the next term of Evens from the rule a(n) = 2n.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-evens-rule",
+    "conceptId": "oeis-evens",
+    "statement": "Take every second integer starting at 0.",
+    "workedExample": {
+     "setup": "a(n) = 2n",
+     "work": "Six objects make three pairs with none left over. The next complete pair brings the total to eight.",
+     "answer": "Doubling any integer gives an even number. Doubling a power of two keeps it in both families."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-evens-connection",
+    "conceptId": "oeis-evens",
+    "statement": "Doubling any integer gives an even number. Doubling a power of two keeps it in both families.",
+    "workedExample": {
+     "setup": "a(n) = 2n",
+     "work": "Six objects make three pairs with none left over. The next complete pair brings the total to eight.",
+     "answer": "It meets Powers of 2 (A000079)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-odds",
+  "name": "Odds (A005408)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-odds",
+   "label": "Odds",
+   "hint": "counting odds sequence a(n) = 2n + 1",
+   "match": "^Odds\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A005408.",
+  "objectives": [
+   {
+    "id": "oeis-odds-name-from-terms",
+    "statement": "Name Odds from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-odds-next-term",
+    "statement": "Compute the next term of Odds from the rule a(n) = 2n + 1.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-odds-rule",
+    "conceptId": "oeis-odds",
+    "statement": "Start at 1 and add 2 at each step.",
+    "workedExample": {
+     "setup": "a(n) = 2n + 1",
+     "work": "Seven objects make three pairs and a leftover. The next odd number adds another pair.",
+     "answer": "The first four odd numbers sum to 16. Each new odd number wraps an L-shaped border around the previous square."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-odds-connection",
+    "conceptId": "oeis-odds",
+    "statement": "The first four odd numbers sum to 16. Each new odd number wraps an L-shaped border around the previous square.",
+    "workedExample": {
+     "setup": "a(n) = 2n + 1",
+     "work": "Seven objects make three pairs and a leftover. The next odd number adds another pair.",
+     "answer": "It meets Squares (A000290)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-squares",
+  "name": "Squares (A000290)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-squares",
+   "label": "Squares",
+   "hint": "geometry squares sequence a(n) = n²",
+   "match": "^Squares\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000290.",
+  "objectives": [
+   {
+    "id": "oeis-squares-name-from-terms",
+    "statement": "Name Squares from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-squares-next-term",
+    "statement": "Compute the next term of Squares from the rule a(n) = n².",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-squares-rule",
+    "conceptId": "oeis-squares",
+    "statement": "Multiply each integer by itself.",
+    "workedExample": {
+     "setup": "a(n) = n²",
+     "work": "Grow a 3 × 3 grid into a 4 × 4 grid. Add a row of 3 and a column of 4. The new border has 7 dots.",
+     "answer": "The difference between successive squares is always odd because (n + 1)² − n² = 2n + 1."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-squares-connection",
+    "conceptId": "oeis-squares",
+    "statement": "The difference between successive squares is always odd because (n + 1)² − n² = 2n + 1.",
+    "workedExample": {
+     "setup": "a(n) = n²",
+     "work": "Grow a 3 × 3 grid into a 4 × 4 grid. Add a row of 3 and a column of 4. The new border has 7 dots.",
+     "answer": "It meets Odds (A005408)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-triangular",
+  "name": "Triangular (A000217)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-triangular",
+   "label": "Triangular",
+   "hint": "geometry triangular sequence t(n) = n(n + 1) / 2",
+   "match": "^Triangular\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000217.",
+  "objectives": [
+   {
+    "id": "oeis-triangular-name-from-terms",
+    "statement": "Name Triangular from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-triangular-next-term",
+    "statement": "Compute the next term of Triangular from the rule T(n) = n(n + 1) / 2.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-triangular-rule",
+    "conceptId": "oeis-triangular",
+    "statement": "Keep a running total of the counting numbers.",
+    "workedExample": {
+     "setup": "T(n) = n(n + 1) / 2",
+     "work": "Rows of 1, 2, 3 and 4 dots make a triangle of 10. Rotate a second copy to fill a 4 × 5 rectangle.",
+     "answer": "Two identical triangles make one oblong. Halving the rectangle gives the formula."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-triangular-connection",
+    "conceptId": "oeis-triangular",
+    "statement": "Two identical triangles make one oblong. Halving the rectangle gives the formula.",
+    "workedExample": {
+     "setup": "T(n) = n(n + 1) / 2",
+     "work": "Rows of 1, 2, 3 and 4 dots make a triangle of 10. Rotate a second copy to fill a 4 × 5 rectangle.",
+     "answer": "It meets Oblong (A002378)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-pell",
+  "name": "Pell (A000129)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-pell",
+   "label": "Pell",
+   "hint": "recurrences pell sequence p(n) = 2p(n−1) + p(n−2)",
+   "match": "^Pell\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000129.",
+  "objectives": [
+   {
+    "id": "oeis-pell-name-from-terms",
+    "statement": "Name Pell from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-pell-next-term",
+    "statement": "Compute the next term of Pell from the rule P(n) = 2P(n−1) + P(n−2).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-pell-rule",
+    "conceptId": "oeis-pell",
+    "statement": "Start with 0 and 1. Double the last term and add the one before it.",
+    "workedExample": {
+     "setup": "P(n) = 2P(n−1) + P(n−2)",
+     "work": "Tile a strip of length three using single tiles of two colors and plain dominoes. There are 8 all-single tilings and 4 with a domino.",
+     "answer": "The single tile has two colors, so the previous count gets doubled. Fibonacci uses just one color."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-pell-connection",
+    "conceptId": "oeis-pell",
+    "statement": "The single tile has two colors, so the previous count gets doubled. Fibonacci uses just one color.",
+    "workedExample": {
+     "setup": "P(n) = 2P(n−1) + P(n−2)",
+     "work": "Tile a strip of length three using single tiles of two colors and plain dominoes. There are 8 all-single tilings and 4 with a domino.",
+     "answer": "It meets Fibonacci (A000045)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-pentagonal",
+  "name": "Pentagonal (A000326)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-pentagonal",
+   "label": "Pentagonal",
+   "hint": "geometry pentagonal sequence a(n) = n(3n − 1) / 2",
+   "match": "^Pentagonal\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000326.",
+  "objectives": [
+   {
+    "id": "oeis-pentagonal-name-from-terms",
+    "statement": "Name Pentagonal from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-pentagonal-next-term",
+    "statement": "Compute the next term of Pentagonal from the rule a(n) = n(3n − 1) / 2.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-pentagonal-rule",
+    "conceptId": "oeis-pentagonal",
+    "statement": "Start with 1. Add 4, then 7, then 10. Each new gap is 3 larger.",
+    "workedExample": {
+     "setup": "a(n) = n(3n − 1) / 2",
+     "work": "The fifth pentagonal number is 35. It follows 22 by adding 13. The next layer adds 16.",
+     "answer": "Each pentagonal number is a square plus the preceding triangular number. For example, 25 + 10 = 35."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-pentagonal-connection",
+    "conceptId": "oeis-pentagonal",
+    "statement": "Each pentagonal number is a square plus the preceding triangular number. For example, 25 + 10 = 35.",
+    "workedExample": {
+     "setup": "a(n) = n(3n − 1) / 2",
+     "work": "The fifth pentagonal number is 35. It follows 22 by adding 13. The next layer adds 16.",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-powers-of-3",
+  "name": "Powers of 3 (A000244)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-powers-of-3",
+   "label": "Powers of 3",
+   "hint": "powers powers of 3 sequence a(n) = 3ⁿ",
+   "match": "^Powers of 3\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000244.",
+  "objectives": [
+   {
+    "id": "oeis-powers-of-3-name-from-terms",
+    "statement": "Name Powers of 3 from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-powers-of-3-next-term",
+    "statement": "Compute the next term of Powers of 3 from the rule a(n) = 3ⁿ.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-powers-of-3-rule",
+    "conceptId": "oeis-powers-of-3",
+    "statement": "Start at 1 and triple the previous term.",
+    "workedExample": {
+     "setup": "a(n) = 3ⁿ",
+     "work": "Each of three slots can be red, green or blue. Independent choices multiply, giving 3 × 3 × 3 = 27 patterns.",
+     "answer": "Swap three choices for two and you get the powers of two. In base three, 27 is written 1000."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-powers-of-3-connection",
+    "conceptId": "oeis-powers-of-3",
+    "statement": "Swap three choices for two and you get the powers of two. In base three, 27 is written 1000.",
+    "workedExample": {
+     "setup": "a(n) = 3ⁿ",
+     "work": "Each of three slots can be red, green or blue. Independent choices multiply, giving 3 × 3 × 3 = 27 patterns.",
+     "answer": "It meets Powers of 2 (A000079)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-oblong",
+  "name": "Oblong (A002378)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-oblong",
+   "label": "Oblong",
+   "hint": "geometry oblong sequence a(n) = n(n + 1)",
+   "match": "^Oblong\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A002378.",
+  "objectives": [
+   {
+    "id": "oeis-oblong-name-from-terms",
+    "statement": "Name Oblong from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-oblong-next-term",
+    "statement": "Compute the next term of Oblong from the rule a(n) = n(n + 1).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-oblong-rule",
+    "conceptId": "oeis-oblong",
+    "statement": "Multiply neighboring integers.",
+    "workedExample": {
+     "setup": "a(n) = n(n + 1)",
+     "work": "Twelve dots form a 3 × 4 rectangle. The next rectangle has 4 × 5 = 20 dots.",
+     "answer": "Consecutive integers always include an even one, so every oblong is even. The gaps also form the evens, starting at 4 here."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-oblong-connection",
+    "conceptId": "oeis-oblong",
+    "statement": "Consecutive integers always include an even one, so every oblong is even. The gaps also form the evens, starting at 4 here.",
+    "workedExample": {
+     "setup": "a(n) = n(n + 1)",
+     "work": "Twelve dots form a 3 × 4 rectangle. The next rectangle has 4 × 5 = 20 dots.",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-lucas",
+  "name": "Lucas (A000032)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-lucas",
+   "label": "Lucas",
+   "hint": "recurrences lucas sequence l(0) = 2, l(1) = 1",
+   "match": "^Lucas\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000032.",
+  "objectives": [
+   {
+    "id": "oeis-lucas-name-from-terms",
+    "statement": "Name Lucas from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-lucas-next-term",
+    "statement": "Compute the next term of Lucas from the rule L(0) = 2, L(1) = 1.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-lucas-rule",
+    "conceptId": "oeis-lucas",
+    "statement": "Use the Fibonacci rule with a different starting pair, 2 and 1.",
+    "workedExample": {
+     "setup": "L(0) = 2, L(1) = 1",
+     "work": "Both Lucas and Fibonacci add the previous two terms. Lucas begins 2, 1, so its next terms are 3, 4, 7 and 11.",
+     "answer": "The rule alone does not determine a sequence. Initial values matter. Each Lucas term after the first also sums two Fibonacci neighbors, such as 3 + 8 = 11."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-lucas-connection",
+    "conceptId": "oeis-lucas",
+    "statement": "The rule alone does not determine a sequence. Initial values matter. Each Lucas term after the first also sums two Fibonacci neighbors, such as 3 + 8 = 11.",
+    "workedExample": {
+     "setup": "L(0) = 2, L(1) = 1",
+     "work": "Both Lucas and Fibonacci add the previous two terms. Lucas begins 2, 1, so its next terms are 3, 4, 7 and 11.",
+     "answer": "It meets Fibonacci (A000045)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-tribonacci",
+  "name": "Tribonacci (A000073)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-tribonacci",
+   "label": "Tribonacci",
+   "hint": "recurrences tribonacci sequence t(n) = t(n−1) + t(n−2) + t(n−3)",
+   "match": "^Tribonacci\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000073.",
+  "objectives": [
+   {
+    "id": "oeis-tribonacci-name-from-terms",
+    "statement": "Name Tribonacci from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-tribonacci-next-term",
+    "statement": "Compute the next term of Tribonacci from the rule T(n) = T(n−1) + T(n−2) + T(n−3).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-tribonacci-rule",
+    "conceptId": "oeis-tribonacci",
+    "statement": "Start with 0, 0, 1. Sum the last three terms.",
+    "workedExample": {
+     "setup": "T(n) = T(n−1) + T(n−2) + T(n−3)",
+     "work": "A flight of four stairs has seven routes using strides of 1, 2 or 3. Group the routes by last stride to get 4 + 2 + 1.",
+     "answer": "Fibonacci counts the same trip with only two stride lengths. Adding a third length adds a third term to the recurrence."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-tribonacci-connection",
+    "conceptId": "oeis-tribonacci",
+    "statement": "Fibonacci counts the same trip with only two stride lengths. Adding a third length adds a third term to the recurrence.",
+    "workedExample": {
+     "setup": "T(n) = T(n−1) + T(n−2) + T(n−3)",
+     "work": "A flight of four stairs has seven routes using strides of 1, 2 or 3. Group the routes by last stride to get 4 + 2 + 1.",
+     "answer": "It meets Fibonacci (A000045)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-jacobsthal",
+  "name": "Jacobsthal (A001045)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-jacobsthal",
+   "label": "Jacobsthal",
+   "hint": "recurrences jacobsthal sequence j(n) = j(n−1) + 2j(n−2)",
+   "match": "^Jacobsthal\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001045.",
+  "objectives": [
+   {
+    "id": "oeis-jacobsthal-name-from-terms",
+    "statement": "Name Jacobsthal from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-jacobsthal-next-term",
+    "statement": "Compute the next term of Jacobsthal from the rule J(n) = J(n−1) + 2J(n−2).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-jacobsthal-rule",
+    "conceptId": "oeis-jacobsthal",
+    "statement": "Start with 0 and 1. Add the last term to twice its predecessor.",
+    "workedExample": {
+     "setup": "J(n) = J(n−1) + 2J(n−2)",
+     "work": "For a strip of length three, allow plain squares or dominoes of two colors. One all-square tiling plus four with a domino gives five.",
+     "answer": "Pell doubles the contribution of single tiles. Jacobsthal doubles the contribution of dominoes instead."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-jacobsthal-connection",
+    "conceptId": "oeis-jacobsthal",
+    "statement": "Pell doubles the contribution of single tiles. Jacobsthal doubles the contribution of dominoes instead.",
+    "workedExample": {
+     "setup": "J(n) = J(n−1) + 2J(n−2)",
+     "work": "For a strip of length three, allow plain squares or dominoes of two colors. One all-square tiling plus four with a domino gives five.",
+     "answer": "It meets Pell (A000129)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-catalan",
+  "name": "Catalan (A000108)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-catalan",
+   "label": "Catalan",
+   "hint": "counting catalan sequence c(n) = choose(2n, n) / (n + 1)",
+   "match": "^Catalan\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000108.",
+  "objectives": [
+   {
+    "id": "oeis-catalan-name-from-terms",
+    "statement": "Name Catalan from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-catalan-next-term",
+    "statement": "Compute the next term of Catalan from the rule C(n) = choose(2n, n) / (n + 1).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-catalan-rule",
+    "conceptId": "oeis-catalan",
+    "statement": "Count balanced strings made from n pairs of parentheses.",
+    "workedExample": {
+     "setup": "C(n) = choose(2n, n) / (n + 1)",
+     "work": "Two pairs have just two legal arrangements, (()) and ()(). With three pairs, put 0, 1 or 2 pairs inside the first matching pair. The counts are 2, 1 and 2.",
+     "answer": "Every nonempty balanced string splits uniquely into an inside and a remainder. Multiply their counts, then sum over all split positions."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-catalan-connection",
+    "conceptId": "oeis-catalan",
+    "statement": "Every nonempty balanced string splits uniquely into an inside and a remainder. Multiply their counts, then sum over all split positions.",
+    "workedExample": {
+     "setup": "C(n) = choose(2n, n) / (n + 1)",
+     "work": "Two pairs have just two legal arrangements, (()) and ()(). With three pairs, put 0, 1 or 2 pairs inside the first matching pair. The counts are 2, 1 and 2.",
+     "answer": "It meets Motzkin (A001006)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-bell",
+  "name": "Bell (A000110)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-bell",
+   "label": "Bell",
+   "hint": "counting bell sequence b(n + 1) = σ choose(n, k) b(k)",
+   "match": "^Bell\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000110.",
+  "objectives": [
+   {
+    "id": "oeis-bell-name-from-terms",
+    "statement": "Name Bell from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-bell-next-term",
+    "statement": "Compute the next term of Bell from the rule B(n + 1) = Σ choose(n, k) B(k).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-bell-rule",
+    "conceptId": "oeis-bell",
+    "statement": "Count ways to divide n distinct objects into nonempty groups. Group order does not matter.",
+    "workedExample": {
+     "setup": "B(n + 1) = Σ choose(n, k) B(k)",
+     "work": "Three people A, B and C can sit together, all apart, or as one of three possible pairs plus a singleton. That gives five groupings.",
+     "answer": "Fix one person. Choose k of the other n to sit outside their group. Those k people can be grouped in B(k) ways. Sum from k = 0 through n."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-bell-connection",
+    "conceptId": "oeis-bell",
+    "statement": "Fix one person. Choose k of the other n to sit outside their group. Those k people can be grouped in B(k) ways. Sum from k = 0 through n.",
+    "workedExample": {
+     "setup": "B(n + 1) = Σ choose(n, k) B(k)",
+     "work": "Three people A, B and C can sit together, all apart, or as one of three possible pairs plus a singleton. That gives five groupings.",
+     "answer": "It meets Partitions (A000041)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-partitions",
+  "name": "Partitions (A000041)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-partitions",
+   "label": "Partitions",
+   "hint": "counting partitions sequence p(n) counts unordered sums of n",
+   "match": "^Partitions\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000041.",
+  "objectives": [
+   {
+    "id": "oeis-partitions-name-from-terms",
+    "statement": "Name Partitions from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-partitions-next-term",
+    "statement": "Compute the next term of Partitions from the rule p(n) counts unordered sums of n.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-partitions-rule",
+    "conceptId": "oeis-partitions",
+    "statement": "Count sums of positive integers equal to n, ignoring the order of the summands.",
+    "workedExample": {
+     "setup": "p(n) counts unordered sums of n",
+     "work": "The five partitions of 4 are 4, 3+1, 2+2, 2+1+1 and 1+1+1+1. Writing 1+3 gives the same partition as 3+1.",
+     "answer": "For Bell numbers the objects have identities. Integer partitions only remember how big each group is."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-partitions-connection",
+    "conceptId": "oeis-partitions",
+    "statement": "For Bell numbers the objects have identities. Integer partitions only remember how big each group is.",
+    "workedExample": {
+     "setup": "p(n) counts unordered sums of n",
+     "work": "The five partitions of 4 are 4, 3+1, 2+2, 2+1+1 and 1+1+1+1. Writing 1+3 gives the same partition as 3+1.",
+     "answer": "It meets Bell (A000110)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-factorials",
+  "name": "Factorials (A000142)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-factorials",
+   "label": "Factorials",
+   "hint": "counting factorials sequence n! = n × (n−1)!",
+   "match": "^Factorials\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000142.",
+  "objectives": [
+   {
+    "id": "oeis-factorials-name-from-terms",
+    "statement": "Name Factorials from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-factorials-next-term",
+    "statement": "Compute the next term of Factorials from the rule n! = n × (n−1)!.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-factorials-rule",
+    "conceptId": "oeis-factorials",
+    "statement": "Multiply by 1, then 2, then 3 and so on, starting with 0! = 1.",
+    "workedExample": {
+     "setup": "n! = n × (n−1)!",
+     "work": "With four distinct books you have 4 choices for the first slot, then 3 choices, then 2, then 1. That gives 24 arrangements.",
+     "answer": "There is exactly one way to arrange no books. This is why 0! and 1! both equal 1."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-factorials-connection",
+    "conceptId": "oeis-factorials",
+    "statement": "There is exactly one way to arrange no books. This is why 0! and 1! both equal 1.",
+    "workedExample": {
+     "setup": "n! = n × (n−1)!",
+     "work": "With four distinct books you have 4 choices for the first slot, then 3 choices, then 2, then 1. That gives 24 arrangements.",
+     "answer": "It meets Catalan (A000108)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-mersenne",
+  "name": "Mersenne (A000225)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-mersenne",
+   "label": "Mersenne",
+   "hint": "powers mersenne sequence m(n) = 2ⁿ − 1",
+   "match": "^Mersenne\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000225.",
+  "objectives": [
+   {
+    "id": "oeis-mersenne-name-from-terms",
+    "statement": "Name Mersenne from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-mersenne-next-term",
+    "statement": "Compute the next term of Mersenne from the rule M(n) = 2ⁿ − 1.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-mersenne-rule",
+    "conceptId": "oeis-mersenne",
+    "statement": "Take one less than each power of two.",
+    "workedExample": {
+     "setup": "M(n) = 2ⁿ − 1",
+     "work": "Four switches have 16 patterns. Exclude the all-off pattern and 15 remain.",
+     "answer": "Binary 1111 equals 15. Doubling shifts the digits left and adding 1 fills the open place. Mersenne numbers can be composite."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-mersenne-connection",
+    "conceptId": "oeis-mersenne",
+    "statement": "Binary 1111 equals 15. Doubling shifts the digits left and adding 1 fills the open place. Mersenne numbers can be composite.",
+    "workedExample": {
+     "setup": "M(n) = 2ⁿ − 1",
+     "work": "Four switches have 16 patterns. Exclude the all-off pattern and 15 remain.",
+     "answer": "It meets Powers of 2 (A000079)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-hex-rings",
+  "name": "Hex rings (A003215)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-hex-rings",
+   "label": "Hex rings",
+   "hint": "geometry hex rings sequence h(n) = 1 + 3n(n + 1)",
+   "match": "^Hex rings\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A003215.",
+  "objectives": [
+   {
+    "id": "oeis-hex-rings-name-from-terms",
+    "statement": "Name Hex rings from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-hex-rings-next-term",
+    "statement": "Compute the next term of Hex rings from the rule H(n) = 1 + 3n(n + 1).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-hex-rings-rule",
+    "conceptId": "oeis-hex-rings",
+    "statement": "Build a centered hexagon from a single dot. Surround it with rings of 6, 12, 18, … dots.",
+    "workedExample": {
+     "setup": "H(n) = 1 + 3n(n + 1)",
+     "work": "One center dot surrounded by 6 dots makes 7. A second ring of 12 makes 19. The third adds 18 to reach 37.",
+     "answer": "Six copies of the nth triangular number wrap around one center. The ring count begins at zero."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-hex-rings-connection",
+    "conceptId": "oeis-hex-rings",
+    "statement": "Six copies of the nth triangular number wrap around one center. The ring count begins at zero.",
+    "workedExample": {
+     "setup": "H(n) = 1 + 3n(n + 1)",
+     "work": "One center dot surrounded by 6 dots makes 7. A second ring of 12 makes 19. The third adds 18 to reach 37.",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-cubes",
+  "name": "Cubes (A000578)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-cubes",
+   "label": "Cubes",
+   "hint": "geometry cubes sequence a(n) = n³",
+   "match": "^Cubes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000578.",
+  "objectives": [
+   {
+    "id": "oeis-cubes-name-from-terms",
+    "statement": "Name Cubes from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-cubes-next-term",
+    "statement": "Compute the next term of Cubes from the rule a(n) = n³.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-cubes-rule",
+    "conceptId": "oeis-cubes",
+    "statement": "Multiply three copies of the same integer.",
+    "workedExample": {
+     "setup": "a(n) = n³",
+     "work": "A 3 × 3 × 3 cube has 3 layers of 9 little cubes, so it holds 27.",
+     "answer": "Adding the first three cubes gives 1 + 8 + 27 = 36. That equals the square of the third triangular number, 6²."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-cubes-connection",
+    "conceptId": "oeis-cubes",
+    "statement": "Adding the first three cubes gives 1 + 8 + 27 = 36. That equals the square of the third triangular number, 6².",
+    "workedExample": {
+     "setup": "a(n) = n³",
+     "work": "A 3 × 3 × 3 cube has 3 layers of 9 little cubes, so it holds 27.",
+     "answer": "It meets Square pyramids (A000330)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-square-pyramids",
+  "name": "Square pyramids (A000330)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-square-pyramids",
+   "label": "Square pyramids",
+   "hint": "geometry square pyramids sequence a(n) = 1² + 2² + … + n²",
+   "match": "^Square pyramids\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000330.",
+  "objectives": [
+   {
+    "id": "oeis-square-pyramids-name-from-terms",
+    "statement": "Name Square pyramids from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-square-pyramids-next-term",
+    "statement": "Compute the next term of Square pyramids from the rule a(n) = 1² + 2² + … + n².",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-square-pyramids-rule",
+    "conceptId": "oeis-square-pyramids",
+    "statement": "Stack square layers with sides 1, 2, 3 and so on.",
+    "workedExample": {
+     "setup": "a(n) = 1² + 2² + … + n²",
+     "work": "A pyramid of four square layers needs 1 + 4 + 9 + 16 = 30 stones.",
+     "answer": "Take differences to recover the square numbers. The total also equals n(n + 1)(2n + 1) / 6."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-square-pyramids-connection",
+    "conceptId": "oeis-square-pyramids",
+    "statement": "Take differences to recover the square numbers. The total also equals n(n + 1)(2n + 1) / 6.",
+    "workedExample": {
+     "setup": "a(n) = 1² + 2² + … + n²",
+     "work": "A pyramid of four square layers needs 1 + 4 + 9 + 16 = 30 stones.",
+     "answer": "It meets Squares (A000290)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-tetrahedral",
+  "name": "Tetrahedral (A000292)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-tetrahedral",
+   "label": "Tetrahedral",
+   "hint": "geometry tetrahedral sequence a(n) = n(n + 1)(n + 2) / 6",
+   "match": "^Tetrahedral\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000292.",
+  "objectives": [
+   {
+    "id": "oeis-tetrahedral-name-from-terms",
+    "statement": "Name Tetrahedral from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-tetrahedral-next-term",
+    "statement": "Compute the next term of Tetrahedral from the rule a(n) = n(n + 1)(n + 2) / 6.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-tetrahedral-rule",
+    "conceptId": "oeis-tetrahedral",
+    "statement": "Stack triangular layers of increasing size.",
+    "workedExample": {
+     "setup": "a(n) = n(n + 1)(n + 2) / 6",
+     "work": "Three triangular layers use 1 + 3 + 6 = 10 balls. A fourth layer adds 10, making 20.",
+     "answer": "The same number counts ways to choose 3 objects from n + 2. Group by the largest chosen object and each group has a triangular count."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-tetrahedral-connection",
+    "conceptId": "oeis-tetrahedral",
+    "statement": "The same number counts ways to choose 3 objects from n + 2. Group by the largest chosen object and each group has a triangular count.",
+    "workedExample": {
+     "setup": "a(n) = n(n + 1)(n + 2) / 6",
+     "work": "Three triangular layers use 1 + 3 + 6 = 10 balls. A fourth layer adds 10, making 20.",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-recam-n",
+  "name": "Recamán (A005132)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-recam-n",
+   "label": "Recamán",
+   "hint": "recurrences recamán sequence try a(n−1) − n first",
+   "match": "^Recamán\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A005132.",
+  "objectives": [
+   {
+    "id": "oeis-recam-n-name-from-terms",
+    "statement": "Name Recamán from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-recam-n-next-term",
+    "statement": "Compute the next term of Recamán from the rule Try a(n−1) − n first.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-recam-n-rule",
+    "conceptId": "oeis-recam-n",
+    "statement": "From 0, take jumps of increasing length. Start with a jump of 1. Subtract if the result is positive and unused. Otherwise add.",
+    "workedExample": {
+     "setup": "Try a(n−1) − n first",
+     "work": "At jump 4 you stand on 6. Subtracting 4 lands on an unused 2. At jump 5, subtracting would go negative, so add 5 to reach 7.",
+     "answer": "You need the history of visited numbers. Forward jumps can revisit a number. The game restores the original jump order after you select cards."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-recam-n-connection",
+    "conceptId": "oeis-recam-n",
+    "statement": "You need the history of visited numbers. Forward jumps can revisit a number. The game restores the original jump order after you select cards.",
+    "workedExample": {
+     "setup": "Try a(n−1) − n first",
+     "work": "At jump 4 you stand on 6. Subtracting 4 lands on an unused 2. At jump 5, subtracting would go negative, so add 5 to reach 7.",
+     "answer": "It meets Golomb (A001462)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-padovan",
+  "name": "Padovan (A000931)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-padovan",
+   "label": "Padovan",
+   "hint": "recurrences padovan sequence p(n) = p(n−2) + p(n−3)",
+   "match": "^Padovan\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000931.",
+  "objectives": [
+   {
+    "id": "oeis-padovan-name-from-terms",
+    "statement": "Name Padovan from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-padovan-next-term",
+    "statement": "Compute the next term of Padovan from the rule P(n) = P(n−2) + P(n−3).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-padovan-rule",
+    "conceptId": "oeis-padovan",
+    "statement": "Skip the last term. Add the two terms just before it. The OEIS seeds are 1, 0, 0.",
+    "workedExample": {
+     "setup": "P(n) = P(n−2) + P(n−3)",
+     "work": "In the block 2, 3, 4, skip 4 and add 2 + 3 to get 5. Then skip 5 and add 3 + 4 to get 7.",
+     "answer": "With OEIS seeds 1, 0, 0 the start is 1, 0, 0, 1, 0, 1, 1, 1. The playable stretch starts at index 5, after the last zero."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-padovan-connection",
+    "conceptId": "oeis-padovan",
+    "statement": "With OEIS seeds 1, 0, 0 the start is 1, 0, 0, 1, 0, 1, 1, 1. The playable stretch starts at index 5, after the last zero.",
+    "workedExample": {
+     "setup": "P(n) = P(n−2) + P(n−3)",
+     "work": "In the block 2, 3, 4, skip 4 and add 2 + 3 to get 5. Then skip 5 and add 3 + 4 to get 7.",
+     "answer": "It meets Tribonacci (A000073)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-happy-numbers",
+  "name": "Happy numbers (A007770)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-happy-numbers",
+   "label": "Happy numbers",
+   "hint": "digits happy numbers sequence repeat the sum of squared digits",
+   "match": "^Happy numbers\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A007770.",
+  "objectives": [
+   {
+    "id": "oeis-happy-numbers-name-from-terms",
+    "statement": "Name Happy numbers from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-happy-numbers-next-term",
+    "statement": "Compute the next term of Happy numbers from the rule Repeat the sum of squared digits.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-happy-numbers-rule",
+    "conceptId": "oeis-happy-numbers",
+    "statement": "Square the decimal digits and add them. Repeat. Keep starting numbers that reach 1.",
+    "workedExample": {
+     "setup": "Repeat the sum of squared digits",
+     "work": "Start with 19. Squaring 1 and 9 gives 82. Next come 68, 100 and finally 1.",
+     "answer": "An unhappy number eventually repeats without reaching 1. For example, 4 reaches 16, then 37, 58, 89, 145, 42, 20 and back to 4."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-happy-numbers-connection",
+    "conceptId": "oeis-happy-numbers",
+    "statement": "An unhappy number eventually repeats without reaching 1. For example, 4 reaches 16, then 37, 58, 89, 145, 42, 20 and back to 4.",
+    "workedExample": {
+     "setup": "Repeat the sum of squared digits",
+     "work": "Start with 19. Squaring 1 and 9 gives 82. Next come 68, 100 and finally 1.",
+     "answer": "It meets Binary weight (A000120)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-abundant",
+  "name": "Abundant (A005101)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-abundant",
+   "label": "Abundant",
+   "hint": "factors abundant sequence sum of proper divisors > n",
+   "match": "^Abundant\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A005101.",
+  "objectives": [
+   {
+    "id": "oeis-abundant-name-from-terms",
+    "statement": "Name Abundant from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-abundant-next-term",
+    "statement": "Compute the next term of Abundant from the rule Sum of proper divisors > n.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-abundant-rule",
+    "conceptId": "oeis-abundant",
+    "statement": "Keep numbers whose positive divisors smaller than the number add up to more than it.",
+    "workedExample": {
+     "setup": "Sum of proper divisors > n",
+     "work": "The proper divisors of 12 are 1, 2, 3, 4 and 6. They total 16, which exceeds 12.",
+     "answer": "Compare 6, whose proper divisors total exactly 6. That makes it perfect. A smaller sum makes a number deficient."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-abundant-connection",
+    "conceptId": "oeis-abundant",
+    "statement": "Compare 6, whose proper divisors total exactly 6. That makes it perfect. A smaller sum makes a number deficient.",
+    "workedExample": {
+     "setup": "Sum of proper divisors > n",
+     "work": "The proper divisors of 12 are 1, 2, 3, 4 and 6. They total 16, which exceeds 12.",
+     "answer": "It meets Composites (A002808)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-lucky-numbers",
+  "name": "Lucky numbers (A000959)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-lucky-numbers",
+   "label": "Lucky numbers",
+   "hint": "counting lucky numbers sequence sieve by surviving positions",
+   "match": "^Lucky numbers\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000959.",
+  "objectives": [
+   {
+    "id": "oeis-lucky-numbers-name-from-terms",
+    "statement": "Name Lucky numbers from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-lucky-numbers-next-term",
+    "statement": "Compute the next term of Lucky numbers from the rule Sieve by surviving positions.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-lucky-numbers-rule",
+    "conceptId": "oeis-lucky-numbers",
+    "statement": "Remove every second integer. The next survivor after 1 is 3, so remove every third survivor. Use 7 next, then 9, and continue.",
+    "workedExample": {
+     "setup": "Sieve by surviving positions",
+     "work": "After removing evens, the list starts 1, 3, 5, 7, 9, 11, 13, 15, 17. Deleting every third survivor removes 5, 11 and 17.",
+     "answer": "The next step uses 7, so remove the seventh survivor, 19. The sieve counts positions in the current list. This is why 9 can survive."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-lucky-numbers-connection",
+    "conceptId": "oeis-lucky-numbers",
+    "statement": "The next step uses 7, so remove the seventh survivor, 19. The sieve counts positions in the current list. This is why 9 can survive.",
+    "workedExample": {
+     "setup": "Sieve by surviving positions",
+     "work": "After removing evens, the list starts 1, 3, 5, 7, 9, 11, 13, 15, 17. Deleting every third survivor removes 5, 11 and 17.",
+     "answer": "It meets Primes (A000040)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-semiprimes",
+  "name": "Semiprimes (A001358)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-semiprimes",
+   "label": "Semiprimes",
+   "hint": "factors semiprimes sequence a(n) = p × q for primes p, q",
+   "match": "^Semiprimes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001358.",
+  "objectives": [
+   {
+    "id": "oeis-semiprimes-name-from-terms",
+    "statement": "Name Semiprimes from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-semiprimes-next-term",
+    "statement": "Compute the next term of Semiprimes from the rule a(n) = p × q for primes p, q.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-semiprimes-rule",
+    "conceptId": "oeis-semiprimes",
+    "statement": "Multiply exactly two primes. They can be equal.",
+    "workedExample": {
+     "setup": "a(n) = p × q for primes p, q",
+     "work": "The sequence goes from 6 to 9. Seven is prime, and 8 has three prime factors counting repeats. Nine qualifies as 3 × 3.",
+     "answer": "Every semiprime is composite. A square qualifies precisely when its square root is prime."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-semiprimes-connection",
+    "conceptId": "oeis-semiprimes",
+    "statement": "Every semiprime is composite. A square qualifies precisely when its square root is prime.",
+    "workedExample": {
+     "setup": "a(n) = p × q for primes p, q",
+     "work": "The sequence goes from 6 to 9. Seven is prime, and 8 has three prime factors counting repeats. Nine qualifies as 3 × 3.",
+     "answer": "It meets Composites (A002808)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-composites",
+  "name": "Composites (A002808)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-composites",
+   "label": "Composites",
+   "hint": "factors composites sequence n = a × b with a, b > 1",
+   "match": "^Composites\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A002808.",
+  "objectives": [
+   {
+    "id": "oeis-composites-name-from-terms",
+    "statement": "Name Composites from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-composites-next-term",
+    "statement": "Compute the next term of Composites from the rule n = a × b with a, b > 1.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-composites-rule",
+    "conceptId": "oeis-composites",
+    "statement": "Keep integers above 1 that split into two factors both greater than 1.",
+    "workedExample": {
+     "setup": "n = a × b with a, b > 1",
+     "work": "The first composite is 4 = 2 × 2. The first odd composite is 9 = 3 × 3.",
+     "answer": "Each integer above 1 is either prime or composite. The number 1 belongs to neither group."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-composites-connection",
+    "conceptId": "oeis-composites",
+    "statement": "Each integer above 1 is either prime or composite. The number 1 belongs to neither group.",
+    "workedExample": {
+     "setup": "n = a × b with a, b > 1",
+     "work": "The first composite is 4 = 2 × 2. The first odd composite is 9 = 3 × 3.",
+     "answer": "It meets Primes (A000040)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-twin-prime-starts",
+  "name": "Twin prime starts (A001359)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-twin-prime-starts",
+   "label": "Twin prime starts",
+   "hint": "factors twin prime starts sequence p and p + 2 must both be prime",
+   "match": "^Twin prime starts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001359.",
+  "objectives": [
+   {
+    "id": "oeis-twin-prime-starts-name-from-terms",
+    "statement": "Name Twin prime starts from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-twin-prime-starts-next-term",
+    "statement": "Compute the next term of Twin prime starts from the rule p and p + 2 must both be prime.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-twin-prime-starts-rule",
+    "conceptId": "oeis-twin-prime-starts",
+    "statement": "Keep the smaller prime in each pair of primes two apart.",
+    "workedExample": {
+     "setup": "p and p + 2 must both be prime",
+     "work": "The pair 5 and 7 contributes 5. Seven itself fails because 9 is composite. The next start is 11 from the pair 11 and 13.",
+     "answer": "The sequence lists only the smaller partner. The pair 3 and 5 shares a prime with 5 and 7."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-twin-prime-starts-connection",
+    "conceptId": "oeis-twin-prime-starts",
+    "statement": "The sequence lists only the smaller partner. The pair 3 and 5 shares a prime with 5 and 7.",
+    "workedExample": {
+     "setup": "p and p + 2 must both be prime",
+     "work": "The pair 5 and 7 contributes 5. Seven itself fails because 9 is composite. The next start is 11 from the pair 11 and 13.",
+     "answer": "It meets Primes (A000040)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-binary-palindromes",
+  "name": "Binary palindromes (A006995)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-binary-palindromes",
+   "label": "Binary palindromes",
+   "hint": "digits binary palindromes sequence binary digits read the same both ways",
+   "match": "^Binary palindromes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A006995.",
+  "objectives": [
+   {
+    "id": "oeis-binary-palindromes-name-from-terms",
+    "statement": "Name Binary palindromes from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-binary-palindromes-next-term",
+    "statement": "Compute the next term of Binary palindromes from the rule Binary digits read the same both ways.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-binary-palindromes-rule",
+    "conceptId": "oeis-binary-palindromes",
+    "statement": "Read the base-two digits in both directions. Keep numbers where the digits agree.",
+    "workedExample": {
+     "setup": "Binary digits read the same both ways",
+     "work": "Nine is 1001 in binary. Reversing those digits preserves the number. Ten is 1010, so it fails.",
+     "answer": "Every positive binary palindrome starts with a 1 and therefore ends in a 1. This forces it to be odd."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-binary-palindromes-connection",
+    "conceptId": "oeis-binary-palindromes",
+    "statement": "Every positive binary palindrome starts with a 1 and therefore ends in a 1. This forces it to be odd.",
+    "workedExample": {
+     "setup": "Binary digits read the same both ways",
+     "work": "Nine is 1001 in binary. Reversing those digits preserves the number. Ten is 1010, so it fails.",
+     "answer": "It meets Odds (A005408)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-evil-numbers",
+  "name": "Evil numbers (A001969)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-evil-numbers",
+   "label": "Evil numbers",
+   "hint": "digits evil numbers sequence even number of binary ones",
+   "match": "^Evil numbers\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001969.",
+  "objectives": [
+   {
+    "id": "oeis-evil-numbers-name-from-terms",
+    "statement": "Name Evil numbers from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-evil-numbers-next-term",
+    "statement": "Compute the next term of Evil numbers from the rule Even number of binary ones.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-evil-numbers-rule",
+    "conceptId": "oeis-evil-numbers",
+    "statement": "Keep numbers with an even count of ones in binary.",
+    "workedExample": {
+     "setup": "Even number of binary ones",
+     "work": "Six is 110 in binary. It has two ones. Nine is 1001 and also has two, even though 9 is odd.",
+     "answer": "Doubling appends a zero and keeps the same class. Doubling and adding one toggles between evil and odious."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-evil-numbers-connection",
+    "conceptId": "oeis-evil-numbers",
+    "statement": "Doubling appends a zero and keeps the same class. Doubling and adding one toggles between evil and odious.",
+    "workedExample": {
+     "setup": "Even number of binary ones",
+     "work": "Six is 110 in binary. It has two ones. Nine is 1001 and also has two, even though 9 is odd.",
+     "answer": "It meets Odious numbers (A000069)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-odious-numbers",
+  "name": "Odious numbers (A000069)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-odious-numbers",
+   "label": "Odious numbers",
+   "hint": "digits odious numbers sequence odd number of binary ones",
+   "match": "^Odious numbers\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000069.",
+  "objectives": [
+   {
+    "id": "oeis-odious-numbers-name-from-terms",
+    "statement": "Name Odious numbers from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-odious-numbers-next-term",
+    "statement": "Compute the next term of Odious numbers from the rule Odd number of binary ones.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-odious-numbers-rule",
+    "conceptId": "oeis-odious-numbers",
+    "statement": "Keep numbers with an odd count of ones in binary.",
+    "workedExample": {
+     "setup": "Odd number of binary ones",
+     "work": "Seven is 111, with three ones. Eight is 1000, with one. They are neighbors here despite the carry across all three bits.",
+     "answer": "The two classes split the nonnegative integers according to the parity of their binary weight."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-odious-numbers-connection",
+    "conceptId": "oeis-odious-numbers",
+    "statement": "The two classes split the nonnegative integers according to the parity of their binary weight.",
+    "workedExample": {
+     "setup": "Odd number of binary ones",
+     "work": "Seven is 111, with three ones. Eight is 1000, with one. They are neighbors here despite the carry across all three bits.",
+     "answer": "It meets Evil numbers (A001969)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-5-smooth",
+  "name": "5-smooth (A051037)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-5-smooth",
+   "label": "5-smooth",
+   "hint": "factors 5-smooth sequence a(n) = 2ⁱ × 3ʲ × 5ᵏ for i, j, k ≥ 0",
+   "match": "^5-smooth\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A051037.",
+  "objectives": [
+   {
+    "id": "oeis-5-smooth-name-from-terms",
+    "statement": "Name 5-smooth from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-5-smooth-next-term",
+    "statement": "Compute the next term of 5-smooth from the rule a(n) = 2ⁱ × 3ʲ × 5ᵏ for i, j, k ≥ 0.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-5-smooth-rule",
+    "conceptId": "oeis-5-smooth",
+    "statement": "Allow only 2, 3 and 5 as prime factors. Include 1, which has no prime factors.",
+    "workedExample": {
+     "setup": "a(n) = 2ⁱ × 3ʲ × 5ᵏ for i, j, k ≥ 0",
+     "work": "Twelve qualifies as 2² × 3. Fourteen fails because its factorization contains 7.",
+     "answer": "The first six counting numbers all qualify. After that the lists diverge. These are also called Hamming numbers."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-5-smooth-connection",
+    "conceptId": "oeis-5-smooth",
+    "statement": "The first six counting numbers all qualify. After that the lists diverge. These are also called Hamming numbers.",
+    "workedExample": {
+     "setup": "a(n) = 2ⁱ × 3ʲ × 5ᵏ for i, j, k ≥ 0",
+     "work": "Twelve qualifies as 2² × 3. Fourteen fails because its factorization contains 7.",
+     "answer": "It meets Semiprimes (A001358)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-golomb",
+  "name": "Golomb (A001462)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-golomb",
+   "label": "Golomb",
+   "hint": "recurrences golomb sequence length of run k = a(k)",
+   "match": "^Golomb\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001462.",
+  "objectives": [
+   {
+    "id": "oeis-golomb-name-from-terms",
+    "statement": "Name Golomb from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-golomb-next-term",
+    "statement": "Compute the next term of Golomb from the rule Length of run k = a(k).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-golomb-rule",
+    "conceptId": "oeis-golomb",
+    "statement": "The number k appears exactly a(k) times. List the terms in increasing order, allowing repeats.",
+    "workedExample": {
+     "setup": "Length of run k = a(k)",
+     "work": "The first three terms are 1, 2, 2. Read these as instructions to write one 1, two 2s and two 3s. The fourth term is now 3, so write three 4s.",
+     "answer": "The list of run lengths reproduces the sequence itself. Repeated numbers require distinct cards in your hand."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-golomb-connection",
+    "conceptId": "oeis-golomb",
+    "statement": "The list of run lengths reproduces the sequence itself. Repeated numbers require distinct cards in your hand.",
+    "workedExample": {
+     "setup": "Length of run k = a(k)",
+     "work": "The first three terms are 1, 2, 2. Read these as instructions to write one 1, two 2s and two 3s. The fourth term is now 3, so write three 4s.",
+     "answer": "It meets Recamán (A005132)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-binary-weight",
+  "name": "Binary weight (A000120)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-binary-weight",
+   "label": "Binary weight",
+   "hint": "digits binary weight sequence a(n) = number of 1s in binary n",
+   "match": "^Binary weight\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000120.",
+  "objectives": [
+   {
+    "id": "oeis-binary-weight-name-from-terms",
+    "statement": "Name Binary weight from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-binary-weight-next-term",
+    "statement": "Compute the next term of Binary weight from the rule a(n) = number of 1s in binary n.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-binary-weight-rule",
+    "conceptId": "oeis-binary-weight",
+    "statement": "Count the ones in the binary expansion of each successive integer.",
+    "workedExample": {
+     "setup": "a(n) = number of 1s in binary n",
+     "work": "The inputs 5, 6 and 7 become 101, 110 and 111. Their weights give the card values 2, 2, 3.",
+     "answer": "Appending a zero leaves the weight unchanged. Appending a one increases it by one. The same card values can occur at different indices."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-binary-weight-connection",
+    "conceptId": "oeis-binary-weight",
+    "statement": "Appending a zero leaves the weight unchanged. Appending a one increases it by one. The same card values can occur at different indices.",
+    "workedExample": {
+     "setup": "a(n) = number of 1s in binary n",
+     "work": "The inputs 5, 6 and 7 become 101, 110 and 111. Their weights give the card values 2, 2, 3.",
+     "answer": "It meets Evil numbers (A001969)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-motzkin",
+  "name": "Motzkin (A001006)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-motzkin",
+   "label": "Motzkin",
+   "hint": "counting motzkin sequence m(n) = m(n−1) + σ m(k) m(n−2−k)",
+   "match": "^Motzkin\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A001006.",
+  "objectives": [
+   {
+    "id": "oeis-motzkin-name-from-terms",
+    "statement": "Name Motzkin from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-motzkin-next-term",
+    "statement": "Compute the next term of Motzkin from the rule M(n) = M(n−1) + Σ M(k) M(n−2−k).",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-motzkin-rule",
+    "conceptId": "oeis-motzkin",
+    "statement": "Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat.",
+    "workedExample": {
+     "setup": "M(n) = M(n−1) + Σ M(k) M(n−2−k)",
+     "work": "There are four paths of length three. One is all flat. The others put a flat step before, between or after an up-down pair.",
+     "answer": "A path either starts flat or starts up. In the second case, split at its first return to zero. The inner length k ranges from 0 through n−2."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-motzkin-connection",
+    "conceptId": "oeis-motzkin",
+    "statement": "A path either starts flat or starts up. In the second case, split at its first return to zero. The inner length k ranges from 0 through n−2.",
+    "workedExample": {
+     "setup": "M(n) = M(n−1) + Σ M(k) M(n−2−k)",
+     "work": "There are four paths of length three. One is all flat. The others put a flat step before, between or after an up-down pair.",
+     "answer": "It meets Catalan (A000108)."
+    },
+    "position": 1
+   }
+  ]
+ },
+ {
+  "id": "oeis-lazy-caterer",
+  "name": "Lazy caterer (A000124)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-lazy-caterer",
+   "label": "Lazy caterer",
+   "hint": "geometry lazy caterer sequence a(n) = 1 + n(n + 1) / 2",
+   "match": "^Lazy caterer\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, which more than one OEIS entry can carry. The A-number is A000124.",
+  "objectives": [
+   {
+    "id": "oeis-lazy-caterer-name-from-terms",
+    "statement": "Name Lazy caterer from a consecutive stretch of its terms.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-lazy-caterer-next-term",
+    "statement": "Compute the next term of Lazy caterer from the rule a(n) = 1 + n(n + 1) / 2.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-lazy-caterer-rule",
+    "conceptId": "oeis-lazy-caterer",
+    "statement": "Count the most pieces possible after n straight cuts across a disk.",
+    "workedExample": {
+     "setup": "a(n) = 1 + n(n + 1) / 2",
+     "work": "Three cuts can produce seven pieces. A fourth cut crosses all three earlier cuts at distinct points inside the disk, creating four new pieces.",
+     "answer": "Avoid parallel cuts and triple crossings. Each cut adds one more piece than the previous cut. This is the triangular sequence shifted up by one."
+    },
+    "position": 0
+   },
+   {
+    "id": "oeis-lazy-caterer-connection",
+    "conceptId": "oeis-lazy-caterer",
+    "statement": "Avoid parallel cuts and triple crossings. Each cut adds one more piece than the previous cut. This is the triangular sequence shifted up by one.",
+    "workedExample": {
+     "setup": "a(n) = 1 + n(n + 1) / 2",
+     "work": "Three cuts can produce seven pieces. A fourth cut crosses all three earlier cuts at distinct points inside the disk, creating four new pieces.",
+     "answer": "It meets Triangular (A000217)."
+    },
+    "position": 1
+   }
+  ]
+ }
+]
