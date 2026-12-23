@@ -84,6 +84,20 @@ const seqs=[
  ['Motzkin','001006',grow([1,1],22,(a,n)=>a[n-1]+first(n-1,k=>a[k]*a[n-k-2]).reduce((u,v)=>u+v,0)),3,4,'Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat.'],
  ['Lazy caterer','000124',first(13,n=>triangle(n)+1),4,2,'Count the most pieces possible after n straight cuts across a disk.']
 ]
+// The one sequence the engine names rather than plays.
+//
+// `abilities` and the grade tables are aligned to `seqs` by index, and tier-test
+// asserts that alignment — but an assertion cannot say which sequence a literal
+// index MEANT, so a bare 24 in resolveEffects would keep passing every test while
+// pointing at a different sequence the moment one is inserted above it. Derived
+// from the A-number rather than written as a number, so inserting a sequence
+// anywhere moves this with it; the throw is here because a silent -1 would make
+// Lady Meridian's Stolen Hour quietly do nothing.
+const RECAMAN=(()=>{
+ const i=seqs.findIndex(s=>s[1]==='005132')
+ if(i<0)throw new Error('Recamán (A005132) is missing; resolveEffects.returnCard has nothing to walk')
+ return i
+})()
 // A multiset key preserves repeated terms. Each hit stores its original OEIS position.
 const signature=values=>values.slice().sort((a,b)=>a-b).join(',')
 const windows=new Map()
@@ -213,7 +227,12 @@ function resolveEffects(m,cards){
  heal(f.heal||0)
  let retrieved
  if(f.returnCard){
-  let a=seqs[24][2],start=handMatches(cards).get(24)
+  // RECAMAN rather than a bare 24. `abilities` is aligned to `seqs` by index and
+  // tier-test asserts that alignment, but the assertion cannot tell you WHICH
+  // sequence a literal index means — and this is the only place in the engine
+  // that reaches into `seqs` for a specific entry rather than the one in play.
+  // Inserting a sequence above position 24 silently retargets this effect.
+  let a=seqs[RECAMAN][2],start=handMatches(cards).get(RECAMAN)
   retrieved=m.trans?cards.slice().sort((a,b)=>a.v-b.v)[0]:cards.find(c=>c.v===a[start])
  }
  discard(m.ids)
@@ -520,14 +539,38 @@ function adventurer(job){
   s.indexMode=true;s.preferIndex=true
  }
 }
+// The save format's version, and the only thing in the file that is allowed to
+// decide how the rest of it is read.
+//
+// ── WHY A NUMBER AND NOT MORE `??=` ───────────────────────────────────────
+//
+// Every migration so far has been expressible as a default: a field absent means
+// the old behaviour, so `s.tier ??= GRADE_DEFAULT` correctly gives a
+// pre-complexity save College rules. That works for ADDITIONS and for nothing
+// else. The first change that re-interprets a field already present — renaming
+// one, changing a unit, splitting `journey.log` — cannot be written as a default,
+// because the field is there and looks valid. Without a version there is no
+// expression that distinguishes "written under the old meaning" from "written
+// under the new one", and the only remaining option at that point is to discard
+// every save in the wild.
+//
+// So: the number exists before it is needed, which is the only time it can be
+// added for free. Version 1 is implicit — any save written before this field.
+const SAVE_VERSION=2
 function migrate(){
  let s=state
+ // Absent means version 1, which is every save written before the field existed.
+ // Read before the `??=` block below, so a future branch can act on the old
+ // shape before the defaults paper over it.
+ s.v??=1
  // Complexity predates nothing: a save without it kept Index and the Atlas.
  s.tier??=GRADE_DEFAULT
  s.seed??=0
  if(s.rng)setSeed(s.rng)
  initLens(s);s.stages??=5;s.charges??=recharge(s);s.fired??=[];s.lastHits??=[]
  meta.links??=[];s.links??=[];s.weaves??=0
+ // Stamped last, so anything added above can still see the version it arrived as.
+ s.v=SAVE_VERSION
 }
 // Campaign rules are fixed at the start of a run. Old saves keep their original balance.
 const levels={
@@ -1016,7 +1059,21 @@ function match(cards){
  if(has('echo'))m.dmg+=4*(hits.length-1)
  return finishCast(m,cards)
 }
+// Every legal cast from this hand, or none when there is no cast left to make.
+//
+// The casts check is the whole reason this comment exists. Without it the
+// function answered "what could you play?" with a list the player cannot play,
+// and three UI call sites each guarded that separately — `hints`, the Codex
+// gap-filler and the end-turn confirmation. The guards were correct, so no player
+// ever saw it; a test harness driving the engine directly did, and lost an hour
+// to it. The honest place for the rule is here, where the question is asked.
+//
+// Deliberately NOT optimised beyond this. The worst realistic case — eight cards,
+// forty sequences equipped, both nested-loop relics — measures about 2.3 ms, and
+// a subset enumeration that reads this plainly is worth more than one that reads
+// fast.
 function options(hand=visibleHand()){
+ if(state&&!state.casts)return []
  let list=[]
  for(let mask=3;mask<(1<<hand.length);mask++){
    let m=match(hand.filter((_,i)=>mask>>i&1));if(m)list.push(m)

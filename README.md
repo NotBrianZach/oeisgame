@@ -37,6 +37,25 @@ One enemy stands on each floor, the same one whichever column you take. That is 
 
 Column 0 is never an elite and always continues into column 0, so ignoring the map entirely still gives a coherent run rather than an arbitrary one.
 
+## Sharing a result
+
+The end-of-run summary offers **Share result** — a short block that names no sequence, no enemy and no route, because a seed replays the whole climb and a result that named them would hand the recipient the answers.
+
+```
+Sequencebreaker · Daily 2026-12-23
+College · Expedition · Floor 7/7
+◆★◆★★◆♛
+18 sequences · 44 casts · 3 links · 9 goals
+```
+
+One glyph per floor: ◆ cleared, ★ cleared as an elite, ♛ the boss, ✗ where it ended, · never reached. Two players on the same daily walked the same map, so the row is what makes their runs comparable.
+
+## Installing it
+
+`game/` carries a manifest and a service worker, so served over HTTPS the game installs and runs with no network. The ten MP3s are **not** precached — they are 5.2 MB of the 7.8 MB bundle, so they are cached as you hear them and fall back to silence rather than an error. Bump `VERSION` in `game/sw.js` when shipping, or installed players keep the old bundle.
+
+Opened as a local file, registration is skipped and nothing changes.
+
 ## Seeds and the daily challenge
 
 A run can draw from a seeded stream instead of the system one. The seed fixes the boss, the map and every route through it, every reward, every roadside trial and every shuffle, so a six-character code replays the whole climb. **Daily** derives one seed per UTC day, so everyone gets the same climb without a server. The code appears in Settings and on the end-of-run summary.
@@ -118,7 +137,8 @@ Or individually:
 ```sh
 node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs &&
 node expedition-test.cjs && node journey-test.cjs && node music-test.cjs &&
-node tier-test.cjs && node seed-test.cjs && node map-test.cjs && node guide-test.cjs
+node tier-test.cjs && node seed-test.cjs && node map-test.cjs && node guide-test.cjs &&
+node dispatch-test.cjs && node offline-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.

@@ -141,6 +141,22 @@ The crediting path below is still unimplemented and the reasons have narrowed to
    deployment copy, where the older setup files are 0-byte placeholders. The
    column shapes quoted above are confirmed against it, including that `book_id`
    is NOT NULL.
-3. The `books` row this hangs off has no design. A synthetic book is a hack; the
-   honest home is the concept atlas, which has no per-sequence node yet — see
-   `docs/concept-map.json`.
+3. ~~The `books` row this hangs off has no design.~~ **Settled, 2026-12-23: no
+   synthetic book.** `books` means "a thing the learner is reading" everywhere
+   else in bza. `booksQueries.getBooks` is `.select('*')` with no kind filter and
+   more than a dozen modules read `from('books')` — library listing, search,
+   analytics, reading streaks, the librarian. A game row would appear in all of
+   them until each grew a special case, and the thirteenth reader added later
+   would not know to.
+
+   **Any future crediting goes to the concept atlas, not `knowledge_nodes`.** Its
+   scheduler is assistance-aware, which is precisely what the per-attempt outbox
+   records; `knowledge_nodes`'s SM-2 is graph-blind and stores an assisted success
+   identically to an independent one. That route has its own prerequisite: the
+   forty concepts in `docs/sequence-concepts.json` are `fidelity: 'guided'`, so
+   `tests/games-logic.mjs` forbids citing them and nothing can be practised
+   against them. Promote those to `checked` first.
+
+   **Everything above this line is therefore reasoning, not a build target.** The
+   `syncPractice` sketch writes to the wrong graph through a row that should not
+   exist.
