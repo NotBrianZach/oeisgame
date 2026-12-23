@@ -41,6 +41,8 @@ Column 0 is never an elite and always continues into column 0, so ignoring the m
 
 A run can draw from a seeded stream instead of the system one. The seed fixes the boss, the map and every route through it, every reward, every roadside trial and every shuffle, so a six-character code replays the whole climb. **Daily** derives one seed per UTC day, so everyone gets the same climb without a server. The code appears in Settings and on the end-of-run summary.
 
+Open **Settings → The Keeper’s Field Guide** for eleven illustrated chapters. The first entry in a battle goes directly to the current enemy’s tactics. Reading preserves the cards you have selected.
+
 ## First expedition
 
 1. Pick **College**, then the **Analyst**, and select the first four cards in your first Expedition opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
@@ -89,6 +91,8 @@ The Observatory Suite is an original score with four region themes, one camp the
 | Tail into Teeth | Low drums mark groups of 3, 5 and 8 |
 | Q.E.D. and Loose Ends | Major and minor endings |
 
+On the hosted game or a local HTTP server, each sequence adds a short melody on top of the music. Terms select one of eight chord tones using `1 + ((term - 1) mod 8)`. Transforms use their output, in order. The phrase starts on a sixteenth-note boundary and its final three notes return a bar later, following the new chord. A new cast replaces that reply. **Why?** and transform previews display the note positions. Disable **Cast melodies** in Settings to restore the original sound effect.
+
 The MP3s in `game/music/` are ready to play. Serve over HTTP for Web Audio looping, crossfades and position memory. Opening the HTML file directly uses simpler native audio playback.
 
 To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libmp3lame. Run `python3 compose.py /tmp/sequencebreaker-masters` to regenerate the game tracks and save stereo WAV masters and a continuous MP3 suite in the specified directory. The synths, drums and reverb are generated in code without external samples.
@@ -114,7 +118,7 @@ Or individually:
 ```sh
 node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs &&
 node expedition-test.cjs && node journey-test.cjs && node music-test.cjs &&
-node tier-test.cjs && node seed-test.cjs && node map-test.cjs
+node tier-test.cjs && node seed-test.cjs && node map-test.cjs && node guide-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.

@@ -7,8 +7,9 @@ const dom={
 const noop=()=>{}
 class Context{
  currentTime=0
+ createOscillator(){return {frequency:{},connect:noop,start(t){assert(t>=0)},stop:noop}}
  state='running'
- createGain(){return {connect:noop,gain:{cancelScheduledValues:noop,setTargetAtTime:noop}}}
+ createGain(){return {connect:noop,gain:{setValueAtTime:noop,exponentialRampToValueAtTime:noop,cancelScheduledValues:noop,setTargetAtTime:noop}}}
  createBufferSource(){
   const source={connect:noop,start(_,offset){this.offset=offset;sources.push(this)},stop(){this.stopped=true}}
   return source
@@ -22,8 +23,8 @@ const ctx=vm.createContext({document:dom,window:dom,location:{protocol:'https:'}
   assert(fs.statSync('game/'+url).size>50000)
   return Promise.resolve({ok:true,arrayBuffer:async()=>url})
  }})
-vm.runInContext(['engine','music'].map(n=>fs.readFileSync('game/'+n+'.js','utf8')).join('\n')+
- '\nlet audio;newGame(false,"",1,7);Object.assign(globalThis,{score,state,meta,getContext:()=>audio})',ctx)
+vm.runInContext(['engine','melody','music'].map(n=>fs.readFileSync('game/'+n+'.js','utf8')).join('\n')+
+ '\nlet audio;newGame(false,"",1,7);Object.assign(globalThis,{score,castMusic,state,meta,getContext:()=>audio})',ctx)
 const {state:s,score,meta}=ctx
 const tick=()=>new Promise(r=>setImmediate(r))
 async function test(){
@@ -35,6 +36,17 @@ async function test(){
  score.sync();assert.equal(requests.length,0)
  callbacks.click({});await tick()
  assert.equal(sources.length,1);assert(sources[0].loop)
+ const cm=ctx.castMusic
+ for(let [key,line] of Object.entries(cm.bars)){
+  assert.equal(line.length,16,key)
+  for(let chord of line)assert(cm.chords[chord])
+ }
+ let notes=cm.plan('garden',[1,4,9,16],31.94,32)
+ assert.deepEqual(Array.from(notes,n=>n.pitch),[62,77,62,89,77,65,89])
+ assert.equal(notes[4].offset-notes[0].offset,2)
+ assert.deepEqual(Array.from(cm.terms({nums:[2,3,6],hits:[24]})),[3,6,2])
+ assert(score.spell({trans:{out:[3,5,7]}}))
+ score.action('castMusic');assert(!score.spell({trans:{out:[3,5,7]}}));score.action('castMusic')
  ctx.getContext().currentTime=5
  score.sync();assert.equal(sources.length,1)
  s.mode='reward';score.sync();await tick()
