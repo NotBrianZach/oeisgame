@@ -82,7 +82,16 @@ const seqs=[
  ['Golomb','001462',golomb,3,4,'The number k appears exactly a(k) times. List the terms in increasing order, allowing repeats.'],
  ['Binary weight','000120',range(64,weight),2,3,'Count the ones in the binary expansion of each successive integer.'],
  ['Motzkin','001006',grow([1,1],22,(a,n)=>a[n-1]+first(n-1,k=>a[k]*a[n-k-2]).reduce((u,v)=>u+v,0)),3,4,'Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat.'],
- ['Lazy caterer','000124',first(13,n=>triangle(n)+1),4,2,'Count the most pieces possible after n straight cuts across a disk.']
+ ['Lazy caterer','000124',first(13,n=>triangle(n)+1),4,2,'Count the most pieces possible after n straight cuts across a disk.'],
+ // APPENDED, never inserted. A lesson code is a bit field over these indices and
+ // every grade table is aligned to them, so inserting here would silently retarget
+ // every code already written on a board and every rating in seqGrade. Chosen by
+ // tools/overlap.cjs: 54 shared windows across 19 partners at 0.11 concentration,
+ // the best-connected candidate of twelve and the only one whose partners are
+ // sparse structured sequences rather than Counting. See docs/catalogue-candidates.md.
+ // `.slice(3)` drops the three leading zeros: the window index refuses terms below
+ // 1, so they would contribute nothing and only shift every printed position.
+ ['Tetranacci','000078',grow([0,0,0,1],30,(a,n)=>a[n-1]+a[n-2]+a[n-3]+a[n-4]).slice(3),4,3,'Start with 0, 0, 0, 1. Sum the last four terms.']
 ]
 // The one sequence the engine names rather than plays.
 //
@@ -210,7 +219,8 @@ const abilities=[
  ['Run lengths','Draw one card plus one per repeated value beyond its first copy.',(n,c)=>({draw:1+n-new Set(c.map(x=>x.v)).size})],
  ['Set bits','Next cast gains the highest weight played in damage.',(n,c)=>({echo:Math.max(...c.map(x=>x.v))})],
  ['Level path','Weaken by 1 per distinct suit. Draw 1.',(n,c)=>({weak:new Set(c.map(x=>x.k)).size,draw:1})],
- ['Extra slice','Earn 1 gold per card and gain a Shift.',n=>({gold:n,shift:1})]
+ ['Extra slice','Earn 1 gold per card and gain a Shift.',n=>({gold:n,shift:1})],
+ ['Four echoes','Next cast gains 4 damage. Draw 1 card and gain 2 block.',()=>({echo:4,draw:1,block:2})]
 ]
 function effects(cards,hits){
  let result={}
@@ -592,7 +602,7 @@ const grades=[
  ['Doctorate','The whole catalogue, including self-referential and sieve sequences, and no worked hints.']
 ]
 // One rating per entry, aligned by index with the table it grades.
-const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1]
+const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1,3]
 const opGrade=[1,1,1,1,2,1,1,1,1,2,2,2]
 const goalGrade=[0,0,1,2,0,0,2,0,0,0,0,0]
 const perkGrade=[0,0,1,1,0,0,0,0,2,2,0,0]

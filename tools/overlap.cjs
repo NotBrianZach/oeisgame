@@ -68,10 +68,14 @@ if (process.argv.includes('--pairs')) {
 // ── Scoring a candidate ───────────────────────────────────────────────────
 //
 // Exported rather than run, because choosing sequences is a design decision and
-// this is the number that should inform it, not make it. Give it the terms a
-// candidate would contribute and it reports how many windows it would share with
-// the catalogue as it stands.
-// ── Reading the number, which takes three of them ──────────────────────────
+// this is the number that should inform it, not make it.
+//
+// RUN IT AGAINST A CATALOGUE THAT DOES NOT CONTAIN THE CANDIDATE. Scoring a
+// sequence already in `seqs` counts every one of its own windows as shared with
+// itself: Tetranacci scored 54 pairs before it was added and 96 after, and the
+// second number says nothing about anything.
+//
+// ── Reading the numbers, which takes four of them ─────────────────────────
 //
 // `shared` alone is misleading and the first run of this proved it: Deficient
 // numbers scored highest of twelve candidates purely because most integers are
@@ -81,7 +85,9 @@ if (process.argv.includes('--pairs')) {
 //
 // So three figures, and all three matter:
 //
-//   shared   windows it shares with the catalogue
+//   shared   (window, partner) PAIRS it shares — a window meeting three sequences
+//            counts three, so this is not comparable to the per-sequence column
+//   keys     distinct windows it shares, which IS comparable to that column
 //   own      windows it contributes at all — `shared/own` is the honest rate,
 //            and a dense set has a large `own` that drags the rate down
 //   spread   how many distinct sequences it meets — 42 shared windows all with
@@ -92,6 +98,7 @@ if (process.argv.includes('--pairs')) {
 // looking at, which is what the design analysis asked the matcher for.
 function scoreCandidate(terms, lengths = [2, 3, 4, 5, 6, 7, 8]) {
   const hitsBy = new Map()
+  const sharedKeys = new Set()
   let own = 0
   for (const n of lengths) {
     for (let j = 0; j + n <= terms.length; j++) {
@@ -99,13 +106,19 @@ function scoreCandidate(terms, lengths = [2, 3, 4, 5, 6, 7, 8]) {
       const key = signature(terms.slice(j, j + n))
       const existing = windows.get(key)
       if (!existing) continue
+      sharedKeys.add(key)
       for (const h of existing.keys()) hitsBy.set(h, (hitsBy.get(h) || 0) + 1)
     }
   }
   const total = [...hitsBy.values()].reduce((a, b) => a + b, 0)
   const partners = [...hitsBy].sort((a, b) => b[1] - a[1]).map(([i, n]) => ({ sequence: seqs[i][0], windows: n }))
   return {
+    // Pairs, not keys: a window shared with three sequences counts three. This is
+    // NOT on the same scale as the per-sequence column printed above, which counts
+    // distinct keys — reporting the two as if they were comparable overstated a
+    // candidate by roughly its partner count, so both are returned now.
     shared: total,
+    keys: sharedKeys.size,
     own,
     spread: partners.length,
     // What fraction of the overlap is with its single biggest partner. Near 1

@@ -1,5 +1,20 @@
 # Candidate sequences, scored by shared windows
 
+> **Tetranacci A000078 was taken** and is index 40 in the catalogue. Its realised
+> contribution: 9 shared window keys across 19 partners, and it raised the
+> multi-sequence key count from 237 to 240 — so it added three keys that did not
+> exist before and joined six that did. The catalogue is 41 sequences; Doctorate
+> reaches all of them.
+>
+> **A correction to the figures below.** `scoreCandidate.shared` counts
+> (window, partner) PAIRS, while the per-sequence column in `npm run overlap`
+> counts distinct keys. The table's 54 for Tetranacci and the catalogue report's 9
+> are the same overlap measured two ways, and presenting them side by side
+> overstated the candidate by roughly its partner count. The scorer now returns
+> `keys` as well, and that is the figure comparable to the report. Also: score a
+> candidate against a catalogue that does NOT contain it — Tetranacci scores 96
+> pairs now that it matches itself, which means nothing.
+
 Twelve candidates run through `scoreCandidate` in `tools/overlap.cjs` against the
 40-sequence catalogue. Reproduce with that function; the terms used are in the
 table's A-numbers.
@@ -74,6 +89,50 @@ Cubes, so the better move is to look for something that connects Cubes properly.
 - **Perfect A000396** — four terms inside the playable range, zero shared
   windows. It would join Cubes as an entry that can never be cast alongside
   anything.
+
+## Connecting Cubes
+
+Cubes shares no multiset window with any sequence, before or after Tetranacci.
+**It is not isolated in the game, though** — it carries two Atlas links: Counting
+via the Cubes transform, and Hex rings via Differences ("the difference between
+consecutive cubes is a centered hexagonal number"). The gap is specifically in the
+window index, which is what a single cast reads.
+
+A connector therefore has to contain two *adjacent* cubes consecutively — one of
+{1,8}, {8,27}, {27,64}, {64,125} and so on. That rules out every "contains the
+cubes among other things" sequence: perfect powers run 8, 9 and powerful numbers
+run 8, 9 as well, so nothing sits between the cubes to be skipped.
+
+| Candidate | keys with Cubes | total keys | spread | conc |
+| --- | ---: | ---: | ---: | ---: |
+| **Fibonacci cubed A056570** | **3** | **4** | **12** | **0.21** |
+| Cubes of Lucas | 4 | 4 | 1 | 1.00 |
+| Cubes of primes A030078 | 1 | 1 | 1 | 1.00 |
+| Perfect powers A001597 | 0 | — | — | — |
+| Powerful numbers A001694 | 0 | — | — | — |
+| Cubes of odds A016755 | 0 | — | — | — |
+| Cubes of evens A016743 | 0 | — | — | — |
+| Cubes of Catalan | 1 | 1 | 1 | 1.00 |
+| Cubes of Pell | 1 | 1 | 1 | 1.00 |
+
+**Take Fibonacci cubed (A056570): 1, 1, 8, 27, 125, 512, 2197, …** It shares
+{1,8}, {8,27} and the length-3 window {1,8,27} with Cubes, which is where the
+spell tiers start to matter, and unlike every other connector it does not stop
+there — 12 partners at 0.21 concentration, reaching Fibonacci, Tribonacci,
+Jacobsthal and Catalan. Cubing the catalogue's anchor recurrence lands on the
+catalogue's one window-isolated sequence, which is a connection worth a lesson
+rather than a coincidence worth a row.
+
+**Cubes of Lucas is the trap.** Four shared keys, more than Fibonacci cubed — and
+a concentration of 1.00, so all four are with Cubes and it would connect nothing
+else. It is also non-monotonic (L(0)=2, L(1)=1 gives 8, 1, 27) with no clean
+A-number in that form. Recamán is already non-monotonic so that alone would not
+disqualify it, but a sequence whose entire purpose is one other sequence is a
+patch, not an entry.
+
+Not added here: finding it was the task, and adding it needs the same four aligned
+rows Tetranacci needed plus a `reason` case, which is a separate decision about
+whether the catalogue wants a second cubes-adjacent entry at all.
 
 ## What this does not decide
 

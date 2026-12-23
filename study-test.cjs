@@ -8,9 +8,13 @@ const $=()=>({}),icon=()=>'',amounts=()=>'',btn=(cmd,label)=>'<button>'+label+'<
 const names=m=>m.hits.map(i=>seqs[i][0]).join(' + ')
 const selected=()=>state.hand.filter(c=>chosen.includes(c.id))
 newGame();state.indexMode=false
-assert.equal(seqs.length,40)
+// Relative to the catalogue, not to a literal. The second of these was never a
+// count — it asserts the A-numbers are unique, and writing it as 40 made adding a
+// sequence look like it broke uniqueness. The lower bound is what still catches a
+// catalogue that lost entries.
+assert(seqs.length>=40,'the catalogue shrank: '+seqs.length)
 assert.equal(lessons.length,seqs.length)
-assert.equal(new Set(seqs.map(s=>s[1])).size,40)
+assert.equal(new Set(seqs.map(s=>s[1])).size,seqs.length,'two entries share an A-number')
 let count=0
 seqs.forEach(([name,id,a],i)=>{
  assert(matches(a.slice(0,2)).has(i),name)

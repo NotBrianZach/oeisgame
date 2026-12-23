@@ -23,7 +23,7 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 | Elementary | 11 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
 | **High school** (default) | 22 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
 | College | 34 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
-| Doctorate | 40 | Self-referential and sieve sequences | The full interface, with worked goal hints withheld |
+| Doctorate | 41 | Self-referential and sieve sequences, and Tetranacci | The full interface, with worked goal hints withheld |
 
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
 
