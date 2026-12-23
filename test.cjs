@@ -1,6 +1,6 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const script=fs.readFileSync('dist/engine.js','utf8')
+const script=fs.readFileSync('game/engine.js','utf8')
 eval(script+`
 newGame();state.indexMode=false
 let s=state
@@ -28,11 +28,14 @@ for(let i=1;i<=4;i++){
  reward(0)
  if(s.shop)buy('shop')
  assert.equal(s.floor,i)
- let next=s.paths.length-1
- let projected=health(s.paths[next],i+1,next>0)
+ // Elite is a property of the map node, not of the position in the list. The
+ // rightmost column is where buildMap puts one, but a row can narrow and the
+ // rightmost reachable node then be an ordinary battle, so ask the node.
+ let next=s.paths.length-1,node=s.ahead[next]
+ let projected=health(node.f,i+1,node.t==='elite')
  onward(next)
  assert.equal(s.full,projected)
- assert.equal(s.elite,next>0)
+ assert.equal(s.elite,node.t==='elite')
 }
 assert.equal(s.relics.length,12);assert.equal(new Set(s.relics).size,12)
 assert.equal(s.max,44)

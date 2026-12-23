@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
-eval(['engine','guide','melody'].map(f=>fs.readFileSync('dist/'+f+'.js','utf8')).join('\n')+`
+eval(['engine','guide','melody'].map(f=>fs.readFileSync('game/'+f+'.js','utf8')).join('\n')+`
 newGame(false,'',1,7)
 const four=visibleHand().slice(0,4)
 assert.deepEqual(four.map(c=>c.v),[1,4,9,16])

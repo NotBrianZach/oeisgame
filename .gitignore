@@ -1,0 +1,9 @@
+# Python bytecode from the retired CLI prototype
+__pycache__/
+*.py[cod]
+
+# Node tooling, if anyone adds any
+node_modules/
+
+# compose.py output directory, when run inside the checkout
+/masters/

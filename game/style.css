@@ -28,7 +28,7 @@ nav{justify-self:end;gap:clamp(10px,1vw,20px)}
 .navicon{width:34px;height:40px;color:#e7def1}
 .navicon:hover,.codex:hover,.hint:hover{color:#ffe096}
 .scene{position:relative;isolation:isolate;container-type:size;overflow:hidden;background:#44395e}
-.land{position:absolute;inset:0;background-image:url(valley.png);background-size:100% 100%;background-position:50% 50%;image-rendering:pixelated;z-index:-3}
+.land{position:absolute;inset:0;background-image:url(valley.webp);background-size:100% 100%;background-position:50% 50%;image-rendering:pixelated;z-index:-3}
 .floor2 .land{filter:hue-rotate(19deg)}.floor3 .land{filter:hue-rotate(-22deg)}.floor4 .land{filter:hue-rotate(-47deg) brightness(.87)}.floor5 .land{filter:hue-rotate(43deg) saturate(1.35) brightness(.77)}
 .scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#11082425,transparent 24%,transparent 72%,#10091f70 95%,#100820cd);z-index:-1}
 .turn{position:absolute;left:50%;transform:translateX(-50%);top:0;padding:10px 38px 13px;background:linear-gradient(#21172e,#30233a);color:#ffe4a1;clip-path:polygon(0 0,100% 0,90% 80%,50% 100%,10% 80%);font:bold 18px var(--serif);white-space:nowrap}
@@ -37,7 +37,7 @@ nav{justify-self:end;gap:clamp(10px,1vw,20px)}
 .unit{position:absolute;bottom:0;height:100%;width:40%;left:4%;--sz:min(57cqh,22vw);--dir:1}
 .enemy{left:auto;right:4%;--dir:-1}
 .body{position:absolute;bottom:16%;width:var(--sz);height:var(--sz);left:calc(50% - var(--sz)/2);pointer-events:none;filter:drop-shadow(0 5px 1px #14082978)}
-.sprite{position:absolute;inset:0;background:url(actors.png);background-size:300% 200%;image-rendering:pixelated;clip-path:inset(2% 1% 4% 0);transform-origin:50% 86%;animation:breathe 3s ease-in-out infinite}
+.sprite{position:absolute;inset:0;background:url(actors.webp);background-size:300% 200%;image-rendering:pixelated;clip-path:inset(2% 1% 4% 0);transform-origin:50% 86%;animation:breathe 3s ease-in-out infinite}
 .f1 .sprite{background-position:50% 0;animation:fly 3.3s ease-in-out infinite}
 .f1 .body{bottom:19%}
 .f2 .sprite{background-position:100% 0}.f3 .sprite{background-position:0 100%;clip-path:inset(0 5% 0 0);animation:fly 3s ease-in-out infinite}
@@ -340,7 +340,7 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
 .bits div{min-width:30px;flex:0 0 auto}
 .bits strong{padding:4px 6px}
 .diagram,.next,.studybox{overflow-wrap:anywhere}
-.f6 .sprite,.f7 .sprite,.f8 .sprite,.f9 .sprite,.f10 .sprite,.f11 .sprite{background-image:url(rivals.png);clip-path:inset(0 0 8% 0)}
+.f6 .sprite,.f7 .sprite,.f8 .sprite,.f9 .sprite,.f10 .sprite,.f11 .sprite{background-image:url(rivals.webp);clip-path:inset(0 0 8% 0)}
 .f6 .sprite{background-position:0 0}
 .f7 .sprite{background-position:50% 0}
 .f8 .sprite{background-position:100% 0}
@@ -405,7 +405,7 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
  header{padding:0 7px}.title svg{display:none}.gold{border:none;padding:0;margin:0}nav{gap:3px}
 }
 /* Scholar portraits and the regions of the seven-floor expedition */
-.scholar,.hero:is(.art0,.art1,.art2) .sprite{background:url(scholars.png) 0 50% / 300% 100% no-repeat;image-rendering:pixelated;clip-path:none}
+.scholar,.hero:is(.art0,.art1,.art2) .sprite{background:url(scholars.webp) 0 50% / 300% 100% no-repeat;image-rendering:pixelated;clip-path:none}
 .scholar{display:block;width:112px;max-width:96%;aspect-ratio:1;flex:none;filter:drop-shadow(0 4px 3px #1409248c)}
 .scholar.art0,.hero.art0 .sprite{background-size:289% 100%;clip-path:polygon(0 0,100% 0,100% 49%,94% 49%,94% 100%,0 100%)}
 .scholar.art1,.hero.art1 .sprite{background-position:50% 50%;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%,0 47%,6% 47%)}
@@ -423,7 +423,7 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
 .scholarchoice em{margin-top:auto;color:var(--gold);font:600 13px var(--serif)}
 .scholarchoice:hover,.pickedjob{box-shadow:inset 0 0 0 1px #ffce74,0 0 14px #fbb54c30;border-color:#ffe3a4}
 .pickedjob em:before{content:'✓ '}
-.vista,.scene:is(.region1,.region2,.region3) .land{background-image:url(realms.png);background-size:100% 302%;background-position:50% 0;image-rendering:pixelated;filter:brightness(.88)}
+.vista,.scene:is(.region1,.region2,.region3) .land{background-image:url(realms.webp);background-size:100% 302%;background-position:50% 0;image-rendering:pixelated;filter:brightness(.88)}
 .vista{aspect-ratio:3;border-radius:6px}
 .region2 .land,.vista.region2{background-position:50% 50%!important}
 .region3 .land,.vista.region3{background-position:50% 100%!important}
@@ -532,6 +532,29 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
 .tune.active span{color:#a9f2de}
 #tracklist .pattern{margin:0 3px 18px;color:#ddd6ed;font-size:16px;line-height:1.5}
 @media(max-width:530px){.mixer .basic{flex:1 1 40%}.mixer label,.mixer output{order:1}}
+
+/* Complexity picker: the feature checklist under the start-menu grade row. */
+.gradefeat{display:block;margin-top:6px;color:#c6b9dc;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.seedline{margin-top:12px;color:#dfd6ef}
+.seedline b{color:#ffdc99;font-variant-numeric:tabular-nums;letter-spacing:1px}
+/* Below College there is no Index, so the bar collapses but keeps its row. */
+.lensbar.collapsed{padding:0;border:0;box-shadow:none;background:none;min-height:0;font-size:0}
+/* The run map. One row per floor, one cell per column of that floor.
+   The four cell states are the whole point and must stay visually distinct:
+   `open` is still reachable, `shut` is a column this route has cut off, `done`
+   is the node actually fought, `gone` is an unwalked column behind you. Greying
+   `shut` and `gone` the same way would hide the one thing the map exists to
+   show, so `shut` keeps its outline and only `gone` fades out. */
+.maprow{gap:12px}
+.maprow>b{min-width:1.4em;color:#b4aac5;font-variant-numeric:tabular-nums}
+.mapcells{display:flex;gap:9px;align-items:center}
+.mapcells i{width:19px;height:19px;display:grid;place-items:center;border:2px solid #887a99;background:#2b243d;color:#cfc3e2;font-size:12px;font-style:normal;line-height:1}
+.mapcells svg{width:13px;height:13px}
+.mapcells .open{border-color:#b9a7d4;color:#efe6ff}
+.mapcells .shut{border-color:#4b4159;color:#564a68;background:#231d33}
+.mapcells .done{background:#ffcd66;border-color:#fff0ad;color:#3a2a10}
+.mapcells .current{background:#ffcd66;border-color:#fff0ad;color:#3a2a10;box-shadow:0 0 0 3px #573e32,0 0 15px #e68d44}
+.mapcells .gone{border-color:#3b3348;color:#3b3348;background:#1e1930}
 .tuning,.bookrow,.booknav{display:flex;align-items:center;gap:14px}
 .tuning{margin:12px 0 18px}.tuning button{flex-shrink:0;font-size:15px;padding:7px 12px}
 .tuning small{margin:0;line-height:1.35}
@@ -544,4 +567,4 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
 .bookentry :is(.scholar,.portrait){float:right;width:91px;height:91px;margin:15px 0 6px 13px}
 .bookentry p{line-height:1.48;margin:7px 0}
 @media(max-width:460px){.tuning{flex-wrap:wrap;gap:7px}.booknav{gap:6px}}
-.vista.region0{background-image:url(valley.png);background-size:cover}
+.vista.region0{background-image:url(valley.webp);background-size:cover}

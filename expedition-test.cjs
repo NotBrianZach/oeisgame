@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
-eval(fs.readFileSync('dist/engine.js','utf8')+`
+eval(fs.readFileSync('game/engine.js','utf8')+`
 newGame(false,'',1,7)
 let s=state,visited=new Set([0])
 for(let i=0;i<40;i++)for(let [a,b] of links)if(visited.has(a)||visited.has(b)){visited.add(a);visited.add(b)}

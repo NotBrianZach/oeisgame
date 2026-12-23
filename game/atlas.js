@@ -5,15 +5,16 @@ const heroName=()=>scholars[state.job]?.[0]||'The Weaver'
 const zone=f=>state.stages===7?regions[chapter(f)]:'The Last Observatory'
 const written=a=>a.map(pretty).join(' · ')
 function scholarOptions(draft=false){
- return '<div class="scholars">'+scholars.map(([name,talent,text,l],i)=>btn((draft?'job:':'recruit:')+i,badgeHero(i)+'<b>'+name+'</b><strong>'+talent+'</strong><small>'+text+'</small><em>'+(draft||state.castsMade===0&&state.floor===1?seqs[l][0]+' opening':'Choose talent')+'</em>','scholarchoice '+(draft&&i===pendingJob?'pickedjob':''))).join('')+'</div>'
+ let open=jobPool(draft?pendingTier:undefined)
+ return '<div class="scholars">'+scholars.map(([name,talent,text,l],i)=>!open.includes(i)?'':btn((draft?'job:':'recruit:')+i,badgeHero(i)+'<b>'+name+'</b><strong>'+talent+'</strong><small>'+text+'</small><em>'+(draft?(pendingTier>=2?seqs[l][0]+' opening':'Choose talent'):state.castsMade===0&&state.floor===1&&canIndex()?seqs[l][0]+' opening':'Choose talent')+'</em>','scholarchoice '+(draft&&i===pendingJob?'pickedjob':''))).join('')+'</div>'
 }
 function school(){
  let s=state
  if(s.job==null){
-  popup('Choose your scholar','<p>'+(s.stages===7&&s.castsMade===0?'Seven floors, three trials and one final boss. Choose a talent for this run.':'Choose a talent for the rest of this run. Your cards, route and progress stay with you.')+'</p>'+scholarOptions()+'<small>Try the Analyst to explore transformations. Tap your character’s name to check their ability.</small>',zone(s.floor))
+  popup('Choose your scholar','<p>'+(s.stages===7&&s.castsMade===0?'Seven floors, three trials and one final boss. Choose a talent for this run.':'Choose a talent for the rest of this run. Your cards, route and progress stay with you.')+'</p>'+scholarOptions()+'<small>'+(canTransform()?'Try the Analyst to explore transformations. ':'')+'Tap your character’s name to check their ability.</small>',zone(s.floor))
  }else{
   let [name,talent,text]=scholars[s.job]
-  popup(name,'<div class="rivalintro">'+badgeHero(s.job)+'<section><b>'+talent+'</b><p>'+text+'</p></section></div><h3>'+zone(s.floor)+'</h3><p>'+(s.stages===7&&terrain[chapter(s.floor)]||'No regional bonus on this floor.')+'</p>'+skillsPanel()+'<div class="summary"><b>'+s.charges+' transforms left</b><b>'+s.links.length+' links this run</b></div><div class="choices">'+btn('weave','Transform','basic')+btn('atlas','Link atlas','basic')+btn('deck','Deck & relics','basic')+'</div>','Scholar · Floor '+s.floor)
+  popup(name,'<div class="rivalintro">'+badgeHero(s.job)+'<section><b>'+talent+'</b><p>'+text+'</p></section></div><h3>'+zone(s.floor)+'</h3><p>'+(s.stages===7&&terrain[chapter(s.floor)]||'No regional bonus on this floor.')+'</p>'+skillsPanel()+'<div class="summary">'+(canTransform()?'<b>'+s.charges+' transforms left</b>':'')+(canLink()?'<b>'+s.links.length+' links this run</b>':'')+'<b>'+grades[grade()][0]+'</b></div><div class="choices">'+(canTransform()?btn('weave','Transform','basic'):'')+(canLink()?btn('atlas','Link atlas','basic'):'')+btn('deck','Deck & relics','basic')+'</div>','Scholar · Floor '+s.floor)
  }
 }
 function transformationGuide(){
@@ -26,6 +27,7 @@ function linkPay(j){
 }
 function weave(all=false){
  let s=state,examples=all||chosen.length<2,a=visibleHand()
+ if(!canTransform())return
  transformList=[]
  if(!examples)transformList=transformChoices(selected())
  else if(s.charges&&s.casts){
@@ -61,17 +63,19 @@ function linkGuide(){
  return '<details><summary>How to activate a link</summary><p>Cast the two sequences together or on consecutive casts in the same fight, in either order. You can also transform a stretch of one into the other. A link needs the two sequence names, so the indices may differ.</p><p>One bonus fires per cast, once per link per battle. New discoveries take priority. Gold lines show links found in any run. Dashed lines show what you can still discover.</p></details>'
 }
 function atlas(center=state.lastHits[0]??state.lens){
- let branches=links.map(([a,b],j)=>({id:a===center?b:b===center?a:null,j})).filter(x=>x.id!=null)
+ if(!inPool(center))center=seqPool()[0]
+ let branches=links.map(([a,b],j)=>({id:a===center?b:b===center?a:null,j})).filter(x=>x.id!=null&&inPool(x.id))
  let h=branches.length*60,mid=h/2
  let wires=branches.map(({j},k)=>'<path class="'+(meta.links.includes(j)?'lit':'')+'" d="M 32 '+mid+' C 47 '+mid+' 42 '+(30+60*k)+' 56 '+(30+60*k)+'"/>').join('')
  let nodes=branches.map(({id,j},k)=>btn('edgeinfo:'+j+':'+center,'<b>'+seqs[id][0]+'</b><small>'+(state.fired.includes(j)?'Used · ':meta.links.includes(j)?'✓ ':'')+linkPay(j)+'</small>','branch '+(meta.links.includes(j)?'lit':'')).replace('<button ','<button style="top:'+(k*60+4)+'px" ')).join('')
- let chooser='<select aria-label="Center sequence" id="centerseq">'+seqs.map(([name],i)=>'<option value="'+i+'" '+(center===i?'selected':'')+'>'+name+'</option>').join('')+'</select>'
+ let chooser='<select aria-label="Center sequence" id="centerseq">'+seqPool().map(i=>'<option value="'+i+'" '+(center===i?'selected':'')+'>'+seqs[i][0]+'</option>').join('')+'</select>'
  let active=state.lastHits.length?'<small>Last cast · '+state.lastHits.map(i=>seqs[i][0]).join(' + ')+'</small>':''
  popup('Link atlas','<div class="lessonnav">'+chooser+btn('codex','Codex','link')+'</div>'+active+'<p>Choose a neighbor to inspect the connection. Tap the center for its lesson.</p><div class="network" style="height:'+h+'px"><svg viewBox="0 0 100 '+h+'" preserveAspectRatio="none">'+wires+'</svg>'+btn('foelesson:'+center,seqs[center][0],'rootnode')+nodes+'</div>'+linkGuide()+'<div class="choices">'+(indexAvailable()?btn('equip:'+center,'Index '+seqs[center][0],'basic'):'')+btn('alllinks','All connections','link')+'</div>',meta.links.length+' / '+links.length+' discovered · '+state.links.length+' this run')
  $('centerseq').onchange=e=>atlas(+e.target.value)
 }
 function allLinks(){
- popup('All connections',linkGuide()+links.map(([a,b],j)=>btn('edgeinfo:'+j+':'+a,'<section><b>'+linkTitle(j)+'</b><small>'+linkPay(j)+'</small></section><aside>'+(meta.links.includes(j)?'✓':'◇')+'</aside>','line')).join(''),meta.links.length+' / '+links.length+' discovered')
+ let shown=links.map((l,j)=>j).filter(j=>inPool(links[j][0])&&inPool(links[j][1]))
+ popup('All connections',linkGuide()+shown.map(j=>btn('edgeinfo:'+j+':'+links[j][0],'<section><b>'+linkTitle(j)+'</b><small>'+linkPay(j)+'</small></section><aside>'+(meta.links.includes(j)?'✓':'◇')+'</aside>','line')).join(''),meta.links.filter(j=>shown.includes(j)).length+' / '+shown.length+' in this catalogue')
 }
 function edgeInfo(j,center){
  let [a,b,op,input,text]=links[j],other=center===a?b:a
@@ -86,7 +90,7 @@ function trialStage(){
 function atlasAction(cmd){
  let [k,arg,from]=cmd.split(':'),id=Number(arg)
  switch(k){
- case 'atlas':atlas(arg==null?undefined:id);break
+ case 'atlas':if(!canLink())return true;atlas(arg==null?undefined:id);break
  case 'alllinks':allLinks();break
  case 'edgeinfo':edgeInfo(id,+from);break
  case 'scholar':school();break

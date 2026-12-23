@@ -1,6 +1,43 @@
 'use strict'
 let family='All',search='',quiz=null,origin='',savedScroll=0
 const practiced=()=>meta.practiced||[]
+// Per-attempt practice evidence, for a host page that wants to credit it.
+//
+// `meta.practiced` cannot serve that purpose and this is the whole reason the
+// outbox exists. It is a set, written once per sequence; `startQuiz` always puts
+// the answer among the four choices; and `case 'answer'` below allows unlimited
+// retries and credits a correct pick after any number of wrong ones. A player
+// who clicks every option therefore reaches `practiced` with probability 1. It
+// is an honest record of "has met this sequence" and worthless as evidence of
+// anything else.
+//
+// An observation carries what distinguishes evidence from participation: whether
+// the answer was found on the first pick, how many wrong picks preceded it, and
+// whether `reveal` had already shown it. A host that grants credit for a
+// revealed answer is grading attendance, and now it has no excuse.
+//
+// Its own key, not a field in `breaker.v1`: a host drains this and clears it,
+// and clearing must never be able to truncate a save. `breaker.obs.v1` is unique
+// against the save key, the app's `bza-*`/`bza_*` keys and The Manifold's
+// `manifold.*` — the same check the save key got. The last 200 are kept so an
+// outbox nobody collects cannot grow without bound; the cap is a ring, not an
+// error, because dropping the oldest practice is the right loss.
+//
+// NOTHING HERE SENDS ANYTHING. No fetch, no postMessage, no token. The game is
+// reached by a plain <a> to a static bundle, so there is no parent frame to
+// message, and reading the host's auth token out of the shared origin would be a
+// far worse design than letting the host come and read a queue on its own terms.
+// The bundle keeps working opened as a local file, where this is just a key
+// nobody drains.
+const OUTBOX='breaker.obs.v1'
+function observe(firstTry,revealed){
+ try{
+  let q=JSON.parse(localStorage.getItem(OUTBOX)||'[]')
+  if(!Array.isArray(q))q=[]
+  q.push({a:seqs[quiz.i][1],term:quiz.j,firstTry,wrong:quiz.wrong.length,revealed,at:Date.now()})
+  localStorage.setItem(OUTBOX,JSON.stringify(q.slice(-200)))
+ }catch{}
+}
 const joinTerms=a=>a.join(' · ')
 const ref=i=>'<a target="_blank" rel="noopener" href="https://oeis.org/A'+seqs[i][1]+'">OEIS A'+seqs[i][1]+'</a>'
 function handExamples(){
@@ -15,14 +52,14 @@ function handExamples(){
 }
 function studyStatus(){
  if(state.mode!=='battle')return 'Choose a sequence reward to equip it for the rest of this run.'
- if(state.focusUsed)return 'Your Numbers trial is spent. Index lets you cast any sequence once per turn.'
+ if(state.focusUsed)return canIndex()?'Your Numbers trial is spent. Index lets you cast any sequence once per turn.':'Your trial for this battle is spent. Equipped sequences still cast freely.'
  if(state.focus!=null)return 'Trying '+seqs[state.focus][0]+'. You can switch until you cast it.'
- return 'Index any sequence once per turn. Numbers mode also allows one extra trial per battle.'
+ return canIndex()?'Index any sequence once per turn. Numbers mode also allows one extra trial per battle.':'Cast your equipped sequences, plus one extra trial sequence per battle.'
 }
 function rows(examples){
  let fold=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  let q=fold(search.trim())
- let ids=lessons.map((_,i)=>i).filter(i=>{
+ let ids=seqPool().filter(i=>{
   let [name,id,vals,,,rule]=seqs[i]
   if(q&&!((/^[0-9,· ]+$/.test(q)?(' '+vals.join(' ')+' ').includes(' '+q.replace(/[,· ]+/g,' ').trim()+' ')||id===q:fold([name,'A'+id,rule,lessons[i][2]].join(' ')).includes(q))))return false
   return family==='All'||family==='In hand'&&examples.has(i)||family==='Equipped'&&active(i)||family==='Untried'&&!meta.known.includes(i)||family===lessons[i][0]
@@ -40,10 +77,10 @@ function codex(filter='All',resume=false){
  origin='codex'
  let examples=handExamples()
  popup('Sequence Codex',`<p class="guide">${studyStatus()}</p>
- <div class="studytools">${btn('atlas','Link atlas','basic')}${btn('random','Practice','basic')}${btn('rules','How to play','basic')}</div>
+ <div class="studytools">${canLink()?btn('atlas','Link atlas','basic'):''}${btn('random','Practice','basic')}${btn('rules','How to play','basic')}</div>
  <label class="searchbox"><input type="search" id="search" placeholder="Name, terms or OEIS number" aria-label="Search sequences"></label>
  <div class="chips">${['All','In hand','Equipped','Untried',...new Set(lessons.map(l=>l[0]))].map(f=>btn('filter:'+f,f,f===family?'on':'')).join('')}</div>
- <div id="entries">${rows(examples)}</div><p>Each lesson links to the <a href="https://oeis.org/" target="_blank" rel="noopener">On-Line Encyclopedia of Integer Sequences</a>. Index mode can access every term in the included finite stretches. Some entries begin after leading zeros.</p>`,meta.known.length+' / '+seqs.length+' cast · '+practiced().length+' practiced correctly')
+ <div id="entries">${rows(examples)}</div><p>Each lesson links to the <a href="https://oeis.org/" target="_blank" rel="noopener">On-Line Encyclopedia of Integer Sequences</a>. ${canIndex()?'Index mode can access every term in the included finite stretches. ':''}Some entries begin after leading zeros. ${grade()<3?'Longer catalogues unlock at higher complexity.':''}</p>`,meta.known.filter(inPool).length+' / '+seqPool().length+' cast · '+practiced().filter(inPool).length+' practiced correctly')
  let field=$('search')
  field.value=search
  field.oninput=()=>{search=field.value;$('entries').innerHTML=rows(examples)}
@@ -69,7 +106,7 @@ function lesson(i,pos){
  let actionText=(indexAvailable()?btn('equip:'+i+':'+Math.min(j,vals.length-3),'Index from '+pretty(vals[Math.min(j,vals.length-3)]),'primary'):'')+(canBorrow?btn('borrow:'+i,isTrial?'Cancel trial':'Trial in Numbers','basic'):'')
  let castText=ex&&(!indexed()?active(i):i===state.lens)&&state.casts&&state.mode==='battle'?btn('playex:'+i,'Select '+joinTerms(vals.slice(ex.j,ex.j+ex.cards.length)),'primary'):''
  popup(name,`<div class="lessonnav">${btn('return',origin==='why'?'Your selection':origin==='reward'?'Rewards':'Codex','link')}${ref(i)}</div>
- <p>${rule}</p>${btn('atlas:'+i,'Explore connections','link')}${abilityNote(i)}<div class="studybox"><div class="formula">${formula}</div>
+ <p>${rule}</p>${canLink()?btn('atlas:'+i,'Explore connections','link'):''}${abilityNote(i)}<div class="studybox"><div class="formula">${formula}</div>
  <div class="stepper">${btn('step:'+i+':'+(j-1),'−','step','Previous term',!j)}
  <div class="stepvalue">a(${offset+j}) = ${vals[j]}</div>
  ${btn('step:'+i+':'+(j+1),'+','step','Next term',j===vals.length-1)}</div>
@@ -78,7 +115,7 @@ function lesson(i,pos){
  <div class="choices">${btn('quiz:'+i,'Predict a term','basic')}${actionText}${castText}</div>
  <small>${state.patterns.includes(i)?'Equipped for this run.':studyStatus()}</small>
  <h3>Worked example</h3><p>${example}</p><h3>How it connects</h3><p>${idea}</p>
- ${btn('related:'+relative,icon('book')+' Explore '+seqs[relative][0],'link')}
+ ${inPool(relative)?btn('related:'+relative,icon('book')+' Explore '+seqs[relative][0],'link'):''}
  <div class="micro statshead">Numbers mode <span>Before suits</span></div>
  <div class="payoffs">${[2,3,4].map(n=>'<div>'+n+' cards<aside>'+amounts(payoff(i,n))+'</aside></div>').join('')}</div>
  `,group+' · '+(active(i)?isTrial?'Trial active':'Equipped':'Study'))
@@ -131,7 +168,7 @@ function why(){
  popup(joinTerms(values),main,found.length?found.length+' matching '+(found.length===1?'sequence':'sequences')+' · '+(m?m.hits.length:0)+' active':'Check your hand')
 }
 function startQuiz(i){
- let a=seqs[i][2],j=3+Math.floor(Math.random()*(Math.min(8,a.length)-3))
+ let a=seqs[i][2],j=3+roll(Math.min(8,a.length)-3)
  let x=a[j],choices=shuffle([...new Set([x,...shuffle([x+1,Math.max(0,x-1),x+2,2*a[j-1],a[j-1]+a[j-2]])])].slice(0,4))
  quiz={i,j,x,choices,wrong:[],solved:false}
  showQuiz()
@@ -143,7 +180,7 @@ function showQuiz(){
  <div class="answers">${choices.map(v=>btn('answer:'+v,v,solved&&v===x?'primary':'basic',null,wrong.includes(v)||solved&&x!==v)).join('')}</div>
  ${solved?'<div class="next"><b>'+(quiz.revealed?'Answer':'Correct')+' · '+x+'</b><p>'+reason(i,j)+'</p>'+picture(i,j)+'</div><p>'+seqs[i][5]+'</p>':'<details '+(wrong.length?'open':'')+'><summary>'+(wrong.length?'Try again · Check the rule':'Show the rule')+'</summary><p>'+seqs[i][5]+'</p><small>'+lessons[i][2]+'</small></details>'}
  <div class="choices">${btn('related:'+i,'Full lesson','basic')}${solved?btn('random','Another sequence','primary'):btn('reveal','Explain answer','basic')}${btn('codex','Codex','link')}</div>
- <small>Practice leaves your hand and battle unchanged.</small>`,'Practice · '+practiced().length+' / '+seqs.length+' solved')
+ <small>Practice leaves your hand and battle unchanged.</small>`,'Practice · '+practiced().filter(inPool).length+' / '+seqPool().length+' solved')
 }
 function studyAction(cmd){
  let [k,arg,param]=cmd.split(':'),i=Number(arg)
@@ -168,15 +205,20 @@ function studyAction(cmd){
  case 'complete':chosen=arg.split(',').map(Number);op='';close();update();break
  case 'extend':chosen.push(i);op='';close();update();break
  case 'random':{
-  let pool=shuffle(seqs.map((_,i)=>i)).filter(x=>x!==quiz?.i)
+  let pool=shuffle(seqPool()).filter(x=>x!==quiz?.i)
   startQuiz(pool.find(x=>!practiced().includes(x))??pool[0]);break}
  case 'quiz':startQuiz(i);break
  case 'answer':
   if(quiz.solved)break
-  if(i===quiz.x){if(!practiced().includes(quiz.i)){meta.practiced=[...practiced(),quiz.i];save()}quiz.solved=true;sfx([392,523,659])}
+  // Recorded before `quiz.wrong` could be appended to, and before `practiced`
+  // is set, so `firstTry` means what it says on a first-pick correct answer.
+  if(i===quiz.x){observe(quiz.wrong.length===0,false);if(!practiced().includes(quiz.i)){meta.practiced=[...practiced(),quiz.i];save()}quiz.solved=true;sfx([392,523,659])}
   else{quiz.wrong.push(i);sfx([220,165])}
   showQuiz();break
- case 'reveal':quiz.solved=true;quiz.revealed=true;showQuiz();break
+ // A revealed answer is an observation too, and recording it is the point: a
+ // host that only sees successes cannot tell a learner who knew the answer from
+ // one who asked for it. `firstTry` is false by construction here.
+ case 'reveal':observe(false,true);quiz.solved=true;quiz.revealed=true;showQuiz();break
  default:return false
  }
  return true

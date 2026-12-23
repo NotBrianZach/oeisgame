@@ -20,6 +20,9 @@ function effectStatus(){
  return items.length?btn('status',items.join(' · '),'conditions','Current combat effects'):''
 }
 function lensBar(){
+ // Index is a College feature. Keep the element so the page grid still has its
+ // row, but collapse it, rather than restating every responsive grid rule.
+ if(!canIndex())return '<section class="lensbar collapsed"></section>'
  let s=state,i=s.lens,on=indexed(),m=match(selected()),list=m?.hits??(on?[i]:[])
  let f=m?.fx||{},fx=fxText(f)
  let description=fx||(!list.length?'Match consecutive terms':abilities[list[0]][1])

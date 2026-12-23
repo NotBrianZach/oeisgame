@@ -1,0 +1,447 @@
+<title>Sequencebreaker · Mechanics Analysis</title>
+
+<style>
+:root{
+  /* Grounded in the game's own palette: indigo night, card cream, brass trim. */
+  --ink:#13111f;
+  --ink-2:#1c1930;
+  --paper:#f4f0e4;
+  --brass:#9a6d22;
+  --amber:#e0a94e;
+  --violet:#6b4e9b;
+  --rose:#b4506a;
+
+  --bg:var(--paper);
+  --bg-sunk:#eae5d6;
+  --bg-card:#fbf9f2;
+  --fg:#241f33;
+  --fg-dim:#5d5570;
+  --fg-faint:#857c99;
+  --rule:#d8d1bf;
+  --rule-strong:#bdb49e;
+  --accent:var(--brass);
+  --accent-soft:#e8dcc0;
+  --shade:106,78,155;         /* violet, for data shading */
+  --measure:36rem;
+
+  --f-display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --f-body:"Seravek","Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",system-ui,sans-serif;
+  --f-data:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:var(--ink);
+    --bg-sunk:#0d0c17;
+    --bg-card:var(--ink-2);
+    --fg:#e9e3f3;
+    --fg-dim:#b1a8c6;
+    --fg-faint:#857c9c;
+    --rule:#322c4a;
+    --rule-strong:#4b4270;
+    --accent:var(--amber);
+    --accent-soft:#3a2f1a;
+    --shade:224,169,78;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:var(--ink); --bg-sunk:#0d0c17; --bg-card:var(--ink-2);
+  --fg:#e9e3f3; --fg-dim:#b1a8c6; --fg-faint:#857c9c;
+  --rule:#322c4a; --rule-strong:#4b4270;
+  --accent:var(--amber); --accent-soft:#3a2f1a; --shade:224,169,78;
+}
+:root[data-theme="light"]{
+  --bg:var(--paper); --bg-sunk:#eae5d6; --bg-card:#fbf9f2;
+  --fg:#241f33; --fg-dim:#5d5570; --fg-faint:#857c99;
+  --rule:#d8d1bf; --rule-strong:#bdb49e;
+  --accent:var(--brass); --accent-soft:#e8dcc0; --shade:106,78,155;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--f-body);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- masthead ---------- */
+header.top{
+  border-bottom:1px solid var(--rule);
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%);
+}
+header.top .wrap{padding-top:4.5rem;padding-bottom:2.5rem;display:flex;flex-direction:column;gap:.9rem}
+.eyebrow{
+  font-family:var(--f-data);font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--accent);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule-strong);min-width:1.5rem}
+h1{
+  font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,7vw,3.1rem);
+  line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.standfirst{font-size:1.07rem;color:var(--fg-dim);margin:0;max-width:32rem;text-wrap:pretty}
+.byline{
+  font-family:var(--f-data);font-size:.74rem;color:var(--fg-faint);
+  letter-spacing:.04em;padding-top:.4rem;border-top:1px solid var(--rule);margin-top:.5rem;
+}
+
+/* ---------- sections ---------- */
+main .wrap{padding-top:3rem;padding-bottom:1rem}
+section{margin-bottom:3.4rem}
+h2{
+  font-family:var(--f-display);font-weight:400;font-size:1.72rem;line-height:1.2;
+  margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em;
+}
+h2 .num{
+  font-family:var(--f-data);font-size:.72rem;color:var(--accent);
+  letter-spacing:.14em;display:block;margin-bottom:.5rem;
+}
+h3{
+  font-family:var(--f-body);font-weight:650;font-size:1.02rem;
+  margin:2rem 0 .5rem;letter-spacing:.005em;
+}
+p{margin:0 0 1rem;text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:2px}
+strong{font-weight:650}
+code{font-family:var(--f-data);font-size:.86em;background:var(--bg-sunk);padding:.1em .34em;border-radius:3px}
+
+.lede{font-size:1.05rem;color:var(--fg-dim)}
+
+/* ---------- the ladder ---------- */
+.ladder{list-style:none;margin:1.5rem 0;padding:0;display:flex;flex-direction:column}
+.ladder li{
+  display:grid;grid-template-columns:7.5rem 1fr auto;gap:.3rem 1rem;align-items:baseline;
+  padding:.7rem 0 .7rem 1rem;border-left:2px solid var(--rule);position:relative;
+}
+.ladder li::before{
+  content:"";position:absolute;left:-4px;top:1.25rem;width:6px;height:6px;
+  border-radius:50%;background:var(--rule-strong);
+}
+.ladder li[data-key]::before{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.ladder b{font-weight:650;font-size:.95rem}
+.ladder span{color:var(--fg-dim);font-size:.93rem}
+.ladder .cost{font-family:var(--f-data);font-size:.72rem;color:var(--fg-faint);white-space:nowrap}
+@media (max-width:34rem){
+  .ladder li{grid-template-columns:1fr}
+  .ladder .cost{grid-column:1}
+}
+
+/* ---------- data ---------- */
+.data{
+  margin:1.6rem 0;background:var(--bg-card);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;
+}
+.data > figcaption{
+  font-family:var(--f-data);font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--fg-faint);padding:.7rem .95rem;border-bottom:1px solid var(--rule);
+  background:var(--bg-sunk);
+}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:.5rem .95rem;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--f-data);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--fg-faint);font-weight:400;border-bottom:1px solid var(--rule-strong);
+}
+tbody tr+tr td{border-top:1px solid var(--rule)}
+td.n{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.note{font-size:.84rem;color:var(--fg-faint);padding:.7rem .95rem;border-top:1px solid var(--rule);background:var(--bg-sunk)}
+
+/* heat cells: shading encodes win rate so the shape reads before the digits */
+td.heat{font-family:var(--f-data);font-variant-numeric:tabular-nums;position:relative}
+td.heat span{
+  display:inline-block;min-width:2.9rem;padding:.2rem .45rem;border-radius:3px;
+  background:rgba(var(--shade),calc(var(--v) * 0.8));
+  color:var(--fg);
+}
+td.heat[data-hi] span{font-weight:650}
+
+.flag{
+  display:inline-block;font-family:var(--f-data);font-size:.66rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--rose);border:1px solid currentColor;
+  padding:.07em .4em;border-radius:3px;vertical-align:.12em;margin-left:.45rem;
+}
+
+pre.block{
+  font-family:var(--f-data);font-size:.8rem;line-height:1.7;margin:0;
+  padding:.95rem;overflow-x:auto;background:var(--bg-card);
+  border:1px solid var(--rule);border-radius:4px;color:var(--fg-dim);
+}
+pre.block b{color:var(--fg);font-weight:650}
+
+/* ---------- pull quote ---------- */
+.pull{
+  margin:2.2rem 0;padding:1.1rem 0 1.1rem 1.4rem;border-left:3px solid var(--accent);
+  font-family:var(--f-display);font-size:1.22rem;line-height:1.42;color:var(--fg);
+  text-wrap:pretty;
+}
+
+/* ---------- future list ---------- */
+.dir{margin:1.4rem 0;display:flex;flex-direction:column;gap:1.15rem}
+.dir article{display:flex;flex-direction:column;gap:.3rem}
+.dir h4{
+  margin:0;font-family:var(--f-body);font-weight:650;font-size:1rem;
+  display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;
+}
+.dir p{margin:0;color:var(--fg-dim);font-size:.95rem}
+.tag{
+  font-family:var(--f-data);font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent-soft);background:var(--accent-soft);
+  padding:.12em .45em;border-radius:3px;white-space:nowrap;
+}
+.against{border-top:1px solid var(--rule);margin-top:1.8rem;padding-top:1.3rem}
+.against h3{margin-top:0;color:var(--fg-faint)}
+.against p{color:var(--fg-faint);font-size:.93rem}
+
+footer.end{border-top:1px solid var(--rule);margin-top:2rem}
+footer.end .wrap{padding-top:1.5rem;padding-bottom:4rem}
+footer.end p{font-family:var(--f-data);font-size:.74rem;color:var(--fg-faint);line-height:1.7}
+
+:is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Design analysis</p>
+    <h1>Sequencebreaker, and what happens when you <em>take the mechanics away</em></h1>
+    <p class="standfirst">A read of the mechanics, the balance data behind the new complexity tiers, and where the design has room left to grow.</p>
+    <p class="byline">Measured against the <code>complexity-tiers</code> branch · every figure produced by the harnesses in the repository</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+  <h2><span class="num">01</span>What the game asks you to do</h2>
+  <p class="lede">One verb carries the whole design: <strong>recognise a consecutive run of an integer sequence inside an unordered hand</strong>. Every other system is a modifier on that verb.</p>
+  <p>They form a clean ladder of answers to the single question a player asks every turn — <em>my cards don't match anything, now what?</em></p>
+
+  <ul class="ladder">
+    <li><b>Suits</b><span>No answer. A flat per-card bonus, no decision.</span><span class="cost">free</span></li>
+    <li data-key><b>Shift / Double</b><span>Repair one card to close a one-term gap.</span><span class="cost">1 per turn</span></li>
+    <li data-key><b>Redraw</b><span>Replace the hand and look again.</span><span class="cost">1 per turn</span></li>
+    <li data-key><b>Δ Transform</b><span>Reinterpret the <em>values</em> — differences, sums, squares.</span><span class="cost">1 cast + 1 charge</span></li>
+    <li data-key><b>Index</b><span>Reinterpret the <em>ranks</em> as positions in any sequence.</span><span class="cost">1 cast, once per turn</span></li>
+    <li><b>Atlas links</b><span>Reward chaining two recognitions together.</span><span class="cost">rider</span></li>
+    <li><b>Counters</b><span>Impose a target that constrains which recognition you want.</span><span class="cost">constraint</span></li>
+  </ul>
+
+  <p>This ladder is the game's best structural property. Each rung is a genuinely different <em>kind</em> of move rather than a bigger number, and they arrive in a sensible order.</p>
+
+  <p>They also mean you are never stuck. Across 2,400 sampled Numbers-mode hands, every single hand had at least one legal play, with a mean of roughly sixteen distinct plays available. The turn-to-turn question is never "can I do anything?" but "which of sixteen things is best?" — the right question for a puzzle game, and the wrong one for a game that wants tension from scarcity. The tension comes from the enemy clock instead, which is a deliberate and correct trade.</p>
+</section>
+
+<section>
+  <h2><span class="num">02</span>The matcher, and the four percent</h2>
+  <p>The engine precomputes every length-2 to length-8 window of every sequence into a map keyed by the sorted multiset, so <em>do these cards form a consecutive run?</em> is a hash lookup rather than a search.</p>
+
+  <figure class="data">
+    <figcaption>Window index, full 40-sequence catalogue</figcaption>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><td>Distinct multiset keys</td><td class="n">5,715</td></tr>
+        <tr><td>Total windows indexed</td><td class="n">6,433</td></tr>
+        <tr><td>Keys matching two or more sequences</td><td class="n">237 · 4.1%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">By length — 2: 1,039 · 3: 999 · 4: 959 · 5: 919 · 6: 879 · 7: 839 · 8: 799</p>
+  </figure>
+
+  <p>That 4.1% is the most interesting number in the project. Those 237 keys are the only places a single cast can hit two sequences at once. They are the raw material for the "Two spells" goal and for much of the Atlas.</p>
+
+  <p class="pull">The overlap between sequences is the game's distinctive idea, and it currently occupies four percent of the state space. Everything else is a single-sequence recognition.</p>
+</section>
+
+<section>
+  <h2><span class="num">03</span>Complexity was secretly difficulty</h2>
+  <p>The new complexity axis gates mechanics and interface. The intent was for it to be orthogonal to difficulty. It was not, and the simulation harness said so on the first run.</p>
+
+  <figure class="data">
+    <figcaption>Before compensation · <code>TIER=0..3 node balance.cjs 40 normal</code></figcaption>
+    <div class="scroll"><table>
+      <thead><tr><th>Policy</th><th>Elementary</th><th>High school</th><th>College</th><th>Doctorate</th></tr></thead>
+      <tbody>
+        <tr><td>strike</td>
+          <td class="heat" style="--v:.12" data-hi><span>5</span></td>
+          <td class="heat" style="--v:.35"><span>14</span></td>
+          <td class="heat" style="--v:.70"><span>28</span></td>
+          <td class="heat" style="--v:.72"><span>29</span></td></tr>
+        <tr><td>guard</td>
+          <td class="heat" style="--v:.62"><span>25</span></td>
+          <td class="heat" style="--v:.68"><span>27</span></td>
+          <td class="heat" style="--v:.85"><span>34</span></td>
+          <td class="heat" style="--v:.80"><span>32</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Wins out of 40 seeds. Shading tracks the rate, so the gradient reads before the digits do.</p>
+  </figure>
+
+  <p>Gating the mechanics removed most of the player's output. Elementary was by a wide margin the <em>hardest</em> setting in the game <span class="flag">backwards</span> — precisely wrong for the tier aimed at an eight-year-old.</p>
+
+  <h3>The cause is not the obvious one</h3>
+  <p>The natural assumption is that Index simply scales harder than Numbers. It does not:</p>
+
+  <figure class="data">
+    <figcaption>Cast value by length · Fibonacci, damage + block, before suits</figcaption>
+    <div class="scroll"><table>
+      <thead><tr><th>Cards</th><th>Numbers</th><th>Index</th><th>Ratio</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">1.3×</td></tr>
+        <tr><td class="n">3</td><td class="n">8</td><td class="n">11</td><td class="n">1.4×</td></tr>
+        <tr><td class="n">4</td><td class="n">16</td><td class="n">18</td><td class="n">1.1×</td></tr>
+        <tr><td class="n">6</td><td class="n">32</td><td class="n">32</td><td class="n">1.0×</td></tr>
+      </tbody>
+    </table></div>
+  </figure>
+
+  <p class="pull">Index is barely stronger per cast. It is stronger per <em>hand</em>. What it removes when gated is not damage but the ability to choose.</p>
+
+  <p>Index reaches all thirty-four sequences instead of your eight equipped ones, can always be dialled to something that fits, and is the gateway to links and deep-index goals. The same is true of Transform. Gating them does not cut output by a fixed percentage; it collapses the option space.</p>
+
+  <h3>Four coefficients, each relieving a different pressure</h3>
+  <figure class="data">
+    <figcaption>Tier scaling constants in <code>engine.js</code></figcaption>
+    <div class="scroll"><table>
+      <thead><tr><th>Constant</th><th>Elem</th><th>HS</th><th>Coll</th><th>Doc</th><th>Scales</th></tr></thead>
+      <tbody>
+        <tr><td><code>gradeHP</code></td><td class="n">.82</td><td class="n">.92</td><td class="n">1</td><td class="n">1.04</td><td style="text-align:left">Enemy health</td></tr>
+        <tr><td><code>gradeAtk</code></td><td class="n">−3</td><td class="n">−1</td><td class="n">0</td><td class="n">+1</td><td style="text-align:left">Flat attack</td></tr>
+        <tr><td><code>gradeTax</code></td><td class="n">.25</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td style="text-align:left">Repeat-spell penalty</td></tr>
+        <tr><td><code>gradeSurcharge</code></td><td class="n">.6</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td style="text-align:left">Expert / Master surcharge</td></tr>
+      </tbody>
+    </table></div>
+  </figure>
+
+  <p>The last two apply to Elementary alone, for a structural reason rather than a tuning one. <strong>Expert and Master are defined by "don't repeat a spell" and "meet a goal every turn."</strong> Both assume you can rotate freely, which needs Index, a transform, or a wide catalogue. An eleven-sequence catalogue cannot rotate, so the penalty lands every turn no matter how well you play. Scaling enemy health does not fix that — it only makes the enemy a pushover while the goals keep failing. The penalties themselves are the correct lever.</p>
+
+  <figure class="data">
+    <figcaption>After · <code>adapt</code> policy, 60 seeds, wins out of 60</figcaption>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Study</th><th>Expedition</th><th>Expert</th><th>Master</th></tr></thead>
+      <tbody>
+        <tr><td>Elementary</td>
+          <td class="heat" style="--v:1"><span>60</span></td><td class="heat" style="--v:1"><span>60</span></td>
+          <td class="heat" style="--v:.85"><span>51</span></td><td class="heat" style="--v:.45"><span>27</span></td></tr>
+        <tr><td>High school</td>
+          <td class="heat" style="--v:1"><span>60</span></td><td class="heat" style="--v:1"><span>60</span></td>
+          <td class="heat" style="--v:.92"><span>55</span></td><td class="heat" style="--v:.40"><span>24</span></td></tr>
+        <tr><td>College</td>
+          <td class="heat" style="--v:1"><span>60</span></td><td class="heat" style="--v:1"><span>60</span></td>
+          <td class="heat" style="--v:.90"><span>54</span></td><td class="heat" style="--v:.55"><span>33</span></td></tr>
+        <tr><td>Doctorate</td>
+          <td class="heat" style="--v:1"><span>60</span></td><td class="heat" style="--v:1"><span>60</span></td>
+          <td class="heat" style="--v:.83"><span>50</span></td><td class="heat" style="--v:.47"><span>28</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Flat within noise down every column. Difficulty is now the only axis that moves the win rate, which is what the start menu promises.</p>
+  </figure>
+
+  <p>The weaker <code>guard</code> policy still shows Elementary as more forgiving — 58 / 32 / 6 against roughly 51 / 16 / 1 elsewhere. That is appropriate for the entry tier and was left in deliberately.</p>
+
+  <p>These are simulated policies with limited choices. Human rates will differ; the value of the table is the comparison <em>between</em> cells, not the absolute numbers.</p>
+
+  <h3>The one combination that does not work</h3>
+  <p>Elementary on Master clears on roughly one seed in fifteen even for the best policy. It is the narrowest catalogue against the harshest clock. It is reachable rather than forbidden, and the start menu says so in plain words instead of hiding the option.</p>
+</section>
+
+<section>
+  <h2><span class="num">04</span>Catalogue reach</h2>
+  <figure class="data">
+    <figcaption>What each tier can see</figcaption>
+    <div class="scroll"><table>
+      <thead><tr><th>Tier</th><th>Sequences</th><th>Terms</th><th>Atlas links</th><th>Recipes</th></tr></thead>
+      <tbody>
+        <tr><td>Elementary</td><td class="n">11</td><td class="n">258</td><td class="n">15 / 45</td><td class="n">0 / 12</td></tr>
+        <tr><td>High school</td><td class="n">22</td><td class="n">487</td><td class="n">26 / 45</td><td class="n">8 / 12</td></tr>
+        <tr><td>College</td><td class="n">34</td><td class="n">836</td><td class="n">38 / 45</td><td class="n">12 / 12</td></tr>
+        <tr><td>Doctorate</td><td class="n">40</td><td class="n">1,079</td><td class="n">45 / 45</td><td class="n">12 / 12</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Ratings live in <code>seqGrade</code> and siblings — one array per table, aligned by index.</p>
+  </figure>
+  <p><code>tier-test.cjs</code> asserts that alignment, that the pools grow monotonically, that a full seven-floor climb at each tier never surfaces an out-of-tier sequence, goal, foe, relic or specialization, and that every tier can actually satisfy every goal it is offered.</p>
+</section>
+
+<section>
+  <h2><span class="num">05</span>What is fragile</h2>
+  <p>Ranked by how likely it is to bite.</p>
+
+  <div class="dir">
+    <article>
+      <h4>The <code>action()</code> dispatcher</h4>
+      <p>Roughly forty-five sequential <code>if (k === …)</code> branches with mixed early-return and fall-through, delegating into five sub-handlers. It works, and the delegation keeps it from being worse, but it is the one place where adding a feature is likely to break an unrelated one. A command table would be a mechanical, safe refactor.</p>
+    </article>
+    <article>
+      <h4>Positional coupling between <code>abilities</code> and <code>seqs</code></h4>
+      <p>Aligned across all forty entries, and <code>resolveEffects</code> hardcodes index 24 for the Backtrack ability. The invariant is asserted in tests, which is the right mitigation, but the coupling is invisible at the call site.</p>
+    </article>
+    <article>
+      <h4><code>options()</code> ignores remaining casts</h4>
+      <p>It returns plays even when no casts are left. The UI guards this separately — cards are disabled, hints are gated — so no player can reach it, but it cost an hour of debugging in a test harness and will cost it again.</p>
+    </article>
+    <article>
+      <h4>A single unversioned save slot</h4>
+      <p><code>migrate()</code> does the work of a schema migration using <code>??=</code> defaults, and it has held up well: pre-complexity saves correctly inherit College rules. But there is no version field to branch on when a future change cannot be expressed as a default.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06</span>Where it could go</h2>
+
+  <h3>Near term</h3>
+  <div class="dir">
+    <article>
+      <h4>Share a result, not just a seed <span class="tag">highest value</span></h4>
+      <p>The seeded stream and the UTC daily are in place; what is missing is the thing that actually travels. A short spoiler-free result block — floor reached, sequences cast, goals met, as glyphs — is what made Wordle spread, and this game has far richer material for it than a colour grid.</p>
+    </article>
+    <article>
+      <h4>Grow the overlap <span class="tag">deepens the core</span></h4>
+      <p>The 4.1% figure is the ceiling on the game's most distinctive moment. Sequences today are chosen for recognisability; a second selection pass chosen for <em>shared windows</em> would deepen the design more than another ten isolated sequences would. The matcher already computes exactly the statistic needed to score candidates.</p>
+    </article>
+    <article>
+      <h4>A teaching mode <span class="tag">new audience</span></h4>
+      <p>The complexity tiers accidentally built most of a classroom tool. A custom catalogue — pick the twelve sequences this week's lesson covers, get a shareable code — is a small addition on top of <code>seqPool()</code>, and the most plausible route to this game being used by someone other than a hobbyist.</p>
+    </article>
+    <article>
+      <h4>Offline install <span class="tag">small</span></h4>
+      <p>A static, self-contained, now 7.8 MB game with no network dependency is a service worker and a manifest away from being installable. The art conversion already brought first load under control.</p>
+    </article>
+  </div>
+
+  <h3>Longer term</h3>
+  <div class="dir">
+    <article>
+      <h4>Live OEIS lookup</h4>
+      <p>The Codex already links out per sequence. Fetching a b-file on demand would let Index reach past the bundled finite stretches — at the cost of the game no longer working offline. These two directions are in tension and the choice should be deliberate.</p>
+    </article>
+    <article>
+      <h4>Asynchronous duels</h4>
+      <p>Two players, one seed, compare floor and damage. The seeding work makes this nearly free on the client; it needs only a result format and somewhere to put it.</p>
+    </article>
+    <article>
+      <h4>Procedural sequences</h4>
+      <p>Forty hand-written entries is a small catalogue for a roguelite. The generator functions at the top of <code>engine.js</code> already suggest a path to <em>families</em> rather than instances — any linear recurrence, any polygonal number — with complexity ratings derived rather than assigned.</p>
+    </article>
+  </div>
+
+  <div class="against">
+    <h3>Deliberately not recommended</h3>
+    <p><strong>Optimising <code>options()</code>.</strong> The worst realistic case — a full eight-card hand, all forty sequences equipped, both triple-nested-loop relics active — measures 2.3 ms. It is not a problem.</p>
+    <p><strong>Rewriting the renderer.</strong> Full <code>innerHTML</code> replacement is unfashionable and entirely adequate at this scale. The one real cost was focus loss, now fixed in nine lines rather than by adopting a framework.</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>Reproduce the balance tables with <code>TALENTS=1 TIER=0..3 node balance.cjs 60 study normal hard master</code>. Catalogue and matcher figures come from the engine's own tables. Full suite: <code>npm test</code> — nine files, including <code>tier-test.cjs</code> and <code>seed-test.cjs</code>.</p>
+  </div>
+</footer>

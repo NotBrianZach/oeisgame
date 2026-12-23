@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const src=['engine','lessons','study','lens'].map(name=>fs.readFileSync('dist/'+name+'.js','utf8')).join('\n')
+const src=['engine','lessons','study','lens'].map(name=>fs.readFileSync('game/'+name+'.js','utf8')).join('\n')
 eval(src+`
 let capture='',chosen=[],modal={scrollTop:0}
 const popup=(title,html)=>capture=title+html
