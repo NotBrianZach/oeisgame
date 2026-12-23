@@ -607,8 +607,65 @@ const canIndex=()=>allows(2)
 const canLink=()=>allows(2)
 const handSize=()=>grade()>0?7:6
 const handLimit=()=>grade()>0?8:7
-const inPool=i=>seqGrade[i]<=grade()
-const seqPool=(t=grade())=>seqs.map((_,i)=>i).filter(i=>seqGrade[i]<=t)
+// A lesson: an explicit catalogue, narrower than the tier's.
+//
+// ── WHY IT NARROWS RATHER THAN REPLACES ───────────────────────────────────
+//
+// A lesson restricts WHICH SEQUENCES are in play. It does not touch which
+// mechanics exist — that is the tier's job, and the two are deliberately not the
+// same axis. So a lesson is always a subset of its tier's pool: a teacher picking
+// twelve sequences for Elementary gets Elementary's mechanics over those twelve,
+// not Doctorate's over a short list. The picker only ever shows in-tier entries,
+// so there is no silent dropping of a pick.
+//
+// ── WHY THERE IS A FLOOR ──────────────────────────────────────────────────
+//
+// `newGame` equips `seqPool().slice(0,8)`, rewards draw from what is left, and
+// several floor goals need two sequences in one hand. Below about eight entries a
+// goal becomes unmeetable, which `tier-test` is emphatic about: an unmeetable goal
+// is a silent permanent attack penalty rather than a visible failure. LESSON_MIN
+// is that floor and `lessonOf` refuses anything under it.
+const LESSON_MIN=8
+const lessonSet=()=>state?.lesson||null
+const inPool=i=>seqGrade[i]<=grade()&&(!lessonSet()||lessonSet().includes(i))
+const seqPool=(t=grade())=>{
+ let pool=seqs.map((_,i)=>i).filter(i=>seqGrade[i]<=t)
+ let lesson=lessonSet()
+ return lesson?pool.filter(i=>lesson.includes(i)):pool
+}
+// A lesson code: one tier character, then the chosen set as a 40-bit field.
+//
+// Base 36 and uppercase so it survives being read aloud, written on a board and
+// typed back. Forty sequences need forty bits, which is eight base-36 characters
+// (36⁸ ≈ 2.8e12 against 2⁴⁰ ≈ 1.1e12), so the code is nine characters and fixed
+// width — a fixed width is what lets `lessonOf` reject a typo instead of decoding
+// it into a different lesson.
+const lessonCode=(tier,set)=>{
+ let bits=0n
+ for(const i of set)bits|=1n<<BigInt(i)
+ return String(tier)+bits.toString(36).toUpperCase().padStart(8,'0')
+}
+// Decode, or null. Null covers every bad input — wrong length, bad tier, a bit
+// set for a sequence the catalogue does not have, or fewer than LESSON_MIN
+// entries — because a lesson that silently became a different lesson is worse
+// than one that visibly refuses.
+function lessonOf(code){
+ if(typeof code!=='string')return null
+ code=code.trim().toUpperCase()
+ if(!/^[0-3][0-9A-Z]{8}$/.test(code))return null
+ let tier=Number(code[0]),bits
+ try{bits=BigInt(parseInt(code.slice(1),36))}catch{return null}
+ if(!Number.isSafeInteger(parseInt(code.slice(1),36)))return null
+ let set=[]
+ for(let i=0;i<seqs.length;i++)if((bits>>BigInt(i))&1n)set.push(i)
+ // Any bit above the catalogue means the code was made against a different build.
+ if(bits>>BigInt(seqs.length))return null
+ if(set.length<LESSON_MIN)return null
+ // Every pick has to be reachable at the tier the code carries, or the lesson
+ // would claim sequences the run cannot show.
+ if(set.some(i=>seqGrade[i]>tier))return null
+ return {tier,set}
+}
 const goalPool=(t=grade())=>disciplines.map((_,i)=>i).filter(i=>goalGrade[i]<=t)
 const bossPool=(t=grade())=>bosses.filter(f=>foeGrade[f]<=t)
 const foePool=(t=grade())=>[2,3,4,6,7,8,9].filter(f=>foeGrade[f]<=t)
@@ -942,7 +999,14 @@ function newGame(hard=false,boon='',job=null,stages=5,mode=hard?'hard':'normal',
  // Seeding before the first shuffle puts the boss, the route and every reward
  // inside the seeded stream, so one code replays the whole run.
  setSeed(opts.seed||0)
- state={planning,tier,seed:opts.seed||0,rng:seedState,mode:'battle',boss:shuffle(bossPool(tier))[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,patterns:seqPool(tier).slice(0,8),relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
+ // `lesson` is set in the same statement that creates `state`, not after it, and
+ // that ordering is load-bearing: `seqPool` reads the lesson off `state`, and
+ // `patterns` below is the first thing to ask it. Assigning the lesson a line
+ // later would equip eight sequences from the tier's full pool and then narrow
+ // everything else, which is the one wrong answer that still looks plausible.
+ let lesson=Array.isArray(opts.lesson)&&opts.lesson.length>=LESSON_MIN?opts.lesson.slice().sort((a,b)=>a-b):null
+ state={planning,tier,lesson,seed:opts.seed||0,rng:seedState,mode:'battle',boss:shuffle(bossPool(tier))[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
+ state.patterns=seqPool(tier).slice(0,8)
  if(stages===7||job!=null){
   state.stages=stages;migrate()
  }

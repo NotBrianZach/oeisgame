@@ -11,6 +11,11 @@
 // exist, in which table, and that no key is in two.
 const fs = require('node:fs'), assert = require('node:assert')
 const src = fs.readFileSync('game/game.js', 'utf8')
+// Buttons live in every module, not just this one, and the test's name claims
+// all of them. Scanned separately from `src` so the table parsing above still
+// reads one file.
+const markup = ['game', 'journey', 'atlas', 'encounters', 'study', 'lens', 'guide']
+  .map(f => { try { return fs.readFileSync('game/' + f + '.js', 'utf8') } catch { return '' } }).join('\n')
 
 const T = (name, fn) => {
   try { fn(); console.log('  ok  ' + name) }
@@ -77,7 +82,7 @@ T('every command the markup emits has a handler', () => {
   // btn() calls carry the command as their first argument. Anything the UI can
   // emit and no table can answer is a dead button.
   const emitted = new Set()
-  for (const m of src.matchAll(/btn\('([a-zA-Z]+)(?::[^']*)?'/g)) emitted.add(m[1])
+  for (const m of markup.matchAll(/btn\('([a-zA-Z]+)(?::[^']*)?'/g)) emitted.add(m[1])
   const handled = new Set([...ANY, ...BATTLE, ...CASTS, 'close', 'manual', 'codex'])
   // Namespaces owned by the delegating sub-handlers, which this file cannot see.
   const delegated = ['atlas', 'weave', 'recipe', 'equip', 'grade', 'level', 'seed', 'seedask',
@@ -85,7 +90,17 @@ T('every command the markup emits has a handler', () => {
     'related', 'preview', 'return', 'step', 'why', 'study', 'rules', 'borrow', 'playex',
     'complete', 'extend', 'random', 'quiz', 'answer', 'reveal', 'filter', 'edgeinfo',
     'alllinks', 'indexhelp', 'scholar', 'recruit', 'job', 'weaveall', 'lens', 'index',
-    'counter', 'hints', 'music', 'track', 'replay', 'share']
+    'counter', 'hints', 'music', 'track', 'replay',
+    // The teaching mode, handled in journeyAction.
+    'lesson', 'lescode', 'lesclear', 'lestoggle', 'lesall', 'lesnone', 'lesdone',
+    // Field guide and music box, handled in their own modules.
+    'chapter', 'manualnav', 'audition', 'box', 'mute', 'volume', 'loop',
+    // lensAction (lens.js) and atlasAction (atlas.js). Widening the scan from
+    // game.js to every module is what surfaced these — each was verified to have
+    // a `case` in its own module before being listed here, which is the only way
+    // this list stays a record of delegation rather than a place to silence the
+    // check.
+    'status', 'plain', 'lenses', 'page', 'pages', 'jump', 'plainweave', 'sendspell']
   const orphans = [...emitted].filter(k => !handled.has(k) && !delegated.includes(k))
   assert.deepEqual(orphans, [], 'commands with no handler: ' + orphans.join(', '))
 })

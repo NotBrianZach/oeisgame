@@ -37,6 +37,12 @@ One enemy stands on each floor, the same one whichever column you take. That is 
 
 Column 0 is never an elite and always continues into column 0, so ignoring the map entirely still gives a coherent run rather than an arbitrary one.
 
+## Teaching with it
+
+**Lesson** in the start menu narrows the catalogue to the sequences a particular lesson covers. Complexity still decides which mechanics exist; a lesson decides what they operate on, so it is always a subset of its tier — the picker lists nothing the run would then refuse to show, and lowering the complexity prunes picks the new tier cannot reach.
+
+Each selection has a nine-character code — one character of complexity, then the set — fixed width so a mistyped code is refused rather than decoded as a different lesson. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
+
 ## Sharing a result
 
 The end-of-run summary offers **Share result** — a short block that names no sequence, no enemy and no route, because a seed replays the whole climb and a result that named them would hand the recipient the answers.
@@ -138,7 +144,7 @@ Or individually:
 node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs &&
 node expedition-test.cjs && node journey-test.cjs && node music-test.cjs &&
 node tier-test.cjs && node seed-test.cjs && node map-test.cjs && node guide-test.cjs &&
-node dispatch-test.cjs && node offline-test.cjs
+node dispatch-test.cjs && node offline-test.cjs && node lesson-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.

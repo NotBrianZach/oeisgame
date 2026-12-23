@@ -71,10 +71,31 @@ if (process.argv.includes('--pairs')) {
 // this is the number that should inform it, not make it. Give it the terms a
 // candidate would contribute and it reports how many windows it would share with
 // the catalogue as it stands.
+// ── Reading the number, which takes three of them ──────────────────────────
+//
+// `shared` alone is misleading and the first run of this proved it: Deficient
+// numbers scored highest of twelve candidates purely because most integers are
+// deficient, so its windows collide with Counting by density rather than by
+// structure. A sequence that matches almost any hand is the opposite of an
+// interesting one.
+//
+// So three figures, and all three matter:
+//
+//   shared   windows it shares with the catalogue
+//   own      windows it contributes at all — `shared/own` is the honest rate,
+//            and a dense set has a large `own` that drags the rate down
+//   spread   how many distinct sequences it meets — 42 shared windows all with
+//            Tetrahedral is a near-duplicate, not an overlap, and only `spread`
+//            tells those apart
+//
+// None of this picks a sequence. It says which candidates are worth a human
+// looking at, which is what the design analysis asked the matcher for.
 function scoreCandidate(terms, lengths = [2, 3, 4, 5, 6, 7, 8]) {
   const hitsBy = new Map()
+  let own = 0
   for (const n of lengths) {
     for (let j = 0; j + n <= terms.length; j++) {
+      own++
       const key = signature(terms.slice(j, j + n))
       const existing = windows.get(key)
       if (!existing) continue
@@ -82,9 +103,15 @@ function scoreCandidate(terms, lengths = [2, 3, 4, 5, 6, 7, 8]) {
     }
   }
   const total = [...hitsBy.values()].reduce((a, b) => a + b, 0)
+  const partners = [...hitsBy].sort((a, b) => b[1] - a[1]).map(([i, n]) => ({ sequence: seqs[i][0], windows: n }))
   return {
     shared: total,
-    partners: [...hitsBy].sort((a, b) => b[1] - a[1]).map(([i, n]) => ({ sequence: seqs[i][0], windows: n })),
+    own,
+    spread: partners.length,
+    // What fraction of the overlap is with its single biggest partner. Near 1
+    // means the candidate is a restatement of that one sequence.
+    concentration: total ? partners[0].windows / total : 0,
+    partners,
   }
 }
 module.exports = { scoreCandidate }
