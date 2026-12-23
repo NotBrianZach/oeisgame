@@ -226,8 +226,15 @@ const abilities=[
  ['Level path','Weaken by 1 per distinct suit. Draw 1.',(n,c)=>({weak:new Set(c.map(x=>x.k)).size,draw:1})],
  ['Extra slice','Earn 1 gold per card and gain a Shift.',n=>({gold:n,shift:1})],
  ['Four echoes','Next cast gains 4 damage. Draw 1 card and gain 2 block.',()=>({echo:4,draw:1,block:2})],
- ['Volume','Pierce armor and gain 3 block per term.',n=>({pierce:1,block:3*n})],
- ['Area','Gain block equal to the number of terms, squared (max 16).',n=>({block:Math.min(16,n*n)})]
+ // Capped, and the caps were measured rather than chosen. Written first as
+ // `3*n` block and `min(16,n²)`, these two came out as the strongest abilities in
+ // the game at five cards — 16 each, against 10 for Stone layers and a median of
+ // 4 across the forty-one measurable abilities. Both sequences also carry high
+ // defence coefficients already (5 and 6), so an uncapped block ability
+ // double-dips on the thing they are good at. The caps put them at the top of the
+ // band instead of above it.
+ ['Volume','Pierce armor and gain 2 block per term, up to 8.',n=>({pierce:1,block:Math.min(8,2*n)})],
+ ['Area','Gain block equal to the number of terms, squared, up to 9.',n=>({block:Math.min(9,n*n)})]
 ]
 function effects(cards,hits){
  let result={}

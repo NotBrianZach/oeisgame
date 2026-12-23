@@ -52,7 +52,10 @@ s.life=0;win();assert.equal(s.mode,'won')
 newGame();s=state;delete s.charges;delete s.fired;delete s.boss
 migrate();adventurer(1);assert.equal(finalFloor(),5);assert.equal(s.charges,4)
 let counts=new Set(),runs=0
-for(let i=0;i<40;i++){
+// Over the catalogue, not 40. The loop body indexes seqs[i][2] and sweeps every
+// index page, so a literal bound leaves the newest sequences — the ones most
+// likely to have a bad term list — as the only ones never swept.
+for(let i=0;i<seqs.length;i++){
  newGame(false,'',i%3,7);s=state
  for(let j=0;j<seqs[i][2].length;j++){
   useLens(i,j)

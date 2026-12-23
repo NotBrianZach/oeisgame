@@ -152,3 +152,84 @@ measures them — `scoreCandidate` says which candidates are worth a human looki
 at, not which to take. Adding any of these also needs a `seqGrade` rating, an
 `abilities` entry and a `lessons` row, all aligned by index; `tier-test` asserts
 that alignment and will say so.
+
+## Rebalance after the catalogue grew: not needed
+
+Measured with `TALENTS=1 TIER=0..3 node balance.cjs 60 study normal hard master`,
+adapt policy, wins out of 60. The baseline is the engine at 9a255ac — 40
+sequences, 45 links, **and the route map already in place**, so the catalogue is
+the only difference. The design analysis's own "after" table is NOT a valid
+baseline for this: it predates the route map, which changed how a policy meets
+elites.
+
+| Tier | Study | Expedition | Expert | Master |
+| --- | ---: | ---: | ---: | ---: |
+| Elementary | 60→60 | 60→60 | 46→46 | 17→17 |
+| High school | 60→60 | 60→60 | 55→53 | 26→29 |
+| College | 60→60 | 60→60 | 52→55 | 33→32 |
+| Doctorate | 60→60 | 60→60 | 50→50 | 28→34 |
+
+**Elementary is byte-identical**, which is the sanity check that matters: the
+three new sequences are graded 3, 3 and 2, so Elementary's pool is unchanged and
+a deterministic harness should return exactly the same runs. It does.
+
+Everything else moves by at most ±6 of 60 with no trend, and the property the
+tier coefficients exist to protect — flat down each column, with Elementary on
+Master as the documented exception — still holds. **No coefficient change is
+warranted.** Links per run rose slightly everywhere (College Expert 9.4 → 10),
+which is the six new Atlas links doing what they were added for.
+
+### A gate that the catalogue growth exposed rather than caused
+
+High school's pool is also unchanged, yet High school moved and Elementary did
+not. The difference is Transform, which Elementary does not have:
+`transformChoices` takes its target from `matches(out).keys()` — **the whole
+window index, with no pool filter**. So a transform can land on a sequence above
+the player's tier.
+
+Measured over 200 seeds per tier: tier 1 reaches **18** out-of-tier targets
+(Padovan at grade 3 among them), tier 2 reaches **6** (now including Tetranacci),
+tier 3 reaches none by definition. This is pre-existing — it is in the shipped
+game and predates every change in this document — and the growth merely added
+entries to the list.
+
+`tier-test` does assert "out-of-tier transform must not preview", but that check
+is on the OPERATION (`op:4`, the gated Cubes recipe), not on the target sequence,
+and "no out-of-tier content reaches the player" checks patterns, lens, boss,
+scholar and goals. Nothing checks targets.
+
+Whether to close it is a design decision, not a bug fix. The Codex already says
+"the result casts one sequence, even if it is unequipped", which sanctions
+reaching past the equipped eight; it says nothing about reaching past the tier.
+The inconsistency worth weighing is that at High school, Padovan is hidden from
+the Codex and the Atlas and yet castable. Filtering targets by `inPool` would
+close it in one line and would change balance at every tier below Doctorate,
+which is why it is not done here.
+
+## Rating the three additions
+
+Combat output from `payoff`, damage plus block, against the whole catalogue.
+
+| Sequence | grade | 3-card | 5-card | percentile |
+| --- | ---: | ---: | ---: | ---: |
+| Tetranacci | 3 | 11 | 33 | 35% |
+| Fibonacci cubed | 3 | 13 | 38 | 58% |
+| Fibonacci squared | 2 | 13 | 39 | 67% |
+
+Catalogue median at five cards is 33. **Tetranacci is exactly its peer group** —
+33, identical to Bell, Recamán, Lucky numbers, Golomb and Motzkin, every other
+grade-3 recurrence. Fibonacci squared matches Squares precisely (3/10 and 10/29),
+which is the right answer for a squares-family entry. No coefficient changes.
+
+### The abilities needed one, and it was mine
+
+Authored as `3*n` block for Volume and `min(16, n²)` for Area, the two came out
+**the strongest abilities in the game** at five cards — 16 apiece, against 10 for
+Stone layers and a median of 4 across forty-one measurable abilities. Both
+sequences already carry high defence coefficients (5 and 6), so an uncapped block
+ability double-dips on the one thing they are already good at.
+
+Capped to 8 and 9 respectively, both now pay 9 at five cards: below Stone layers,
+just above Mirror wall, at the top of the band rather than above it. The lesson is
+the one this document keeps relearning — a number chosen rather than measured is a
+claim, and the harness was right there.

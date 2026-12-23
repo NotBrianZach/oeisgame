@@ -50,7 +50,11 @@ for(let run=0;run<200;run++){
  for(let i=0;i<100&&s.mode==='battle';i++){
   while(s.casts&&s.mode==='battle'){
    if(Math.random()<.3&&s.hand.length)modify(s.hand[0].id,'shift')
-   if(s.casts===cap())useLens(run%40,s.turn-1)
+   // Modulo the catalogue, not 40. A literal here never fails when the catalogue
+   // grows — it silently stops dialling the lens past index 39, so the NEWEST
+   // sequences become the only ones never exercised in Index mode, which is
+   // exactly where a bad grow() or a non-integer term would show up.
+   if(s.casts===cap())useLens(run%seqs.length,s.turn-1)
    let o=options()
    if(!o.length){if(s.redraw&&s.hand.length>=2){redraw([]);continue}break}
    let m=o[0]
