@@ -162,7 +162,14 @@ function stage(){
   popup('Choose your path',`<div class="wallet">${icon('heart')} ${s.hp} / ${s.max} HP ${icon('coin')} ${s.gold} gold</div><h3>Wayside market</h3><div class="market">
   ${Object.entries(goods).map(([k,title])=>title?btn('buy:'+k,'<section>'+title+(k==='shop'?'<small>'+relics[s.shop][2]+'</small>':'')+'</section><b>'+(s.bought.includes(k)?'Sold':icon('coin')+prices[k])+'</b>','basic','',s.gold<prices[k]||s.bought.includes(k)||k==='rest'&&s.hp===s.max):'').join('')}</div>
   <h3>${zone(s.floor+1)} · Floor ${s.floor+1}</h3>${s.stages===7?'<small>'+terrain[chapter(s.floor+1)]+'</small>':''}
-  ${s.paths.map((f,i)=>btn('go:'+i,portrait(f)+'<section><b>'+(i?'Elite ':isBoss(f)?'Boss · ':'')+foes[f][0]+'</b><small class="prize">'+seqs[foes[f][4]][0]+'</small><small>'+foes[f][3]+'</small>'+pathGoal(i)+(i?'<small class="prize">Bonus relic and 18 extra gold</small>':'')+'</section><aside>'+health(f,s.floor+1,!!i)+' HP</aside>','line')).join('')}`,'Camp · Floor '+s.floor,true)
+  ${s.ahead.map((n,i)=>{
+   // Elite is read off the node, never off the position. A row that narrows can
+   // offer the rightmost column as an ordinary battle, and a camp screen that
+   // guessed from the index would promise a relic the fight does not pay.
+   let f=n.f,elite=n.t==='elite'
+   return btn('go:'+i,portrait(f)+'<section><b>'+(elite?'Elite ':isBoss(f)?'Boss · ':'')+foes[f][0]+'</b><small class="prize">'+seqs[foes[f][4]][0]+'</small><small>'+foes[f][3]+'</small>'+pathGoal(i)+(elite?'<small class="prize">Bonus relic and 18 extra gold</small>':'')+'</section><aside>'+health(f,s.floor+1,elite)+' HP</aside>','line')
+  }).join('')}
+  ${btn('map','View the route ahead','link')}`,'Camp · Floor '+s.floor,true)
  }else if(s.mode==='lost'||s.mode==='won'){
   let win=s.mode==='won'
   if(s.seed&&s.seed===dailySeed()){

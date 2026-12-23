@@ -29,9 +29,17 @@ Enemy health and attack scale with complexity, so a narrow catalogue is a smalle
 
 A save written before complexity existed keeps College rules, which is exactly the previous behaviour.
 
+## The route map
+
+The whole map is drawn before you walk it. Each floor has two or three columns, and the edges between them never cross, so you can read where a column goes without tracing it. Choosing a column is a commitment: take the left route at floor two and the floor-five elite may no longer be reachable at all. The run map — the floor counter in the header, or **View the route ahead** at any camp — greys out what this route has cut off and says how many nodes that is.
+
+One enemy stands on each floor, the same one whichever column you take. That is forced rather than chosen: the widest catalogue holds seven foes and six floors precede the boss, so the row has to own the foe for every route to meet seven distinct enemies. What the column decides is whether you meet that enemy as an **elite** (★ on the map — one extra relic and 18 more gold, for more health and a harder goal) and which floor goal it sets.
+
+Column 0 is never an elite and always continues into column 0, so ignoring the map entirely still gives a coherent run rather than an arbitrary one.
+
 ## Seeds and the daily challenge
 
-A run can draw from a seeded stream instead of the system one. The seed fixes the boss, the route, every reward, every roadside trial and every shuffle, so a six-character code replays the whole climb. **Daily** derives one seed per UTC day, so everyone gets the same climb without a server. The code appears in Settings and on the end-of-run summary.
+A run can draw from a seeded stream instead of the system one. The seed fixes the boss, the map and every route through it, every reward, every roadside trial and every shuffle, so a six-character code replays the whole climb. **Daily** derives one seed per UTC day, so everyone gets the same climb without a server. The code appears in Settings and on the end-of-run summary.
 
 ## First expedition
 
@@ -89,7 +97,7 @@ To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libm
 
 The files in `game/` are the editable source and the complete static game. No build step or dependency installation is required. The artwork is WebP; regenerate it from any source with `ffmpeg -i art.png -c:v libwebp -quality 88`.
 
-- `engine.js` implements the sequences, matching, transformations, enemy rules, complexity grading, the seeded stream and the campaign.
+- `engine.js` implements the sequences, matching, transformations, enemy rules, complexity grading, the seeded stream, the route map and the campaign.
 - `journey.js` renders the difficulty picker, goals, forecast, specializations and journal.
 - `game.js`, `lens.js` and `encounters.js` render battles, card controls and enemy counters.
 - `atlas.js`, `lessons.js` and `study.js` handle the discovery graph, character selection and math lessons.
@@ -106,7 +114,7 @@ Or individually:
 ```sh
 node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs &&
 node expedition-test.cjs && node journey-test.cjs && node music-test.cjs &&
-node tier-test.cjs && node seed-test.cjs
+node tier-test.cjs && node seed-test.cjs && node map-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.
