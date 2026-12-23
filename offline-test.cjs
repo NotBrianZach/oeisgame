@@ -11,6 +11,7 @@ const fs = require('node:fs'), assert = require('node:assert')
 const html = fs.readFileSync('game/index.html', 'utf8')
 const sw = fs.readFileSync('game/sw.js', 'utf8')
 const manifest = JSON.parse(fs.readFileSync('game/manifest.webmanifest', 'utf8'))
+const VERSION_NAME = /VERSION = '([^']+)'/.exec(sw)[1]
 
 const T = (name, fn) => {
   try { fn(); console.log('  ok  ' + name) }
@@ -50,6 +51,18 @@ T('the music is deliberately not precached', () => {
   // be a conscious reversal rather than a silent one.
   assert(!/'\.\/music\//.test(sw), 'an MP3 is in the precache list')
   assert(/\\.mp3\$/.test(sw) || sw.includes('.mp3'), 'the runtime mp3 caching branch is gone')
+})
+
+T('activate deletes only this bundle’s own caches', () => {
+  // `caches` is origin-wide, not scope-wide. The bundle is mounted inside
+  // aireadalong.com, which runs its own service worker over `bza-books-v1`, so an
+  // unfiltered `caches.keys()` sweep would delete the host application's offline
+  // library from inside a game. Caught before the first deploy of this file;
+  // asserted here because nothing in either codebase links the two.
+  assert(/OWNED\s*=\s*\/\^sequencebreaker-\//.test(sw), 'the ownership prefix is gone')
+  const activate = sw.slice(sw.indexOf("addEventListener('activate'"))
+  assert(/OWNED\.test\(k\)/.test(activate.slice(0, 400)), 'activate deletes keys it does not own')
+  assert(VERSION_NAME.startsWith('sequencebreaker-'), 'VERSION falls outside the owned prefix')
 })
 
 T('registration cannot break a game that works without it', () => {

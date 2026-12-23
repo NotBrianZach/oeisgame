@@ -25,6 +25,24 @@
 // load as "no track", so this needs no cooperation from it.
 const VERSION = 'sequencebreaker-v1'
 
+// Every cache this worker is allowed to delete, and nothing else.
+//
+// ── WHY A PREFIX AND NOT caches.keys() ────────────────────────────────────
+//
+// `caches` is ORIGIN-wide, not scope-wide. This bundle is mounted inside a
+// larger site — aireadalong.com/games/sequencebreaker/play/ — which runs its own
+// service worker with its own cache, `bza-books-v1`. An activate handler that
+// deleted every key but VERSION would delete the host application's offline
+// library on first install, from inside a game, with nothing in either codebase
+// connecting the two. The scope of this worker does not protect against that: it
+// limits which FETCHES it sees, not which caches it can open.
+//
+// So deletion is filtered by prefix. The cost is that a cache this worker wrote
+// under some older, differently-named scheme would be orphaned rather than
+// collected, which is a leak of a few megabytes in a browser; deleting a
+// stranger's data is not a trade worth making against it.
+const OWNED = /^sequencebreaker-/
+
 // Everything the game needs to start and play a full run. Relative, so the
 // bundle keeps working wherever it is mounted — /games/sequencebreaker/play/ on
 // aireadalong.com, the repository root when served locally.
@@ -62,7 +80,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && OWNED.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })
