@@ -2,8 +2,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs')
 eval(fs.readFileSync('game/engine.js','utf8')+`
 newGame(false,'',1,7)
 let s=state,visited=new Set([0])
-for(let i=0;i<40;i++)for(let [a,b] of links)if(visited.has(a)||visited.has(b)){visited.add(a);visited.add(b)}
-assert.equal(visited.size,40)
+// The Atlas reaches every sequence: a closure from Fibonacci over the links has
+// to cover the whole catalogue, or some entry can never be reached by exploring.
+// Both bounds are the catalogue size — the loop count because that is the longest
+// possible chain, the assertion because every sequence must be in it. Written as
+// 40 until the catalogue grew, at which point a passing test would have meant the
+// three new entries were unreachable.
+for(let i=0;i<seqs.length;i++)for(let [a,b] of links)if(visited.has(a)||visited.has(b)){visited.add(a);visited.add(b)}
+assert.equal(visited.size,seqs.length,'the Atlas does not reach every sequence')
 for(let j=0;j<links.length;j++){
  let [a,b,op,input]=links[j]
  assert.equal(chooseIdentity([a],[b]),j)

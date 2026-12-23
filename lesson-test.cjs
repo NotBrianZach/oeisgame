@@ -47,20 +47,33 @@ T('a code round-trips for every tier and every size',()=>{
  assert(n>60,'expected many sizes, checked '+n)
 })
 
-T('a code is always nine characters, whatever it holds',()=>{
- // Fixed width is what lets a typo be rejected rather than decoded as a
- // different lesson. A variable-length code could not.
+T('a code is always one character wider than the catalogue needs',()=>{
+ // Derived, not literal. The width was 8 for forty sequences and 9 for
+ // forty-three; writing the number here is what broke when the catalogue grew,
+ // and the property worth asserting is that every code is the SAME width.
+ const expected=1+Math.ceil(seqs.length*Math.LN2/Math.log(36))
+ assert.equal(LESSON_WIDTH+1,expected)
  const all=seqs.map((_,i)=>i)
- assert.equal(lessonCode(3,all).length,9)
- assert.equal(lessonCode(0,pick(0,LESSON_MIN)).length,9)
- assert.equal(lessonCode(3,pick(3,LESSON_MIN)).length,9)
+ assert.equal(lessonCode(3,all).length,expected)
+ assert.equal(lessonCode(0,pick(0,LESSON_MIN)).length,expected)
+ assert.equal(lessonCode(3,pick(3,LESSON_MIN)).length,expected)
+ // The full catalogue must still fit: a width that truncated would decode a
+ // lesson missing its highest sequences.
+ assert.deepEqual(lessonOf(lessonCode(3,all)).set,all,'the widest lesson does not round-trip')
 })
 
+T('a code from a narrower catalogue is refused, not reinterpreted',()=>{
+ // Nine characters was the whole code when there were forty sequences. Its bits
+ // meant different sequences then, so decoding it now would hand back a different
+ // lesson -- the one failure the fixed width exists to prevent.
+ assert.equal(lessonOf('3E13WU1OF'),null,'a code from the 40-sequence build was accepted')
+})
 T('a code that is not exactly right is refused, never reinterpreted',()=>{
- for(const bad of ['','ABC','40000000','4ZZZZZZZZ','0000000000',' ','2000000000','-12345678']){
+ const W=LESSON_WIDTH
+ for(const bad of ['','ABC',' ','4'+'0'.repeat(W),'4'+'Z'.repeat(W),'0'.repeat(W+2),'2'+'0'.repeat(W+1),'-'+'1'.repeat(W)]){
   assert.equal(lessonOf(bad),null,'accepted '+JSON.stringify(bad))
  }
- assert.equal(lessonOf('200000000'),null,'an empty set was accepted')
+ assert.equal(lessonOf('2'+'0'.repeat(LESSON_WIDTH)),null,'an empty set was accepted')
  assert.equal(lessonOf(lessonCode(3,[0,1,2])),null,'a lesson under the floor was accepted')
  // A pick the tier cannot reach would claim a sequence the run never shows.
  const deep=seqs.map((_,i)=>i).find(i=>seqGrade[i]===3)

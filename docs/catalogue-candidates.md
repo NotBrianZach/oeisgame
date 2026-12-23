@@ -1,5 +1,15 @@
 # Candidate sequences, scored by shared windows
 
+> **Taken: Tetranacci A000078 (index 40), Fibonacci cubed A056570 (41) and
+> Fibonacci squared A007598 (42).** The catalogue is 43 sequences over 51 Atlas
+> links, and **no sequence is window-isolated any more** — Fibonacci cubed closed
+> the Cubes gap exactly as predicted, via {1,8}, {8,27} and {1,8,27}. The
+> multi-sequence key count went 237 → 240 → 244.
+>
+> Tetranacci also gained two authored Atlas links on measured witnesses: Powers of
+> 2 on {1,2,4,8} (a term sums the four before it, so while fewer than four exist it
+> doubles) and Tribonacci on {1,1,2,4}.
+>
 > **Tetranacci A000078 was taken** and is index 40 in the catalogue. Its realised
 > contribution: 9 shared window keys across 19 partners, and it raised the
 > multi-sequence key count from 237 to 240 — so it added three keys that did not

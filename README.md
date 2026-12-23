@@ -22,8 +22,8 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 | --- | ---: | --- | --- |
 | Elementary | 11 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
 | **High school** (default) | 22 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
-| College | 34 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
-| Doctorate | 41 | Self-referential and sieve sequences, and Tetranacci | The full interface, with worked goal hints withheld |
+| College | 35 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
+| Doctorate | 43 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
 
@@ -41,7 +41,7 @@ Column 0 is never an elite and always continues into column 0, so ignoring the m
 
 **Lesson** in the start menu narrows the catalogue to the sequences a particular lesson covers. Complexity still decides which mechanics exist; a lesson decides what they operate on, so it is always a subset of its tier — the picker lists nothing the run would then refuse to show, and lowering the complexity prunes picks the new tier cannot reach.
 
-Each selection has a nine-character code — one character of complexity, then the set — fixed width so a mistyped code is refused rather than decoded as a different lesson. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
+Each selection has a code — one character of complexity, then the set as a base-36 bit field — of fixed width, so a mistyped code is refused rather than decoded as a different lesson. The width tracks the catalogue (ten characters at forty-three sequences), which means a code made against an older build is refused too: its bits meant different sequences. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
 
 ## Sharing a result
 
