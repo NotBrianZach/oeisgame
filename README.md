@@ -14,6 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Visit [localhost:8000](http://localhost:8000/). The game runs entirely in the browser. Progress is saved in local storage for that browser and origin. Use the same address and port to resume your run.
 
+Open **Settings → The Keeper’s Field Guide** for eleven illustrated chapters. The first entry in a battle goes directly to the current enemy’s tactics. Reading preserves the cards you have selected.
+
 ## First expedition
 
 1. Pick the **Analyst** and select the first four cards in your first Expedition opening hand. In **Index** mode, their ranks become the square numbers 1, 4, 9 and 16.
@@ -62,6 +64,8 @@ The Observatory Suite is an original score with four region themes, one camp the
 | Tail into Teeth | Low drums mark groups of 3, 5 and 8 |
 | Q.E.D. and Loose Ends | Major and minor endings |
 
+On the hosted game or a local HTTP server, each sequence adds a short melody on top of the music. Terms select one of eight chord tones using `1 + ((term - 1) mod 8)`. Transforms use their output, in order. The phrase starts on a sixteenth-note boundary and its final three notes return a bar later, following the new chord. A new cast replaces that reply. **Why?** and transform previews display the note positions. Disable **Cast melodies** in Settings to restore the original sound effect.
+
 The MP3s in `dist/music/` are ready to play. Serve over HTTP for Web Audio looping, crossfades and position memory. Opening the HTML file directly uses simpler native audio playback.
 
 To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libmp3lame. Run `python3 compose.py /tmp/sequencebreaker-masters` to regenerate the game tracks and save stereo WAV masters and a continuous MP3 suite in the specified directory. The synths, drums and reverb are generated in code without external samples.
@@ -79,7 +83,7 @@ The files in `dist/` are the editable source and the complete static game. No bu
 Run the checks from the repository root with Node.js (tested on Node 24).
 
 ```sh
-node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs && node music-test.cjs
+node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs && node music-test.cjs && node guide-test.cjs
 ```
 
 Run a reproducible comparison with 75 seeds for each policy and mode.

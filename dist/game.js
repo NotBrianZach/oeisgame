@@ -91,7 +91,7 @@ function popup(title,html,sub='',locked=false){
 }
 function close(){modal.close()}
 function rules(){
- popup('How to play',`${state.journey?'<p>Open the goal bar to see a worked tip. The first goal you complete per fight gives 4 gold. A timed goal adds attack on its last turn if you miss it. Watch the damage forecast while selecting cards.</p>':''}<p>Δ Transform can rescue a hand. Select cards, open Transform and check which new sequences they can make. For example, differences take 1, 4, 9, 16 to 3, 5, 7.</p>${transformationGuide()}${linkGuide()}${btn('indexhelp','Index mode & spell effects','link')}<p>Tap the enemy’s pattern to see its counter. The badge turns green when a valid selection answers it. You can cast even if it misses.</p><p>Select two or more <b>consecutive terms</b> in any order. Every matching row adds its effect. Longer runs hit harder. Try <b>2, 3, 5</b> for Fibonacci and Primes together.</p>
+ popup('How to play',`${state.journey?'<p>Open the goal bar to see a worked tip. The first goal you complete per fight gives 4 gold. A timed goal adds attack on its last turn if you miss it. Watch the damage forecast while selecting cards.</p>':''}${btn('manual:0','The Keeper’s Field Guide','basic full')}<p>Δ Transform can rescue a hand. Select cards, open Transform and check which new sequences they can make. For example, differences take 1, 4, 9, 16 to 3, 5, 7.</p>${transformationGuide()}${linkGuide()}${btn('indexhelp','Index mode & spell effects','link')}<p>Tap the enemy’s pattern to see its counter. The badge turns green when a valid selection answers it. You can cast even if it misses.</p><p>Select two or more <b>consecutive terms</b> in any order. Every matching row adds its effect. Longer runs hit harder. Try <b>2, 3, 5</b> for Fibonacci and Primes together.</p>
  <div class="legend">${suits.map((k,i)=>'<span>'+icon(k)+['+1 damage','+1 block','+1 both'][i]+'</span>').join('')}</div>
  <details><summary>Combat rules & controls</summary>
  <p>Each cast spends the selected cards. Unused cards go to discard at turn end. Block absorbs the enemy’s attack, then expires. Enemy armor absorbs damage first. Long battles increase enemy attack after turn 5.${state.journey?' Bosses wait until after turn 7.':''}</p>
@@ -118,7 +118,7 @@ function deck(k){
  popup(all?'Your deck':k==='draw'?'Draw pile':'Discard pile',(cards.length?list(cards):'<p>This pile is empty.</p>')+(all?'<h3>Relics</h3>'+(s.relics.map(r=>'<div class="line item">'+relic(r)+'</div>').join('')||'<p>Defeat a foe to draft your first relic.</p>'):'<p>Cards are shown in numerical order.</p>'),cards.length+' cards')
 }
 function settings(){
- popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p><div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' All sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div><h3>Soundtrack</h3>${score.controls()}${btn('jukebox','♫ Music box · 10 themes','basic full')}`,'Best floor '+meta.best+' · '+meta.wins+' victories')
+ popup('Settings',`<p>${saved?'Your run saves automatically in this browser.':'Storage unavailable. Keep this tab open to continue.'}</p><div class="choices">${btn('journal','Field journal','basic')}${btn('scholar','Scholar','basic')}${btn('toggle',icon(meta.sound?'sound':'mute')+' All sound '+(meta.sound?'on':'off'),'basic')}${btn('codex',icon('book')+' Rules & codex','basic')}${btn('bestiary','Bestiary','basic')}${btn('restart','New run','basic')}</div>${btn('manual:0','The Keeper’s Field Guide','basic full')}<h3>Soundtrack</h3>${score.controls()}${btn('jukebox','♫ Music box · 10 themes','basic full')}`,'Best floor '+meta.best+' · '+meta.wins+' victories')
 }
 function setup(){planRun()}
 function stage(){
@@ -153,7 +153,7 @@ function hit(enemy,loss,extra){
 function animate(enemy,spec){
  busy=true
  let m
- if(enemy){m=cast(chosen,spec);hit(true,m.loss,m.block);let msg=[m.goal?'✓ '+disciplines[state.journey.id][0]+(state.journey.hits===1?' · +4 gold':''):'',m.link>=0?'✦ '+linkTitle(m.link):m.trans?transforms[m.trans.op][1]+' → '+names(m):'',m.counter?'✓ '+foes[state.foe][5]+' countered':'',fxText(m.fx)].filter(Boolean).join(' · ');if(msg)toast(msg);sfx([392,523,659,784],.16,'triangle')}
+ if(enemy){m=cast(chosen,spec);hit(true,m.loss,m.block);let msg=[m.goal?'✓ '+disciplines[state.journey.id][0]+(state.journey.hits===1?' · +4 gold':''):'',m.link>=0?'✦ '+linkTitle(m.link):m.trans?transforms[m.trans.op][1]+' → '+names(m):'',m.counter?'✓ '+foes[state.foe][5]+' countered':'',fxText(m.fx)].filter(Boolean).join(' · ');if(msg)toast(msg);if(!score.spell(m))sfx([392,523,659,784],.16,'triangle')}
  else{let impact=retaliation(),loss=endTurn();hit(false,loss);if(impact.burn+impact.reflect)toast('Burn & reflection · '+(impact.burn+impact.reflect));sfx(loss?[180,90]:[400,335],.2,'triangle')}
  save();resetSelection()
  setTimeout(()=>{busy=false;render()
@@ -171,6 +171,7 @@ function action(cmd){
  if(busy)return
  let [k,arg]=cmd.split(':'),id=Number(arg),s=state
  if(k==='close'){score.leave();close();if(s.mode!=='battle')stage();return}
+ if(k==='manual')return fieldManual(arg)
  if(score.action(k,arg)||journeyAction(cmd)||atlasAction(cmd))return
  if(k==='codex')return codex()
  if(lensAction(cmd))return

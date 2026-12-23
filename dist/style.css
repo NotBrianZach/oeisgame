@@ -532,3 +532,16 @@ dialog h2,.line section,.nums{overflow-wrap:anywhere}
 .tune.active span{color:#a9f2de}
 #tracklist .pattern{margin:0 3px 18px;color:#ddd6ed;font-size:16px;line-height:1.5}
 @media(max-width:530px){.mixer .basic{flex:1 1 40%}.mixer label,.mixer output{order:1}}
+.tuning,.bookrow,.booknav{display:flex;align-items:center;gap:14px}
+.tuning{margin:12px 0 18px}.tuning button{flex-shrink:0;font-size:15px;padding:7px 12px}
+.tuning small{margin:0;line-height:1.35}
+.bookrow{width:100%;text-align:left;border-bottom:1px solid #574966;padding:11px 7px;min-height:43px}
+.bookrow:hover{background:#574966}.bookrow span,.bookformula{color:#f0c87e}
+.bookrow b{font:700 18px var(--serif)}
+.booknav{justify-content:center;margin:12px 0}
+.inscription{font:italic 19px/1.4 var(--serif);color:#ebdbf6}
+.bookentry{display:flow-root}.bookentry h3{margin-top:18px}
+.bookentry :is(.scholar,.portrait){float:right;width:91px;height:91px;margin:15px 0 6px 13px}
+.bookentry p{line-height:1.48;margin:7px 0}
+@media(max-width:460px){.tuning{flex-wrap:wrap;gap:7px}.booknav{gap:6px}}
+.vista.region0{background-image:url(valley.png);background-size:cover}
