@@ -5353,5 +5353,600 @@
     }
    }
   ]
+ },
+ {
+  "id": "oeis-totient",
+  "name": "Totient (A000010)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-totient",
+   "label": "Totient",
+   "hint": "factors totient sequence φ(n) counts the integers coprime to n",
+   "match": "^Totient\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000010; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-totient-name-from-terms",
+    "statement": "Recognise Totient from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-totient-extend-by-the-rule",
+    "statement": "Extend Totient by one term from φ(n) counts the integers coprime to n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-totient-rule",
+    "conceptId": "oeis-totient",
+    "statement": "Count the integers from 1 to n that share no factor above 1 with n. Written as a rule: φ(n) counts the integers coprime to n. The sequence begins 1, 1, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Totient begins 1, 1, 2. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the integers from 1 to n that share no factor above 1 with n. Check it against the start: 1, 1, 2 is what φ(n) counts the integers coprime to n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Of 1 through 8, the four values 1, 3, 5 and 7 share no factor with 8, so φ(8) = 4. Every even candidate fails on the shared 2."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 2. A prime p shares no factor with anything below it, so φ(p) = p − 1 and the sequence jumps at every prime."
+      }
+     ],
+     "answer": "2"
+    }
+   },
+   {
+    "id": "oeis-totient-connection",
+    "conceptId": "oeis-totient",
+    "statement": "A prime p shares no factor with anything below it, so φ(p) = p − 1 and the sequence jumps at every prime. That is what ties Totient to Primes (A000040), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Totient and Primes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 2 and 2, 3, 5, 7, 11. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Totient is φ(n) counts the integers coprime to n. Primes begins 2, 3, 5, 7, 11."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "A prime p shares no factor with anything below it, so φ(p) = p − 1 and the sequence jumps at every prime."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Totient and Primes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on φ(n) counts the integers coprime to n rather than on the terms matching."
+      }
+     ],
+     "answer": "Totient relates to Primes (A000040) through φ(n) counts the integers coprime to n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-sum-of-divisors",
+  "name": "Sum of divisors (A000203)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-sum-of-divisors",
+   "label": "Sum of divisors",
+   "hint": "factors sum of divisors sequence σ(n) sums the divisors of n",
+   "match": "^Sum of divisors\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000203; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-sum-of-divisors-name-from-terms",
+    "statement": "Recognise Sum of divisors from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-sum-of-divisors-extend-by-the-rule",
+    "statement": "Extend Sum of divisors by one term from σ(n) sums the divisors of n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-sum-of-divisors-rule",
+    "conceptId": "oeis-sum-of-divisors",
+    "statement": "Add up every divisor of each successive integer, including 1 and the number itself. Written as a rule: σ(n) sums the divisors of n. The sequence begins 1, 3, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Sum of divisors begins 1, 3, 4. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 3, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Add up every divisor of each successive integer, including 1 and the number itself. Check it against the start: 1, 3, 4 is what σ(n) sums the divisors of n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "The divisors of 12 are 1, 2, 3, 4, 6 and 12, so σ(12) = 28. Taking 12 back off leaves 16. That is more than 12, so 12 is abundant."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 7. A perfect number is the exact balance, where σ(n) − n equals n. The only four below ten thousand are 6, 28, 496 and 8128."
+      }
+     ],
+     "answer": "7"
+    }
+   },
+   {
+    "id": "oeis-sum-of-divisors-connection",
+    "conceptId": "oeis-sum-of-divisors",
+    "statement": "A perfect number is the exact balance, where σ(n) − n equals n. The only four below ten thousand are 6, 28, 496 and 8128. That is what ties Sum of divisors to Abundant (A005101), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Sum of divisors and Abundant share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 3, 4 and 12, 18, 20, 24, 30. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Sum of divisors is σ(n) sums the divisors of n. Abundant begins 12, 18, 20, 24, 30."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "A perfect number is the exact balance, where σ(n) − n equals n. The only four below ten thousand are 6, 28, 496 and 8128."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Sum of divisors and Abundant agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on σ(n) sums the divisors of n rather than on the terms matching."
+      }
+     ],
+     "answer": "Sum of divisors relates to Abundant (A005101) through σ(n) sums the divisors of n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fibonacci-bisection",
+  "name": "Fibonacci bisection (A001906)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fibonacci-bisection",
+   "label": "Fibonacci bisection",
+   "hint": "recurrences fibonacci bisection sequence a(n) = 3a(n−1) − a(n−2)",
+   "match": "^Fibonacci bisection\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001906; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fibonacci-bisection-name-from-terms",
+    "statement": "Recognise Fibonacci bisection from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fibonacci-bisection-extend-by-the-rule",
+    "statement": "Extend Fibonacci bisection by one term from a(n) = 3a(n−1) − a(n−2), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fibonacci-bisection-rule",
+    "conceptId": "oeis-fibonacci-bisection",
+    "statement": "Keep every other Fibonacci number. Each term is three times the last, minus the one before it. Written as a rule: a(n) = 3a(n−1) − a(n−2). The sequence begins 1, 3, 8.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fibonacci bisection begins 1, 3, 8. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 3, 8 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Keep every other Fibonacci number. Each term is three times the last, minus the one before it. Check it against the start: 1, 3, 8 is what a(n) = 3a(n−1) − a(n−2) produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "From 3 and 8 the next term is 3 × 8 − 3 = 21, which is F(8)."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 21. Keeping every other term of a two-term rule leaves another two-term rule. Only the multipliers change."
+      }
+     ],
+     "answer": "21"
+    }
+   },
+   {
+    "id": "oeis-fibonacci-bisection-connection",
+    "conceptId": "oeis-fibonacci-bisection",
+    "statement": "Keeping every other term of a two-term rule leaves another two-term rule. Only the multipliers change. That is what ties Fibonacci bisection to Fibonacci (A000045), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fibonacci bisection and Fibonacci share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 3, 8 and 1, 1, 2, 3, 5. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fibonacci bisection is a(n) = 3a(n−1) − a(n−2). Fibonacci begins 1, 1, 2, 3, 5."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Keeping every other term of a two-term rule leaves another two-term rule. Only the multipliers change."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fibonacci bisection and Fibonacci agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3a(n−1) − a(n−2) rather than on the terms matching."
+      }
+     ],
+     "answer": "Fibonacci bisection relates to Fibonacci (A000045) through a(n) = 3a(n−1) − a(n−2)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-central-binomials",
+  "name": "Central binomials (A000984)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-central-binomials",
+   "label": "Central binomials",
+   "hint": "counting central binomials sequence a(n) = choose(2n, n)",
+   "match": "^Central binomials\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000984; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-central-binomials-name-from-terms",
+    "statement": "Recognise Central binomials from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-central-binomials-extend-by-the-rule",
+    "statement": "Extend Central binomials by one term from a(n) = choose(2n, n), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-central-binomials-rule",
+    "conceptId": "oeis-central-binomials",
+    "statement": "Take the middle entry of each even row of Pascal’s triangle. Written as a rule: a(n) = choose(2n, n). The sequence begins 1, 2, 6.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Central binomials begins 1, 2, 6. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 6 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Take the middle entry of each even row of Pascal’s triangle. Check it against the start: 1, 2, 6 is what a(n) = choose(2n, n) produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Row 6 of Pascal’s triangle is 1, 6, 15, 20, 15, 6, 1. Its middle entry is 20, the number of ways to choose 3 objects from 6."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 20. Divide by n + 1 and you get the Catalan numbers: 20 ÷ 4 = 5. The central binomials count every path. Catalan counts the paths that never cross the diagonal."
+      }
+     ],
+     "answer": "20"
+    }
+   },
+   {
+    "id": "oeis-central-binomials-connection",
+    "conceptId": "oeis-central-binomials",
+    "statement": "Divide by n + 1 and you get the Catalan numbers: 20 ÷ 4 = 5. The central binomials count every path. Catalan counts the paths that never cross the diagonal. That is what ties Central binomials to Catalan (A000108), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Central binomials and Catalan share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 6 and 1, 1, 2, 5, 14. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Central binomials is a(n) = choose(2n, n). Catalan begins 1, 1, 2, 5, 14."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Divide by n + 1 and you get the Catalan numbers: 20 ÷ 4 = 5. The central binomials count every path. Catalan counts the paths that never cross the diagonal."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Central binomials and Catalan agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = choose(2n, n) rather than on the terms matching."
+      }
+     ],
+     "answer": "Central binomials relates to Catalan (A000108) through a(n) = choose(2n, n)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-derangements",
+  "name": "Derangements (A000166)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-derangements",
+   "label": "Derangements",
+   "hint": "counting derangements sequence d(n) = (n − 1) × (d(n−1) + d(n−2))",
+   "match": "^Derangements\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000166; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-derangements-name-from-terms",
+    "statement": "Recognise Derangements from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-derangements-extend-by-the-rule",
+    "statement": "Extend Derangements by one term from D(n) = (n − 1) × (D(n−1) + D(n−2)), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-derangements-rule",
+    "conceptId": "oeis-derangements",
+    "statement": "Count the arrangements of n objects that leave nothing in its own place. Written as a rule: D(n) = (n − 1) × (D(n−1) + D(n−2)). The sequence begins 1, 2, 9.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Derangements begins 1, 2, 9. Find the term at position 5.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 9 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the arrangements of n objects that leave nothing in its own place. Check it against the start: 1, 2, 9 is what D(n) = (n − 1) × (D(n−1) + D(n−2)) produces from position 2."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 5. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Four letters go into four envelopes. Of the 24 ways, 9 put every letter in a wrong envelope."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 44. Factorials count every arrangement. D(n) is always the nearest integer to n! ÷ e."
+      }
+     ],
+     "answer": "44"
+    }
+   },
+   {
+    "id": "oeis-derangements-connection",
+    "conceptId": "oeis-derangements",
+    "statement": "Factorials count every arrangement. D(n) is always the nearest integer to n! ÷ e. That is what ties Derangements to Factorials (A000142), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Derangements and Factorials share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 9 and 1, 1, 2, 6, 24. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Derangements is D(n) = (n − 1) × (D(n−1) + D(n−2)). Factorials begins 1, 1, 2, 6, 24."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Factorials count every arrangement. D(n) is always the nearest integer to n! ÷ e."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Derangements and Factorials agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on D(n) = (n − 1) × (D(n−1) + D(n−2)) rather than on the terms matching."
+      }
+     ],
+     "answer": "Derangements relates to Factorials (A000142) through D(n) = (n − 1) × (D(n−1) + D(n−2))."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-centered-squares",
+  "name": "Centered squares (A001844)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-centered-squares",
+   "label": "Centered squares",
+   "hint": "geometry centered squares sequence a(n) = n² + (n + 1)²",
+   "match": "^Centered squares\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001844; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-centered-squares-name-from-terms",
+    "statement": "Recognise Centered squares from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-centered-squares-extend-by-the-rule",
+    "statement": "Extend Centered squares by one term from a(n) = n² + (n + 1)², without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-centered-squares-rule",
+    "conceptId": "oeis-centered-squares",
+    "statement": "Add two neighboring squares. The result is a square tilted on its corner. Written as a rule: a(n) = n² + (n + 1)². The sequence begins 1, 5, 13.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Centered squares begins 1, 5, 13. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 5, 13 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Add two neighboring squares. The result is a square tilted on its corner. Check it against the start: 1, 5, 13 is what a(n) = n² + (n + 1)² produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A 2 × 2 square and a 3 × 3 square hold 4 + 9 = 13 dots. Those 13 dots also form a square standing on its corner."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 25. Each term counts the grid points within n steps of a center. Every new ring adds four more dots than the last."
+      }
+     ],
+     "answer": "25"
+    }
+   },
+   {
+    "id": "oeis-centered-squares-connection",
+    "conceptId": "oeis-centered-squares",
+    "statement": "Each term counts the grid points within n steps of a center. Every new ring adds four more dots than the last. That is what ties Centered squares to Squares (A000290), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Centered squares and Squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 5, 13 and 1, 4, 9, 16, 25. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Centered squares is a(n) = n² + (n + 1)². Squares begins 1, 4, 9, 16, 25."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Each term counts the grid points within n steps of a center. Every new ring adds four more dots than the last."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Centered squares and Squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = n² + (n + 1)² rather than on the terms matching."
+      }
+     ],
+     "answer": "Centered squares relates to Squares (A000290) through a(n) = n² + (n + 1)²."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-octahedral",
+  "name": "Octahedral (A005900)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-octahedral",
+   "label": "Octahedral",
+   "hint": "geometry octahedral sequence a(n) = n(2n² + 1) / 3",
+   "match": "^Octahedral\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A005900; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-octahedral-name-from-terms",
+    "statement": "Recognise Octahedral from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-octahedral-extend-by-the-rule",
+    "statement": "Extend Octahedral by one term from a(n) = n(2n² + 1) / 3, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-octahedral-rule",
+    "conceptId": "oeis-octahedral",
+    "statement": "Set two square pyramids base to base, one layer shorter than the other, so the middle layer is counted once. Written as a rule: a(n) = n(2n² + 1) / 3. The sequence begins 1, 6, 19.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Octahedral begins 1, 6, 19. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 6, 19 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Set two square pyramids base to base, one layer shorter than the other, so the middle layer is counted once. Check it against the start: 1, 6, 19 is what a(n) = n(2n² + 1) / 3 produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A 4-layer square pyramid holds 30 and a 3-layer one holds 14. Set base to base they hold 44."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 44. The gaps between octahedral numbers are the centered squares. Stack the layers in one direction instead and you get the square pyramids."
+      }
+     ],
+     "answer": "44"
+    }
+   },
+   {
+    "id": "oeis-octahedral-connection",
+    "conceptId": "oeis-octahedral",
+    "statement": "The gaps between octahedral numbers are the centered squares. Stack the layers in one direction instead and you get the square pyramids. That is what ties Octahedral to Square pyramids (A000330), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Octahedral and Square pyramids share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 6, 19 and 1, 5, 14, 30, 55. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Octahedral is a(n) = n(2n² + 1) / 3. Square pyramids begins 1, 5, 14, 30, 55."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The gaps between octahedral numbers are the centered squares. Stack the layers in one direction instead and you get the square pyramids."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Octahedral and Square pyramids agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = n(2n² + 1) / 3 rather than on the terms matching."
+      }
+     ],
+     "answer": "Octahedral relates to Square pyramids (A000330) through a(n) = n(2n² + 1) / 3."
+    }
+   }
+  ]
  }
 ]

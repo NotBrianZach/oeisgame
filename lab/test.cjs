@@ -17,9 +17,9 @@ close(unity.rows[0].gain,19.39)
 close(unity.rows[0].capped,14.26)
 for(const row of unity.rows) assert.ok(row.gain>=0 && row.capped>=0 && row.improves<=1)
 const atlas=run('overlap')
-assert.equal(atlas.size,63)
-assert.equal(atlas.ones,47)
-assert.equal(atlas.rows.find(r=>r.terms.join()==='1,1,2').count,13)
+assert.equal(atlas.size,70)
+assert.equal(atlas.ones,54)
+assert.equal(atlas.rows.find(r=>r.terms.join()==='1,1,2').count,14)
 const settings={mode:'master',runs:5,seed:4294967295,build:'unity',cap:1}
 const a=run('campaign',settings)
 for(const r of a.rows) {
@@ -37,7 +37,7 @@ for (let i=0;i<same.rows.length;i+=2) assert.deepEqual(same.rows[i],same.rows[i+
 for(const tier of [0,1,2,3]){
   const d=run('campaign',{tier,policy:'adapt',runs:2,reward:1})
   assert.equal(d.rows.length,2)
-  assert.equal(run('overlap',{tier}).size,[23,42,55,63][tier])
+  assert.equal(run('overlap',{tier}).size,[23,43,59,70][tier])
 }
 const search={seed:18,generations:2,runs:3,mode:'master'}
 const b=run('search',search)
