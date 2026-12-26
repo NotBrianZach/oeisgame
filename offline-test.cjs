@@ -45,6 +45,43 @@ T('the shell names nothing that does not exist', () => {
   assert.deepEqual(absent, [], 'listed but missing from game/: ' + absent.join(', '))
 })
 
+// Runs the real worker against a host that redirects index.html to its directory,
+// as aireadalong.com does. A browser refuses to open a page from a redirected
+// response, so a cached one turns every visit after the first into ERR_FAILED.
+const browse = async source => {
+  const base = 'https://host.test/games/play/', on = {}, store = new Map()
+  const get = url => url === base + 'index.html' ? { url: base, redirected: true, ok: true } : { url, redirected: false, ok: true }
+  const cache = {
+    addAll: async list => { for (const u of list) store.set(new URL(u, base).href, get(new URL(u, base).href)) },
+    put: async () => {},
+  }
+  require('node:vm').runInNewContext(source, {
+    URL, Promise,
+    self: { location: new URL(base + 'sw.js'), addEventListener: (k, f) => { on[k] = f }, skipWaiting() {}, clients: { claim() {} } },
+    caches: { open: async () => cache, keys: async () => [], match: async r => store.get(typeof r === 'string' ? r : r.url) },
+    fetch: async r => ({ ...get(r.url), live: true }),
+  })
+  let ready; on.install({ waitUntil: p => { ready = p } }); await ready
+  return async (url, mode) => {
+    let out
+    on.fetch({ request: { url: new URL(url, base).href, mode, method: 'GET' }, respondWith: p => { out = p } })
+    return out
+  }
+}
+;(async () => {
+  try {
+    const open = await browse(sw)
+    for (const name of ['./', './index.html', './index.html?x=1']) {
+      const res = await open(name, 'navigate')
+      assert(!res.redirected, name + ' is answered with a redirected response')
+      assert(!res.live, name + ' needs the network, so the game would not open offline')
+    }
+    assert((await open('./other.html', 'navigate')).live, 'another page was answered with the game')
+    assert((await open('./engine.js', 'no-cors')).url.endsWith('engine.js'), 'a script was answered with the page')
+    console.log('  ok  every visit opens the game on a host that redirects index.html')
+  } catch (e) { console.error('  FAIL opening the page: ' + e.message); process.exitCode = 1 }
+})()
+
 T('the music is deliberately not precached', () => {
   // 5.2 MB of the 7.8 MB bundle. Precaching it would triple the install cost to
   // make the soundtrack work on a plane. If someone adds it to SHELL, this should

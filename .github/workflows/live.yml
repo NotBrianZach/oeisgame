@@ -1,0 +1,28 @@
+# Opens the deployed game in a real Chrome, by both of its addresses, twice each.
+# GitHub emails about a failed scheduled run, so a broken live game gets noticed.
+name: live game
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  # So that a change to the check itself is tried before it is merged.
+  pull_request:
+    paths: [.github/workflows/live.yml, browser-test.cjs]
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAY: https://aireadalong.com/games/sequencebreaker/play/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # A second try a minute later, so one network hiccup does not raise an alarm.
+      - run: |
+          node browser-test.cjs "${PLAY}index.html" "$PLAY" && exit 0
+          sleep 60
+          node browser-test.cjs "${PLAY}index.html" "$PLAY"
