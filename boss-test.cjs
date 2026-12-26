@@ -206,6 +206,46 @@ ok('the Nameless Ordinal refuses a spell it has already heard',()=>{
  assert.ok(!counter([1],[],{nums:[1],hits:[]}),'a cast with no primary spell cannot name one')
 })
 
+ok('the Tide Reckoner wants a large total, lower where there is no Index',()=>{
+ let s=atBoss(16),q=threat()
+ assert.equal(q.v,10)
+ assert.ok(counter([4,6],[])&&counter([20],[])&&!counter([4,5],[]))
+ s.turn=9;assert.equal(threat().v,28)
+ s.tier=1;assert.equal(threat().v,21,'printed ranks have to be able to reach it')
+})
+
+ok('the Mirror Magistrates match casts within one turn only',()=>{
+ let s=atBoss(17),two=s.hand.slice(0,2),three=s.hand.slice(0,3)
+ s.startCasts=2;s.casts=2;s.prior=2
+ assert.ok(!counter([1,2],two),'a cast from last turn must not count')
+ s.casts=1
+ assert.ok(counter([1,2],two));assert.ok(!counter([1,2,3],three))
+})
+
+ok('the Remainder counts the cards left in hand',()=>{
+ let s=atBoss(18),n=s.hand.length
+ assert.ok(n>4);assert.ok(counter([1],s.hand.slice(0,n-2)));assert.ok(!counter([1],s.hand.slice(0,n-3)))
+ s.hand=s.hand.slice(0,2);assert.ok(!counter([],[]),'an empty cast must not pass')
+})
+
+ok('the Threefold Weaver asks for two of a suit, in rotation',()=>{
+ let s=atBoss(19)
+ for(let t=1;t<=6;t++){
+  s.turn=t;let v=threat().v
+  assert.equal(v,(t-1)%3)
+  assert.ok(counter([1,2],[{k:v},{k:v}]));assert.ok(!counter([1,2],[{k:v},{k:(v+1)%3}]))
+ }
+})
+
+ok('the later four bosses give what their description promises',()=>{
+ for(const [f,key] of [[16,'weak'],[17,'shatter'],[18,'burn'],[19,'shatter'],[19,'weak']]){
+  let s=atBoss(f);s.startCasts=2;s.casts=1
+  let cards=f===18?s.hand.slice():s.hand.slice(0,3).map(c=>({...c,k:0}));s.prior=cards.length
+  let m=finishCast({dmg:20,nums:[10,11,12],hits:[0],ids:[],fx:{},penalty:0,block:0},cards)
+  assert.ok(m.counter,'foe '+f+' was not answered');assert.ok(m.fx[key]>0,'foe '+f+' gives no '+key)
+ }
+})
+
 // ---- renewal rather than breaking ---------------------------------------
 ok('the per-cast bosses are not broken for the rest of the turn',()=>{
  // s.broken disables the threat until the next turn. For a demand renewed by

@@ -1,6 +1,6 @@
 # Sequencebreaker
 
-A browser roguelite about finding patterns in integer sequences. Choose a complexity and a scholar, build a deck and climb seven floors to face one of three bosses. Each enemy has a mathematical rule you can use against it.
+A browser roguelite about finding patterns in integer sequences. Choose a complexity and a scholar, build a deck and climb seven floors to face one of the two bosses waiting at the top. Each enemy has a mathematical rule you can use against it.
 
 <img src="game/scholars.webp" alt="The Arithmetician, Analyst and Geometer" width="540">
 
@@ -31,11 +31,21 @@ A save written before complexity existed keeps College rules, which is exactly t
 
 ## The route map
 
-The whole map is drawn before you walk it. Each floor has two or three columns, and the edges between them never cross, so you can read where a column goes without tracing it. Choosing a column is a commitment: take the left route at floor two and the floor-five elite may no longer be reachable at all. The run map — the floor counter in the header, or **View the route ahead** at any camp — greys out what this route has cut off and says how many nodes that is.
+The whole map is drawn before you walk it. Seven floors of fights alternate with rows of **stops**, and the roads between them never cross, so you can see where a choice leads. Every fight leads to at least two different stops. You pick one, and that stop decides who you can fight next. The floor counter in the header opens the map at any time, and it dims whatever this route has cut off.
 
-One enemy stands on each floor, the same one whichever column you take. That is forced rather than chosen: the widest catalogue holds seven foes and six floors precede the boss, so the row has to own the foe for every route to meet seven distinct enemies. What the column decides is whether you meet that enemy as an **elite** (★ on the map — one extra relic and 18 more gold, for more health and a harder goal) and which floor goal it sets.
+| Stop | What it offers |
+| --- | --- |
+| Market | Healing, a forge, a card removal or a relic, for gold |
+| Campfire | Heal 40% of max HP, or gain 8 max HP |
+| Workshop | Upgrade or remove one card for free |
+| Treasure | A free relic or 40 gold. There is one on each map |
+| Unknown | One of eight encounters, each with two choices |
 
-Column 0 is never an elite and always continues into column 0, so ignoring the map entirely still gives a coherent run rather than an arbitrary one.
+Floors 2 to 6 have three or four fights, usually split between two different foes. No route meets the same foe twice in a row. A ★ marks an **elite**, which has more health and a harder goal and pays one extra relic and 18 more gold. Every fight on floor 6 leads to at least one campfire, so everyone can rest before the boss.
+
+Two bosses wait on floor 7, and the last roads decide which one you face. Column 0 is never an elite below the summit and always continues into column 0, so ignoring the map still gives a coherent run.
+
+Runs saved before the stops existed keep their old map, with a market after every fight.
 
 ## Teaching with it
 
@@ -137,7 +147,7 @@ After a win, the opening hand shuffles and the first four regular paths favor sk
 
 ## Bosses
 
-Five bosses can be drawn for the final floor. Each is answered by a different *shape* of cast, which is the axis the roster is built along — every one of the original three is answered by including a particular value, so the two new ones deliberately are not.
+Nine bosses can be drawn for the final floor, and each map holds two of them. Each is answered by a different *shape* of cast, which is the axis the roster is built along.
 
 | Boss | Sequence | Answered by |
 | --- | --- | --- |
@@ -146,6 +156,10 @@ Five bosses can be drawn for the final floor. Each is answered by a different *s
 | Jade Ouroboros | Fibonacci | Playing both addends of the next bite |
 | **The Sieve Warden** | Composites | A cast in which *every* value is prime |
 | **The Hollow Theorem** | Partitions | Any transformed cast |
+| **The Tide Reckoner** | Triangular | A cast totalling at least the marked height |
+| **The Mirror Magistrates** | Spiral sides | Two casts of the same size in one turn |
+| **The Remainder** | Not threes | A cast that leaves two or fewer cards in hand |
+| **The Threefold Weaver** | Threes | Two cards of the named suit in one cast |
 
 The Sieve Warden is the first foe answered by a predicate over every value rather than by membership of one, and 1 does not pass — it has a single divisor. The Hollow Theorem is answered by a property of the cast rather than of its numbers, so it needs High school or above; the Warden is answerable from Elementary.
 
@@ -162,7 +176,7 @@ Both conditions read what *this* climb did, never the profile. A secret gated on
 
 The Keeper's condition originally stopped at "answer all three trials". `TRIALS=1 npm run balance` showed that firing on **60 runs out of 60** — a competent player answers three quizzes every time, so the Keeper became the default final boss and masked the other secret entirely. Requiring every equipped sequence as well brings it to 17 of 60, and the Nameless Ordinal to 1 of 60. Both are beaten whenever faced, so neither is a wall.
 
-The four new portraits are drawn in CSS rather than painted. Both sprite atlases are 3×2 and full — `actors.webp` holds the hero plus the first five foes, `rivals.webp` the next six — so there is no cell for a twelfth. It also suits what they are: the roster's living things are illustrated, and the things that are theorems are not.
+The eight later portraits are drawn in CSS rather than painted. Both sprite atlases are 3×2 and full — `actors.webp` holds the hero plus the first five foes, `rivals.webp` the next six — so there is no cell for a twelfth. It also suits what they are: the roster's living things are illustrated, and the things that are theorems are not.
 
 ## Preparations
 
