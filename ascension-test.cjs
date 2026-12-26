@@ -235,6 +235,26 @@ ok('a Master win with no ascension opens the ladder at zero',()=>{
  assert.equal(ascUnlocked(0),false,'without unlocking anyone else')
 })
 
+ok('old Master wins open every ladder, once',()=>{
+ const old=(records,ascension)=>{
+  newGame(false,'',0,7);meta={wins:3,best:7,known:[],sound:false,records};if(ascension)meta.ascension=ascension
+  migrate();return meta.ascension
+ }
+ assert.deepEqual(old({master:{best:7,wins:2,skills:4}}),{0:0,1:0,2:0})
+ assert.equal(ascCap(2),1)
+ assert.deepEqual(old({master:{best:7,wins:2,skills:4}},{1:6}),{0:0,1:6,2:0},'progress already made should survive')
+ assert.equal(old({master:{best:5,wins:0,skills:4},hard:{best:7,wins:3,skills:4}}),undefined,'only a Master win counts')
+})
+
+ok('a profile that starts now earns each ladder separately',()=>{
+ meta={wins:0,best:0,known:[],sound:false}
+ newGame(false,'',1,7,'master')
+ state.floor=7;state.life=0;win()
+ assert.equal(meta.records.master.wins,1)
+ newGame(false,'',0,7,'master');migrate()
+ assert.deepEqual(meta.ascension,{1:0})
+})
+
 ok('a win below Master opens nothing',()=>{
  meta.ascension=undefined
  newGame(false,'',0,7,'hard',false,{asc:0})

@@ -91,8 +91,7 @@ ok('clearing an ascension rung opens the whole shelf on its own',()=>{
  assert.ok(!unlocked('vault'),'merely unlocking the ladder should not be enough')
 })
 
-ok('the original three relics stay first and unchanged',()=>{
- // A returning player should find what they know where they left it.
+ok('the first shelf is the original three relics',()=>{
  fresh();meta.best=3
  assert.deepEqual(boonPool(3),['shift','prism','ink'])
 })
@@ -108,8 +107,8 @@ ok('the shelf never offers a relic the complexity cannot teach',()=>{
 
 ok('a run honours a named relic but not an unteachable one',()=>{
  fresh()
- // The gate is entitlement in the planner, shape in newGame — so an explicit
- // grant works even with nothing unlocked. test.cjs relies on this.
+ // The unlocks gate only the random draw, so an explicit grant works even with
+ // nothing unlocked. test.cjs relies on this.
  newGame(false,'ink',0,7)
  assert.deepEqual(state.relics,['ink'],'an explicitly named relic should be granted')
  newGame(false,'kepler',0,7,'normal',false,{tier:0})
@@ -190,6 +189,68 @@ ok('a nonsense extra sequence is ignored',()=>{
  }
 })
 
+// ---- the random draw --------------------------------------------------
+const deal=(seed,tier=3,job=0,over={})=>{newGame(false,'',job,7,'normal',false,{tier,seed,prepare:true,...over});return state}
+const full=()=>{fresh();meta.best=7;meta.wins=4}
+
+ok('a run is dealt only what the profile has unlocked',()=>{
+ fresh();let s=deal(5)
+ assert.deepEqual(s.prepared,{relic:null,card:null,extra:null})
+ assert.deepEqual([s.relics.length,s.deck.length,s.patterns.length],[0,starter.length,8])
+ meta.best=3;s=deal(5)
+ assert.deepEqual([s.relics.length,s.deck.length,s.patterns.length],[1,starter.length,8])
+ meta.wins=1;s=deal(5)
+ assert.deepEqual([s.relics.length,s.deck.length,s.patterns.length],[1,starter.length+1,8])
+ meta.wins=2;s=deal(5)
+ assert.deepEqual([s.relics.length,s.deck.length,s.patterns.length],[1,starter.length+1,9])
+})
+
+ok('a caller cannot choose what a prepared run is dealt',()=>{
+ full();let plain=JSON.stringify(deal(5).prepared)
+ for(const [id] of preparedCards)assert.equal(JSON.stringify(deal(5,3,0,{card:id,extra:9}).prepared),plain)
+})
+
+ok('every draw is legal, and everything in the pool turns up',()=>{
+ full()
+ for(let t=0;t<=3;t++)for(const j of jobPool(t)){
+  let got=[new Set(),new Set(),new Set()],spare
+  for(let seed=1;seed<=600;seed++){
+   let s=deal(seed,t,j),p=s.prepared
+   let base=loadout(t,j,null);spare=draftPool(t,j,null).filter(i=>!base.includes(i))
+   assert.deepEqual(s.relics,[p.relic]);assert.ok(boonPool(t).includes(p.relic))
+   assert.deepEqual(s.patterns,p.extra==null?base:[...base,p.extra])
+   assert.equal(new Set(s.deck.map(c=>c.id)).size,s.deck.length)
+   got[0].add(p.relic);got[1].add(p.card);if(p.extra!=null)got[2].add(p.extra)
+  }
+  assert.deepEqual(got.map(g=>g.size),[boonPool(t).length,preparedCards.length,spare.length],'tier '+t+' scholar '+j)
+ }
+})
+
+ok('an unseeded run varies, and a seeded one repeats',()=>{
+ full()
+ assert.ok(new Set(Array.from({length:40},()=>JSON.stringify(deal(0).prepared))).size>5)
+ assert.deepEqual(deal(77).prepared,deal(77).prepared)
+})
+
+ok('unlocks do not change a seeded boss, map or trials',()=>{
+ // fresh() each time: a boss met on the last run is replaced, seeded or not.
+ const climb=(best,wins,prepare)=>{
+  fresh();meta.best=best;meta.wins=wins;deal(4242,3,0,{prepare})
+  // A nineteenth card costs every shuffle one more draw, so only a run without
+  // one can be held to the same stream position.
+  return JSON.stringify([state.boss,state.map,state.trials,wins?null:state.rng])
+ }
+ for(const [best,wins] of [[0,0],[3,0],[7,0],[7,1],[7,2],[7,4]])
+  assert.equal(climb(best,wins,true),climb(best,wins,false),'the draw moved the main stream at '+best+' / '+wins)
+ assert.equal(climb(7,0,true),climb(0,0,true))
+})
+
+ok('a lesson draws its extra sequence from the lesson',()=>{
+ full();let lesson=[0,1,2,3,4,5,6,7,8,9]
+ for(let seed=1;seed<40;seed++)assert.ok([8,9].includes(deal(seed,3,0,{lesson}).prepared.extra))
+ assert.equal(deal(1,3,0,{lesson:lesson.slice(0,8)}).prepared.extra,null)
+})
+
 // ---- reporting --------------------------------------------------------
 ok('a run records what was unlocked when it began',()=>{
  fresh();meta.best=3
@@ -231,4 +292,4 @@ ok('existing victories count, so a returning player is not reset',()=>{
 })
 `)
 
-console.log('Unlocks verified · '+pass+' checks · thresholds, widening shelf, prepared cards, ninth sequence')
+console.log('Unlocks verified · '+pass+' checks · thresholds, widening shelf, prepared cards, ninth sequence, random draw')
