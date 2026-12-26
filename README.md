@@ -170,11 +170,13 @@ Finishing a run leaves something behind. The **Preparations** block in the start
 
 | Preparation | Earned by | Effect |
 | --- | --- | --- |
-| Starting relic | Clear floor 3 | Begin holding one relic of your choice |
-| A wider shelf | Reach floor 6 | Six starting relics to choose from instead of three |
-| A prepared card | Win a run | Add one card to your opening deck |
-| A ninth sequence | Win two runs | Start with one extra sequence equipped |
-| The whole shelf | Win four runs, or clear any ascension rung | Every relic your complexity reaches is offered |
+| Starting relic | Clear floor 3 | Begin each run holding a random relic |
+| A wider shelf | Reach floor 6 | Your starting relic is drawn from six instead of three |
+| A prepared card | Win a run | Begin each run with a random extra card in your deck |
+| A ninth sequence | Win two runs | Begin each run with a random extra sequence equipped |
+| The whole shelf | Win four runs, or clear any ascension rung | Your starting relic can be any your complexity reaches |
+
+The relic, card and sequence are drawn when the run starts, and there is no picking or declining them. The game names them as the run opens and lists them in Settings. A seed fixes the draw, but from what *you* have unlocked, so two players sharing a seed may be dealt different preparations. The draw uses its own random stream, so it does not move the boss, the map or the trials. An extra card does change how the deck shuffles, and with it the later rewards.
 
 The first two gates count **floors** and the rest count **victories**, on purpose. An earlier cut put everything after the first gate on wins, which meant a player who kept dying on floor 5 earned nothing from twenty runs — the wrong shape for a loop whose job is to make the next attempt more interesting than the last. Progress pays for the early preparations; victory pays for the late ones.
 
@@ -182,15 +184,15 @@ The whole shelf also opens on any cleared ascension rung. The ladder is already 
 
 These read `meta.wins` and `meta.best`, both of which `win()` has maintained since long before any of this existed — so a returning player brings their history. Four banked victories and a clear open every preparation at once the moment the save loads, rather than resetting everyone to zero and calling it a feature.
 
-The three prepared cards are an 11 of swords, a 12 of shields and a 13 of flames. Every one of those face values is absent from the starting deck, which tops out at 10, so a prepared card buys reach up a sequence rather than a marginal upgrade — and one per suit means the choice is never also a choice about which suit to starve.
+The three prepared cards are an 11 of swords, a 12 of shields and a 13 of flames. Every one of those face values is absent from the starting deck, which tops out at 10, so a prepared card buys reach up a sequence rather than a marginal upgrade — and there is one per suit.
 
-Entitlement is checked in the planner; `newGame` checks only that a relic is teachable at the chosen complexity. A caller that names a relic gets it, which is why `test.cjs` can open a relic-exhaustion run with `newGame(false,'ink')`.
+The menu starts a run with `prepare:true`, which makes `newGame` draw from what the profile has unlocked. Without it, a caller that names a relic gets it if the chosen complexity can teach it, which is why `test.cjs` can open a relic-exhaustion run with `newGame(false,'ink')`.
 
 ## Ascension
 
 Ascension is a third axis, and it starts where difficulty runs out. Win on Master as a scholar and that scholar's ladder opens: twenty rungs, each adding one change and keeping every change below it. Clearing a rung opens the next one, so the ladder opens as it is climbed.
 
-Each scholar climbs their own. An Analyst at rung 9 says nothing about a Geometer, because the request was an ascension per class — and a Master win records *which* scholar won it, so an existing save does not retroactively open all three.
+Each scholar climbs their own. An Analyst at rung 9 says nothing about a Geometer, because the request was an ascension per class — and a Master win records *which* scholar won it, so one win opens one ladder. Master wins from before the ladder existed did not record a scholar. A save that has any opens the first rung for all three, once.
 
 An ascending run is always a Master run. Picking a rung forces the mode, because "ascension 7 on Study" would be a weaker run than plain Master wearing a harder label.
 

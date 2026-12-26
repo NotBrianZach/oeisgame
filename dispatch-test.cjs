@@ -94,7 +94,7 @@ T('every command the markup emits has a handler', () => {
     // The teaching mode, handled in journeyAction.
     'lesson', 'lescode', 'lesclear', 'lestoggle', 'lesall', 'lesnone', 'lesdone',
     // The ascension ladder, handled in journeyAction alongside 'level'.
-    'asc', 'ascall', 'ascback', 'prep', 'extra',
+    'asc', 'ascall', 'ascback',
     // Field guide and music box, handled in their own modules.
     'chapter', 'manualnav', 'audition', 'box', 'mute', 'volume', 'loop',
     // lensAction (lens.js) and atlasAction (atlas.js). Widening the scan from
