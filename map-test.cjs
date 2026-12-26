@@ -18,6 +18,8 @@ const routes=s=>{
  return out
 }
 
+const camp=s=>{s.life=0;win();reward(1);if(s.event!=null)roadside(-1);if(skillOptions().length)studyPath(skillOptions()[0])}
+
 T('every column can be entered and every node leads somewhere',()=>{
  for(let seed=1;seed<=120;seed++)for(const tier of [0,1,2,3]){
   let s=run(tier,seed)
@@ -46,15 +48,137 @@ T('no two edges cross',()=>{
  }
 })
 
-T('every route meets seven distinct foes once the pool allows it',()=>{
- // foePool() holds seven at its widest and six regular floors precede the boss,
- // so the row has to own the foe. Elementary has five and repeats; that was true
- // before the map existed and the test says so rather than pretending otherwise.
- for(let seed=1;seed<=120;seed++)for(const tier of [1,2,3]){
+T('a floor offers two foes, and no route meets one twice in a row',()=>{
+ let twoFoes=0
+ for(let seed=1;seed<=120;seed++)for(const tier of [0,1,2,3]){
   let s=run(tier,seed)
-  for(const r of routes(s))assert.equal(new Set(r).size,7,'tier '+tier+' seed '+seed+' repeats a foe on one route')
+  for(const r of routes(s))r.forEach((f,i)=>assert.notEqual(f,r[i+1],'tier '+tier+' seed '+seed+' repeats a foe back to back'))
+  // Column 0 is the route of somebody who ignores the map. It never repeats a
+  // foe where the pool holds enough of them for that.
+  if(tier)assert.equal(new Set(s.map.slice(1).map(row=>row[0].f)).size,tier===1&&foePool(1).length<5?6:7)
+  for(let r=2;r<finalFloor();r++)twoFoes+=+(new Set(s.map[r].map(n=>n.f)).size===2)
  }
- assert(foePool(0).length<6,'Elementary is expected to be too narrow for six distinct foes')
+ assert(twoFoes>120*4*5*.9,'most floors should hold two different foes, not '+twoFoes)
+})
+
+T('stops lie between floors, join both sides and never cross',()=>{
+ for(let seed=1;seed<=120;seed++)for(const tier of [0,1,2,3]){
+  let s=run(tier,seed),at='tier '+tier+' seed '+seed,chests=0
+  for(let r=1;r<finalFloor();r++){
+   let row=s.ways[r],next=s.map[r+1]
+   assert(row.length>=2,at+' has no choice of stop after floor '+r)
+   for(const [from,to,key] of [[s.map[r],row,'w'],[row,next,'e']]){
+    let hi=0
+    for(const n of from){
+     let list=n[key],x=Math.min(...list),y=Math.max(...list)
+     assert.equal(list.length,y-x+1,at+' has a gap in a window')
+     assert(x>=hi,at+' crosses after floor '+r);hi=y
+    }
+    to.forEach((_,j)=>assert(from.some(n=>n[key].includes(j)),at+' strands a node after floor '+r))
+   }
+   for(const n of s.map[r])assert.deepEqual(n.e,[...new Set(n.w.flatMap(k=>row[k].e))].sort((x,y)=>x-y))
+   for(const n of row)assert(stops[n.t]&&(n.t!=='mystery'||encounters[n.id]),at+' has an unknown stop')
+   chests+=row.filter(n=>n.t==='chest').length
+   for(const n of s.map[r]){
+    assert(n.w.length>=2,at+' has a fight with no choice of stop')
+    assert.equal(new Set(n.w.map(k=>row[k].t)).size,n.w.length,at+' offers the same stop twice')
+   }
+  }
+  assert.equal(chests,1,at+' should hold one treasure')
+  // Nobody walks into the last fight without the chance to rest.
+  for(const n of s.map[finalFloor()-1])assert(n.w.some(k=>s.ways[finalFloor()-1][k].t==='rest'),at+' has no fire before the boss')
+ }
+})
+
+T('two bosses hold the summit and the route decides between them',()=>{
+ let met=new Set()
+ for(let seed=1;seed<=60;seed++)for(const pick of [0,99]){
+  let s=run(2,seed),pair=s.map[7].map(n=>n.f)
+  assert.equal(new Set(pair).size,2);assert.equal(pair[0],s.boss)
+  for(let f=1;f<7;f++){camp(s);onward(Math.min(pick,s.ahead.length-1))}
+  assert(pair.includes(s.foe)||isSecret(s.foe));assert.equal(s.boss,s.foe);assert.equal(meta.lastBoss,isSecret(s.foe)?meta.lastBoss:s.foe)
+  met.add(pair.indexOf(s.foe))
+ }
+ assert(met.has(0)&&met.has(1),'one of the two bosses is never met')
+})
+
+T('a stop is chosen once, used once, and narrows the fights ahead',()=>{
+ for(let seed=1;seed<=60;seed++){
+  let s=run(2,seed)
+  for(let f=1;f<7;f++){
+   camp(s)
+   let list=roads(),[k,n]=list[seed%list.length]
+   assert.equal(travel(77),false,'an unconnected stop was accepted')
+   assert.equal(visit(0),false,'a stop was used before it was reached')
+   s.gold=500;s.hp=s.max-20
+   let deck=s.deck.length
+   buy('rest');assert.equal(s.gold,500,'the market sold something on the road')
+   assert(travel(k));assert.equal(travel(k),false,'a second stop was accepted')
+   assert.deepEqual(s.ahead.map(x=>s.map[f+1].indexOf(x)),n.e)
+   assert.deepEqual(s.paths,s.ahead.map(x=>x.f));assert.equal(s.journey.routes.length,s.paths.length)
+   if(n.t==='market'){buy('rest');assert(s.gold<500);assert.equal(visit(0),false)}
+   else{
+    buy('rest');assert.equal(s.gold,500,'only a market sells')
+    assert.equal(visit(9,s.deck[0].id),false,'an unknown choice was accepted')
+    assert(visit(1,s.deck[0].id),'the '+n.t+' did nothing');assert(typeof s.visited==='string')
+    assert.equal(visit(1,s.deck[0].id),false,'the '+n.t+' was used twice')
+    if(n.t==='forge')assert.equal(s.deck.length,deck-1)
+   }
+   assert(reachable().has('w'+f+':'+k))
+   onward(0);assert.equal(s.trod.length,f);assert.equal(s.trod[f-1],k)
+  }
+ }
+})
+
+T('every encounter pays what it says and never kills',()=>{
+ encounters.forEach(([title,text,choices],id)=>{
+  assert(title&&text&&choices.length===2,'encounter '+id+' is incomplete')
+  assert(!choices[1][3],title+' has no choice that is always open')
+  choices.forEach(([label,effect,apply,allowed],i)=>{
+   for(let seed=1;seed<=20;seed++){
+    let s=run(2,seed)
+    camp(s);travel(roads()[0][0]);s.ways[1][s.way]={t:'mystery',id,e:s.ways[1][s.way].e}
+    s.gold=100;s.hp=1;s.relics=[relicPool().find(k=>k!==s.shop)]
+    assert(visit(i),title+' refused '+label)
+    assert(s.hp>=1&&s.hp<=s.max&&s.gold>=0&&!/undefined|NaN/.test(s.visited),title+' · '+s.visited)
+    assert(s.deck.every(c=>c&&c.v)&&s.relics.every(k=>relics[k])&&new Set(s.relics).size===s.relics.length)
+    assert.equal(new Set(s.deck.map(c=>c.id)).size,s.deck.length,title+' duplicated a card id')
+   }
+  })
+  if(choices[0][3]){
+   let s=run(2,1);camp(s);travel(roads()[0][0]);s.ways[1][s.way]={t:'mystery',id,e:s.ways[1][s.way].e}
+   s.gold=0;s.relics=[];s.max=20;s.hp=10;s.deck=s.deck.slice(0,12)
+   assert.equal(visit(0),false,title+' sold something that could not be paid for')
+  }
+ })
+})
+
+T('reloading between floors keeps the route',()=>{
+ for(let seed=1;seed<=40;seed++){
+  let s=run(2,seed)
+  for(let f=1;f<7;f++){
+   camp(s)
+   let k=roads().at(-1)[0]
+   state=s=JSON.parse(JSON.stringify(s));travel(k)
+   state=s=JSON.parse(JSON.stringify(s))
+   let to=s.ways[f][k].e.at(-1)
+   onward(s.ahead.length-1);assert.equal(s.at,to,'seed '+seed+' lost its column on floor '+(f+1))
+  }
+ }
+})
+
+T('a run saved before the stops existed keeps its market',()=>{
+ for(let seed=1;seed<=20;seed++){
+  let s=run(2,seed)
+  delete s.ways;delete s.trod;delete s.way;s.map[7].length=1;s.map[6].forEach(n=>n.e=[0])
+  for(let f=1;f<7;f++){
+   for(const n of s.map[f])delete n.w
+   camp(s);assert.equal(travel(0),false);s.gold=100;s.hp=1
+   buy('rest');assert(s.gold<100&&s.hp>1);assert(reachable().size>1)
+   state=s=JSON.parse(JSON.stringify(s));onward(s.ahead.length-1);assert.equal(s.floor,f+1)
+  }
+  assert.equal(s.foe,s.boss)
+ }
 })
 
 T('a map offers more than one route, and the same seed draws the same map',()=>{
@@ -104,5 +228,5 @@ T('onward only ever moves along an edge',()=>{
  }
 })
 
-console.log('Route map verified · reachability, planarity, distinct foes and seeded redraw')
+console.log('Route map verified · reachability, planarity, stops, encounters, two bosses and seeded redraw')
 `)

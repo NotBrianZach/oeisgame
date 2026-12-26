@@ -66,9 +66,23 @@ for(const asc of rungs)for(const mode of modes)for(const policy of ['strike','gu
      // default, because resting is the baseline every earlier run was measured
      // against and the relic count would otherwise shift.
      if(s.event!=null&&typeof roadside==='function')roadside(process.env.TRIALS?currentTrial()[3]:-1)
+     // A stop is picked by need: a rest when hurt, a market with money to spend,
+     // otherwise the best free gain. Roads that force an elite come last.
+     if(typeof travel==='function'&&s.ways){
+      const worth=n=>{
+       let soft=n.e.some(i=>s.map[s.floor+1][i].t!=='elite'),hurtNow=s.hp<s.max*.65
+       return (soft?20:0)+({rest:hurtNow?10:3,chest:8,forge:6,market:s.gold>=32?7:s.gold>=18&&hurtNow?6:1,mystery:4})[n.t]
+      }
+      travel(roads().sort((a,b)=>worth(b[1])-worth(a[1]))[0][0])
+      let here=stopHere(),low=s.deck.reduce((a,c)=>c.v<a.v?c:a)
+      if(here.t==='mystery')visit(0)||visit(1)
+      else if(here.t==='forge')visit(0,low.id)
+      else if(here.t==='rest')visit(s.hp<s.max*.8?0:1)
+      else visit(0)
+     }
      if(s.hp<=s.max-8)buy('rest')
      if(s.gold>=32)buy('shop')
-     onward(0)
+     onward(Math.max(0,s.ahead.findIndex(n=>n.t!=='elite')))
     }
    }
   }
