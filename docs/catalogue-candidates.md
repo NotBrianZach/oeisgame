@@ -1,5 +1,11 @@
 # Candidate sequences, scored by shared windows
 
+> **Later addition: fourteen sequences at indices 43–56.** These were chosen to
+> give each scholar enough to draft, not by overlap score. Six are Elementary
+> and eight are High school. The catalogue is 57 sequences over 70 Atlas links,
+> and 425 of 8,520 window keys (5.0%) reach two or more sequences. Everything
+> below describes the earlier 40- and 43-sequence catalogues.
+
 > **Taken: Tetranacci A000078 (index 40), Fibonacci cubed A056570 (41) and
 > Fibonacci squared A007598 (42).** The catalogue is 43 sequences over 51 Atlas
 > links, and **no sequence is window-isolated any more** — Fibonacci cubed closed

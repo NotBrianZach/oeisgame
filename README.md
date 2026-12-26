@@ -20,10 +20,10 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 
 | Complexity | Sequences | Adds | Interface |
 | --- | ---: | --- | --- |
-| Elementary | 11 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
-| **High school** (default) | 22 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
-| College | 35 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
-| Doctorate | 43 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
+| Elementary | 17 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
+| **High school** (default) | 36 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
+| College | 49 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
+| Doctorate | 57 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
 
@@ -41,7 +41,7 @@ Column 0 is never an elite and always continues into column 0, so ignoring the m
 
 **Lesson** in the start menu narrows the catalogue to the sequences a particular lesson covers. Complexity still decides which mechanics exist; a lesson decides what they operate on, so it is always a subset of its tier — the picker lists nothing the run would then refuse to show, and lowering the complexity prunes picks the new tier cannot reach.
 
-Each selection has a code — one character of complexity, then the set as a base-36 bit field — of fixed width, so a mistyped code is refused rather than decoded as a different lesson. The width tracks the catalogue (ten characters at forty-three sequences), which means a code made against an older build is refused too: its bits meant different sequences. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
+Each selection has a code — one character of complexity, then the set as a base-36 bit field — of fixed width, so a mistyped code is refused rather than decoded as a different lesson. The width tracks the catalogue (13 characters at fifty-seven sequences), which means a code made against an older build is refused too: its bits meant different sequences. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
 
 ## Sharing a result
 
@@ -85,6 +85,20 @@ Open **Settings → The Keeper’s Field Guide** for eleven illustrated chapters
 | E | End turn |
 | Esc | Clear selection or dismiss a dialog |
 
+## Scholars and their sequences
+
+Each scholar has sequences no other scholar can equip or draft. Five are common to everyone: Fibonacci, Counting, Evens, Odds and Squares.
+
+| Scholar | Own sequences | Elementary | High school | College | Doctorate |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Arithmetician | Primes, powers, divisors and remainders | 6 | 10 | 16 | 18 |
+| Analyst | Recurrences, counting problems and self-description | – | 10 | 16 | 19 |
+| Geometer | Shapes, solids, dissections and lattice paths | 6 | 11 | 12 | 15 |
+
+A run opens with the five common sequences and three of its scholar's own. Rewards and the ninth-sequence preparation draw only from the same pool. Index mode, the Atlas, the Codex and the one trial per battle still reach the whole catalogue.
+
+That leaves at least three sequences to draft at Elementary and seven at High school. A scholar who has learned them all is offered Vitality instead. A lesson replaces these pools: every scholar draws on the sequences the lesson lists. Runs saved before this change keep the full catalogue until they end.
+
 ## Difficulty and progression
 
 | Mode | HP | Goals | Market rest |
@@ -96,9 +110,111 @@ Open **Settings → The Keeper’s Field Guide** for eleven illustrated chapters
 
 The first regular path introduces three-term casts, enemy counters, transformations and Atlas links in order. Tap a goal for a worked hint. The first goal you solve in each battle earns 4 gold. On a deadline, the attack preview includes the penalty. Select cards to see how much HP you would lose if you cast them and ended your turn.
 
-After floors 2 and 4, choose a specialization for the rest of the climb. An Analyst can take Cascade for switching transformations, then Synthesis for activating Atlas links. The three roadside trials vary between runs. Their explanations show the steps behind the answer.
+After floors 2 and 4, choose a specialization for the rest of the climb. An Analyst can take Cascade for switching transformations, then Synthesis for activating Atlas links.
+
+## Roadside trials
+
+A trial waits on floors 2, 4 and 6. Each asks one question and pays a relic for a correct answer, 5 gold for a wrong one, or 10 HP if you rest instead. Their explanations show the steps behind the answer.
+
+There are eight trials and a run draws three of them, distinct and seeded, so the same seed always sets the same three in the same order. Each pays its own relic:
+
+| Trial | Concept | Relic |
+| --- | --- | --- |
+| The forked oak | Coprimality and common divisors | Euclid's Compass |
+| The bronze dial | Arithmetic modulo 7 | Gauss's Clock |
+| The star chart | Second differences of squares and cubes | Newton's Prism |
+| The glass triangle | Binomial coefficients and row sums | Pascal's Chalice |
+| The plumb line | Right triangles and Pythagorean triples | Right Angle |
+| The endless ledger | Counting subsets | Cantor's Dust |
+| The orrery | Geometric ratios and Kepler's third law | Kepler's Star |
+| The miller's stones | Divisor counting and perfect squares | Prism |
+
+Every trial has three variants plus a form written without algebra for Elementary, so no trial is withheld from a narrow complexity. A trial whose relic is above the current complexity still pays — an affordable relic is substituted — which is why the relic grade does not gate which trials appear.
+
+The questions are generated, so `trial-test.cjs` fuzzes 400 draws of every trial at every complexity. That is not decoration: it caught three option lists that collided on particular values, silently turning a three-way question into a two-way guess. `choose(n,2) + n` equals `n(n-1)` exactly at n = 3, and `choose(n,2)` equals `2n` exactly at n = 5.
 
 After a win, the opening hand shuffles and the first four regular paths favor skills you have practiced less. Study keeps the guided opening. Open the **Field journal** from the route or settings to see your practice log and records. Older saves keep their original rules until you start a new run.
+
+## Bosses
+
+Five bosses can be drawn for the final floor. Each is answered by a different *shape* of cast, which is the axis the roster is built along — every one of the original three is answered by including a particular value, so the two new ones deliberately are not.
+
+| Boss | Sequence | Answered by |
+| --- | --- | --- |
+| The Last King | Primes | Playing the marked prime |
+| Lady Meridian | Recamán | Playing or totalling the jump target |
+| Jade Ouroboros | Fibonacci | Playing both addends of the next bite |
+| **The Sieve Warden** | Composites | A cast in which *every* value is prime |
+| **The Hollow Theorem** | Partitions | Any transformed cast |
+
+The Sieve Warden is the first foe answered by a predicate over every value rather than by membership of one, and 1 does not pass — it has a single divisor. The Hollow Theorem is answered by a property of the cast rather than of its numbers, so it needs High school or above; the Warden is answerable from Elementary.
+
+### Secret bosses
+
+Two more exist and are **never drawn**. They replace the final floor's occupant at the moment you walk in — the camp screen and the route map have already named the ordinary boss, and that promise breaking on the threshold is the whole effect.
+
+| Secret | Revealed by | Answered by |
+| --- | --- | --- |
+| The Keeper | Answer all three roadside trials correctly **and** cast every equipped sequence | Playing the term its Motzkin walk has reached |
+| The Nameless Ordinal | Activate 12 Atlas links in one run | A primary spell it has not heard this battle |
+
+Both conditions read what *this* climb did, never the profile. A secret gated on `meta` would appear on a run that did nothing to deserve it and then on every run after, which makes it scenery.
+
+The Keeper's condition originally stopped at "answer all three trials". `TRIALS=1 npm run balance` showed that firing on **60 runs out of 60** — a competent player answers three quizzes every time, so the Keeper became the default final boss and masked the other secret entirely. Requiring every equipped sequence as well brings it to 17 of 60, and the Nameless Ordinal to 1 of 60. Both are beaten whenever faced, so neither is a wall.
+
+The four new portraits are drawn in CSS rather than painted. Both sprite atlases are 3×2 and full — `actors.webp` holds the hero plus the first five foes, `rivals.webp` the next six — so there is no cell for a twelfth. It also suits what they are: the roster's living things are illustrated, and the things that are theorems are not.
+
+## Preparations
+
+Finishing a run leaves something behind. The **Preparations** block in the start menu shows what you have earned and, below it, what the next run would earn.
+
+| Preparation | Earned by | Effect |
+| --- | --- | --- |
+| Starting relic | Clear floor 3 | Begin holding one relic of your choice |
+| A wider shelf | Reach floor 6 | Six starting relics to choose from instead of three |
+| A prepared card | Win a run | Add one card to your opening deck |
+| A ninth sequence | Win two runs | Start with one extra sequence equipped |
+| The whole shelf | Win four runs, or clear any ascension rung | Every relic your complexity reaches is offered |
+
+The first two gates count **floors** and the rest count **victories**, on purpose. An earlier cut put everything after the first gate on wins, which meant a player who kept dying on floor 5 earned nothing from twenty runs — the wrong shape for a loop whose job is to make the next attempt more interesting than the last. Progress pays for the early preparations; victory pays for the late ones.
+
+The whole shelf also opens on any cleared ascension rung. The ladder is already proof of mastery, so it may as well pay for itself, and a player who has run out of victories to earn gets a second reason to climb.
+
+These read `meta.wins` and `meta.best`, both of which `win()` has maintained since long before any of this existed — so a returning player brings their history. Four banked victories and a clear open every preparation at once the moment the save loads, rather than resetting everyone to zero and calling it a feature.
+
+The three prepared cards are an 11 of swords, a 12 of shields and a 13 of flames. Every one of those face values is absent from the starting deck, which tops out at 10, so a prepared card buys reach up a sequence rather than a marginal upgrade — and one per suit means the choice is never also a choice about which suit to starve.
+
+Entitlement is checked in the planner; `newGame` checks only that a relic is teachable at the chosen complexity. A caller that names a relic gets it, which is why `test.cjs` can open a relic-exhaustion run with `newGame(false,'ink')`.
+
+## Ascension
+
+Ascension is a third axis, and it starts where difficulty runs out. Win on Master as a scholar and that scholar's ladder opens: twenty rungs, each adding one change and keeping every change below it. Clearing a rung opens the next one, so the ladder opens as it is climbed.
+
+Each scholar climbs their own. An Analyst at rung 9 says nothing about a Geometer, because the request was an ascension per class — and a Master win records *which* scholar won it, so an existing save does not retroactively open all three.
+
+An ascending run is always a Master run. Picking a rung forces the mode, because "ascension 7 on Study" would be a weaker run than plain Master wearing a harder label.
+
+| Rung | Change |
+| ---: | --- |
+| 1 | Every enemy attacks for 2 more |
+| 2 | Enemies have 5% more health |
+| 3 | You start with 4 less health |
+| 4 | Floor goals carry a deadline from floor 1 |
+| 5 | Repeating a primary spell costs 2 more |
+| 6 | Elites attack for 4 more instead of 2 |
+| 7 | Bosses have 8% more health |
+| 8 | You start with 8 less gold |
+| 9 | Every branching column except the first is an elite |
+| 10 | Resting restores half as much |
+| 11–15 | More enemy health, costlier camps, heavier deadlines, 2 more attack, one less reward choice |
+| 16–19 | More boss health, 4 less starting health, one less transform charge, a heavier repeat tax |
+| 20 | Every boss gains The Last King's rage below half health |
+
+Rung 1 moves the attack rather than the elites on purpose. An elite modifier there measured as a byte-identical run in `balance.cjs`, because column 0 is never an elite and a player hugging it would never meet the change. The first rung has to land.
+
+Rung 20 adds no flat number at all. A surcharge there would outscale the player; rage is conditional, announced and answerable.
+
+Simulated with `ASC=0,1,5,10,15,20 npm run balance`, the strongest built-in policy wins 53% of runs at rung 0, 38% at 1, 30% at 5, 20% at 10 and 2.5% at 15. **Rungs 16–20 are not yet validated** — across 40 runs each the policy never reached the final floor, so the top of the ladder has been shaped but not proven. The harness is a greedy bot and not a human proxy, and it always walks column 0, which is why rung 9 is invisible to it.
 
 ## Music
 

@@ -1,19 +1,25 @@
 // Reproducible policy comparisons, never a prediction of human win rates.
 // node balance.cjs [runs per policy] [mode, ...]  (ENGINE can point at a baseline)
 // TIER=0..3 selects a complexity grade; the default is College.
+// ASC=n runs every mode at ascension rung n. ASC=0,5,10,20 sweeps the ladder,
+// which is the only way to see whether a rung is hard or merely impossible —
+// `ascension-test` proves the ladder is monotonic, not that it is playable.
 const fs=require('node:fs')
 const runs=Number(process.argv[2]||60),modes=process.argv.length>3?process.argv.slice(3):['normal','hard']
 const tier=process.env.TIER==null?2:Number(process.env.TIER)
+const rungs=(process.env.ASC||'0').split(',').map(Number)
 eval(fs.readFileSync(process.env.ENGINE||'game/engine.js','utf8')+`
-for(const mode of modes)for(const policy of ['strike','guard','adapt']){
+for(const asc of rungs)for(const mode of modes)for(const policy of ['strike','guard','adapt']){
  let losses=Array(7).fill(0),turns=losses.slice(),visits=losses.slice(),damage=losses.slice(),wins=0,one=0,casts=0,linksMade=0,escape=0
  let bossesFaced={}
  for(let seed=1;seed<=runs;seed++){
   let z=(seed*2654435761)%2147483647
   Math.random=()=>((z=z*16807%2147483647)/2147483647)
-  meta={wins:0,best:0,known:[],sound:false}
+  // The ladder is per-scholar and clamps to what that scholar has cleared, so
+  // the harness grants every scholar the whole ladder before asking for a rung.
+  meta={wins:0,best:0,known:[],sound:false,ascension:{0:99,1:99,2:99}}
   let jobs=typeof jobPool==='function'?jobPool(tier):[0,1,2]
-  newGame(mode==='hard','',jobs[(seed-1)%jobs.length],7,mode,false,{tier})
+  newGame(mode==='hard','',jobs[(seed-1)%jobs.length],7,mode,false,{tier,asc})
   let s=state
   while(s.mode==='battle'){
    let i=s.floor-1
@@ -54,7 +60,12 @@ for(const mode of modes)for(const policy of ['strike','guard','adapt']){
     if(s.mode==='reward'){
      reward(0)
      if(process.env.TALENTS&&typeof skillOptions==='function'&&skillOptions().length)studyPath(skillOptions()[seed%2])
-     if(s.event!=null&&typeof roadside==='function')roadside(-1)
+     // TRIALS=1 answers each roadside trial correctly instead of resting.
+     // Without it the harness can never satisfy the Keeper's reveal, so the
+     // secret boss gated on three correct answers would go unmeasured. Off by
+     // default, because resting is the baseline every earlier run was measured
+     // against and the relic count would otherwise shift.
+     if(s.event!=null&&typeof roadside==='function')roadside(process.env.TRIALS?currentTrial()[3]:-1)
      if(s.hp<=s.max-8)buy('rest')
      if(s.gold>=32)buy('shop')
      onward(0)
@@ -67,6 +78,6 @@ for(const mode of modes)for(const policy of ['strike','guard','adapt']){
   linksMade+=s.links.length
  }
  const means=xs=>xs.map((x,i)=>+(x/(visits[i]||1)).toFixed(1))
- console.log(JSON.stringify({mode,policy,tier,runs,wins,losses,meanTurns:means(turns),meanLoss:means(damage),oneTurn:one,bossesFaced,linksPerRun:+(linksMade/runs).toFixed(1)}))
+ console.log(JSON.stringify({mode,asc,policy,tier,runs,wins,losses,meanTurns:means(turns),meanLoss:means(damage),oneTurn:one,bossesFaced,linksPerRun:+(linksMade/runs).toFixed(1)}))
 }
 `)

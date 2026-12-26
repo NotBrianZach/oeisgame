@@ -39,7 +39,7 @@ function lensBar(){
 }
 function indexGuide(){
  popup('Two ways to cast',`<p><b>Numbers</b> uses the ranks printed in the corners. Equipped sequences and one trial spell per battle can score together.</p>
- <p><b>Index</b> turns each rank into a position in any of the 40 sequences. Choose a starting index for rank 1. Rank 2 takes the next term, rank 3 the one after, and so on.</p>
+ <p><b>Index</b> turns each rank into a position in any sequence. Choose a starting index for rank 1. Rank 2 takes the next term, rank 3 the one after, and so on.</p>
  <div class="exampleline">Factorials · start at n = 3<br>Rank 1 gives 3! = 6<br>Rank 2 gives 4! = 24<br>Rank 3 gives 5! = 120</div>
  <p>Use + and − to move the starting index, or tap n to jump. The deck rank wraps to the beginning after the last included term. A cast must still match actual consecutive values without wrapping. Shift and Double change the rank.</p>
  <p>You normally have <b>one indexed cast per turn</b>. Countering Lady Meridian refreshes it once. It uses a regular cast, then the hand switches back to Numbers. Change modes and sequences freely before casting. Equipped sequences add 2 damage and 2 block when indexed. A run of 3+ with a term of 100 or more adds 3 damage.</p>
