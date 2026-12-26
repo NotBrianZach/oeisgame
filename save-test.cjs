@@ -2,7 +2,7 @@
 //
 // aireadalong.com served a build that numbered its last nine sequences
 // differently. Its saves are version 4. Read as they stand, they would name the
-// wrong spells, or none, and a missing one stops the game from drawing at all.
+// wrong spells.
 const assert=require('node:assert'),fs=require('node:fs')
 const src=fs.readFileSync('game/engine.js','utf8')
 const ok=(name,fn)=>{fn();console.log('  ok  '+name)}
@@ -16,35 +16,31 @@ const save=(over={},metaOver={},tier=3,job=0)=>{
  Object.assign(state,{v:4,patterns:[0,1,2,3,4,5,6,7],...over});Object.assign(meta,metaOver)
  migrate();return state
 }
-ok('sequences keep their identity, not their number',()=>{
- const s=save({patterns:[0,1,2,3,4,5,6,7,43,49],lens:49,page:4,seen:[43,49,0],lastHits:[43]},{known:[1,43,49],practiced:[49,44]})
- assert.deepEqual(s.patterns,[0,1,2,3,4,5,6,7,at('000005'),at('005448')])
+ok('every sequence and link of that build exists here',()=>{
+ assert.ok(V4_SEQS.every(id=>at(id)>=0))
+ assert.ok(V4_LINKS.every(([a,b])=>links.some(l=>l[0]===at(a)&&l[1]===at(b))))
+})
+ok('everything keeps its identity, not its number',()=>{
+ const old=V4_SEQS.map((_,k)=>43+k),now=V4_SEQS.map(at)
+ const s=save({patterns:[0,1,...old],lens:49,page:4,seen:[43,49,0],lastHits:[43],named:[51],focus:46,tried:47,projected:48,alt:50,
+  gifts:[{type:'relic',id:'ink'},{type:'pattern',id:51},{type:'card',v:5,k:1,p:4}]},{known:[1,...old],practiced:[49,44]})
+ assert.deepEqual(s.patterns,[0,1,...now]);assert.deepEqual(meta.known,[1,...now])
  assert.equal(s.lens,at('005448'));assert.equal(s.page,4)
- assert.deepEqual(s.seen,[at('000005'),at('005448'),0]);assert.deepEqual(s.lastHits,[at('000005')])
- assert.deepEqual(meta.known,[1,at('000005'),at('005448')]);assert.deepEqual(meta.practiced,[at('005448')])
-})
-ok('a spell this build lacks is replaced, so the spellbook keeps its size',()=>{
- const s=save({patterns:[0,1,2,3,4,5,6,7,44,45,50],lens:45,focus:46,tried:47,projected:48})
- assert.equal(s.patterns.length,11);assert.equal(new Set(s.patterns).size,11)
- assert.ok(s.patterns.slice(8).every(i=>schoolOf(i)===0),'the replacement is another scholar\\'s')
- assert.ok(seqs[s.lens]);assert.equal(s.focus,null);assert.equal(s.tried,null);assert.equal(s.projected,null)
-})
-ok('waiting rewards stay takeable',()=>{
- const s=save({gifts:[{type:'relic',id:'ink'},{type:'pattern',id:51},{type:'card',v:5,k:1,p:4}],alt:44})
- assert.equal(s.gifts[0].id,'ink');assert.ok(seqs[s.gifts[1].id]);assert.ok(seqs[s.alt])
- assert.equal(new Set([...s.patterns,s.gifts[1].id,s.alt]).size,10)
+ assert.deepEqual(s.seen,[at('000005'),at('005448'),0]);assert.deepEqual(s.lastHits,[at('000005')]);assert.deepEqual(s.named,[at('005900')])
+ assert.deepEqual([s.focus,s.tried,s.projected,s.alt],['001906','000984','000166','001844'].map(at))
+ assert.equal(s.gifts[0].id,'ink');assert.equal(s.gifts[1].id,at('005900'));assert.equal(s.gifts[2].v,5)
+ assert.deepEqual(meta.practiced,[at('005448'),at('000010')])
 })
 ok('discovered links follow the pair they join',()=>{
- const s=save({links:[3,51,52],fired:[57]},{links:[0,50,51,57,60]})
- const pair=j=>[seqs[links[j][0]][1],seqs[links[j][1]][1]].join()
- assert.deepEqual(meta.links.slice(0,2),[0,50])
- assert.deepEqual(meta.links.slice(2).map(pair),['000005,000040','005448,000217'])
- assert.equal(s.links.length,2);assert.equal(pair(s.fired[0]),'005448,000217')
+ const old=V4_LINKS.map((_,k)=>51+k),s=save({links:[3,52],fired:[57]},{links:[0,50,...old]})
+ const pair=j=>[seqs[links[j][0]][1],seqs[links[j][1]][1]]
+ assert.deepEqual(meta.links.slice(0,2),[0,50]);assert.deepEqual(meta.links.slice(2).map(pair),V4_LINKS)
+ assert.deepEqual(pair(s.links[1]),['000010','000040']);assert.deepEqual(pair(s.fired[0]),['005448','000217'])
 })
-ok('a lesson stays playable',()=>{
- const s=save({lesson:[43,44,45,46,47,48,49,50],patterns:[43,44,45,46,47,48,49,50]})
- assert.ok(s.lesson.length>=LESSON_MIN);assert.ok(s.lesson.includes(at('000005')))
- assert.ok(s.patterns.length===8&&s.patterns.every(i=>s.lesson.includes(i)))
+ok('a lesson keeps its sequences',()=>{
+ const s=save({lesson:[1,2,43,44,45,46,47,48],patterns:[1,2,43,44,45,46,47,48]})
+ assert.deepEqual(s.lesson.slice().sort((a,b)=>a-b),s.lesson);assert.deepEqual(new Set(s.lesson),new Set(s.patterns))
+ assert.ok(s.lesson.includes(at('000166')))
 })
 ok('progress is untouched, and a converted save is not converted twice',()=>{
  const s=save({patterns:[0,1,2,3,4,5,6,7,43]})

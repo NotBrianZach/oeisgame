@@ -21,9 +21,9 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 | Complexity | Sequences | Adds | Interface |
 | --- | ---: | --- | --- |
 | Elementary | 23 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
-| **High school** (default) | 42 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
-| College | 55 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
-| Doctorate | 63 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
+| **High school** (default) | 43 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
+| College | 59 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
+| Doctorate | 70 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception: it has the lowest simulated win rate of any complexity there, and the start menu says so.
 
@@ -91,9 +91,9 @@ Each scholar has sequences no other scholar can equip or draft. Five are common 
 
 | Scholar | Own sequences | Elementary | High school | College | Doctorate |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Arithmetician | Primes, powers, divisors and remainders | 9 | 13 | 19 | 21 |
-| Analyst | Recurrences, counting problems and self-description | – | 10 | 16 | 19 |
-| Geometer | Shapes, solids, dissections and lattice paths | 9 | 14 | 15 | 18 |
+| Arithmetician | Primes, powers, divisors and remainders | 9 | 13 | 20 | 23 |
+| Analyst | Recurrences, counting problems and self-description | – | 11 | 18 | 22 |
+| Geometer | Shapes, solids, dissections and lattice paths | 9 | 14 | 16 | 20 |
 
 A run opens with the five common sequences and three of its scholar's own. Rewards and the ninth-sequence preparation draw only from the same pool. Index mode, the Atlas, the Codex and the one trial per battle still reach the whole catalogue.
 
