@@ -48,12 +48,12 @@ ok('the ninth sequence has to belong to the scholar',()=>{
  assert.ok(!start(0,3,{extra:40}).patterns.includes(40))
  assert.ok(start(1,3,{extra:40}).patterns.includes(40))
 })
-ok('Coprime strike blocks 2 at Elementary and 3 above it',()=>{
+ok('Coprime strike blocks 2, 3, then 6 as complexity rises',()=>{
  for(const t of [0,1,2,3]){
   const s=start(0,t);s.indexMode=false
   const cards=[2,3].map((v,id)=>({v,k:0,p:0,id})),mine=match(cards).block
   s.job=2
-  assert.equal(mine-match(cards).block,t?3:2,'tier '+t)
+  assert.equal(mine-match(cards).block,[2,3,6,6][t],'tier '+t)
  }
 })
 ok('a lesson replaces the schools',()=>{

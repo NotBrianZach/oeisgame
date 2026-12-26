@@ -25,7 +25,7 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 | College | 55 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
 | Doctorate | 63 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
-Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
+Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception: it has the lowest simulated win rate of any complexity there, and the start menu says so.
 
 A save written before complexity existed keeps College rules, which is exactly the previous behaviour.
 

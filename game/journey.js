@@ -144,9 +144,9 @@ function planRun(){
   pendingLesson=pendingLesson.filter(i=>seqGrade[i]<=pendingTier)
   if(pendingLesson.length<LESSON_MIN)pendingLesson=null
  }
- // The simulations clear this pairing on roughly one seed in fifteen. Say so
- // rather than hiding the combination.
- let extreme=pendingTier===0&&pendingLevel==='master'?'<small class="prize">Elementary on Master is a stunt run. The narrow catalogue leaves very little room against the final floors.</small>':''
+ // The best simulated policy wins this pairing 58% of the time, the lowest of any
+ // complexity on Master. A caution, then, and not a warning off.
+ let extreme=pendingTier===0&&pendingLevel==='master'?'<small class="prize">Elementary is the toughest complexity on Master. With no transforms or Index, you have fewer ways to rescue a bad hand.</small>':''
  let start=btn('begin','Start as '+scholars[pendingJob][0],'primary full')
  let boons=preparations()
  let warn=fresh||['won','lost'].includes(s.mode)?'':'<small class="prize">Starting a new expedition replaces your current run.</small>'
