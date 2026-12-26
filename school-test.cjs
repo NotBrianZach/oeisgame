@@ -82,6 +82,14 @@ ok('every effect an ability grants has a label',()=>{
   assert.ok(!fxText(fx(3,hand)).includes('undefined'),name+' has an unlabelled effect')
  })
 })
+ok('Tessellation blocks 6 at High school and 4 elsewhere',()=>{
+ for(const t of [0,1,2,3]){
+  const s=start(2,t);s.indexMode=false
+  const cards=[1,3].map((v,id)=>({v,k:0,p:0,id})),mine=match(cards).block
+  s.job=null
+  assert.equal(mine-match(cards).block,t===1?6:4,'tier '+t)
+ }
+})
 ok('a lesson replaces the schools',()=>{
  const lesson=[1,7,8,9,12,13,20,22,23]
  for(const j of [0,1,2]){

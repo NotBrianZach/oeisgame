@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      # Balance Lab loads the same engine and pins figures that a balance change moves.
+      - run: node lab/test.cjs
   balance:
     runs-on: ubuntu-latest
     steps:

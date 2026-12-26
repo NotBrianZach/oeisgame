@@ -214,7 +214,13 @@ Rung 1 moves the attack rather than the elites on purpose. An elite modifier the
 
 Rung 20 adds no flat number at all. A surcharge there would outscale the player; rage is conditional, announced and answerable.
 
-Simulated with `ASC=0,1,5,10,15,20 npm run balance`, the strongest built-in policy wins 53% of runs at rung 0, 38% at 1, 30% at 5, 20% at 10 and 2.5% at 15. **Rungs 16–20 are not yet validated** — across 40 runs each the policy never reached the final floor, so the top of the ladder has been shaped but not proven. The harness is a greedy bot and not a human proxy, and it always walks column 0, which is why rung 9 is invisible to it.
+Every rung can be won. This is the share of runs the strongest built-in policy wins at College, over 540 runs per rung:
+
+| Rung | 0 | 1 | 5 | 10 | 15 | 16 | 17 | 18 | 19 | 20 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wins | 87% | 75% | 63% | 53% | 16% | 14% | 11% | 9% | 9% | 8% |
+
+Rung 20 falls to 3.5% at High school and 4.1% at Doctorate. Rung 19 adds almost nothing for this policy, which already avoids repeating spells. The harness is a greedy bot and not a human proxy, and it always walks column 0, which is why rung 9 is invisible to it.
 
 ## Music
 
