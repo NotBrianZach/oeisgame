@@ -33,17 +33,37 @@ const lessons=[
  ['Factors',1,'a(n) = p × q for primes p, q','The sequence goes from 6 to 9. Seven is prime, and 8 has three prime factors counting repeats. Nine qualifies as 3 × 3.','Every semiprime is composite. A square qualifies precisely when its square root is prime.',30],
  ['Factors',1,'n = a × b with a, b > 1','The first composite is 4 = 2 × 2. The first odd composite is 9 = 3 × 3.','Each integer above 1 is either prime or composite. The number 1 belongs to neither group.',1],
  ['Factors',1,'p and p + 2 must both be prime','The pair 5 and 7 contributes 5. Seven itself fails because 9 is composite. The next start is 11 from the pair 11 and 13.','The sequence lists only the smaller partner. The pair 3 and 5 shares a prime with 5 and 7.',1],
- ['Digits',1,'Binary digits read the same both ways','Nine is 1001 in binary. Reversing those digits preserves the number. Ten is 1010, so it fails.','Every positive binary palindrome starts with a 1 and therefore ends in a 1. This forces it to be odd.',5],
- ['Digits',1,'Even number of binary ones','Six is 110 in binary. It has two ones. Nine is 1001 and also has two, even though 9 is odd.','Doubling appends a zero and keeps the same class. Doubling and adding one toggles between evil and odious.',34],
+ ['Digits',2,'Binary digits read the same both ways','Nine is 1001 in binary. Reversing those digits preserves the number. Ten is 1010, so it fails.','Every positive binary palindrome starts with a 1 and therefore ends in a 1. This forces it to be odd.',5],
+ ['Digits',2,'Even number of binary ones','Six is 110 in binary. It has two ones. Nine is 1001 and also has two, even though 9 is odd.','Doubling appends a zero and keeps the same class. Doubling and adding one toggles between evil and odious.',34],
  ['Digits',1,'Odd number of binary ones','Seven is 111, with three ones. Eight is 1000, with one. They are neighbors here despite the carry across all three bits.','The two classes split the nonnegative integers according to the parity of their binary weight.',33],
  ['Factors',1,'a(n) = 2ⁱ × 3ʲ × 5ᵏ for i, j, k ≥ 0','Twelve qualifies as 2² × 3. Fourteen fails because its factorization contains 7.','The first six counting numbers all qualify. After that the lists diverge. These are also called Hamming numbers.',29],
  ['Recurrences',1,'Length of run k = a(k)','The first three terms are 1, 2, 2. Read these as instructions to write one 1, two 2s and two 3s. The fourth term is now 3, so write three 4s.','The list of run lengths reproduces the sequence itself. Repeated numbers require distinct cards in your hand.',24],
  ['Digits',1,'a(n) = number of 1s in binary n','The inputs 5, 6 and 7 become 101, 110 and 111. Their weights give the card values 2, 2, 3.','Appending a zero leaves the weight unchanged. Appending a one increases it by one. The same card values can occur at different indices.',33],
  ['Counting',0,'M(n) = M(n−1) + Σ M(k) M(n−2−k)','There are four paths of length three. One is all flat. The others put a flat step before, between or after an up-down pair.','A path either starts flat or starts up. In the second case, split at its first return to zero. The inner length k ranges from 0 through n−2.',15],
  ['Geometry',0,'a(n) = 1 + n(n + 1) / 2','Three cuts can produce seven pieces. A fourth cut crosses all three earlier cuts at distinct points inside the disk, creating four new pieces.','Avoid parallel cuts and triple crossings. Each cut adds one more piece than the previous cut. This is the triangular sequence shifted up by one.',7],
- ['Recurrences',1,'T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4)','A flight of five stairs has fifteen routes using strides of 1, 2, 3 or 4. Group them by last stride to get 8 + 4 + 2 + 1.','Fibonacci allows two stride lengths and Tribonacci three. Each extra length adds one more term to the recurrence and one more group to the split.',13],
+ ['Recurrences',3,'T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4)','A flight of five stairs has fifteen routes using strides of 1, 2, 3 or 4. Group them by last stride to get 8 + 4 + 2 + 1.','Fibonacci allows two stride lengths and Tribonacci three. Each extra length adds one more term to the recurrence and one more group to the split.',13],
  ['Powers',1,'a(n) = F(n)³','F(4) = 3 and 3³ = 27. The cube before it is 2³ = 8, so the stretch 1, 8, 27 appears here and in the cubes themselves.','Cubing a sequence keeps its order but not its rule: these are cubes of a recurrence, not a recurrence of cubes. 8 and 27 are adjacent in both, and 64 is in only one of them.',21],
- ['Powers',1,'a(n) = F(n)²','F(5) = 5 and 5² = 25. Two identical Fibonacci squares tile a rectangle whose sides are the neighbouring terms, which is why 1, 1, 4, 9, 25 climbs like the squares but skips most of them.','The squares of a recurrence are not the recurrence of the squares. F(n)² equals F(n−1)² + F(n−2)² only when a cross term happens to vanish; the identity that does hold is F(n−1)·F(n+1) − F(n)² = ±1.',6]
+ ['Powers',1,'a(n) = F(n)²','F(5) = 5 and 5² = 25. Two identical Fibonacci squares tile a rectangle whose sides are the neighbouring terms, which is why 1, 1, 4, 9, 25 climbs like the squares but skips most of them.','The squares of a recurrence are not the recurrence of the squares. F(n)² equals F(n−1)² + F(n−2)² only when a cross term happens to vanish; the identity that does hold is F(n−1)·F(n+1) − F(n)² = ±1.',6],
+ ['Counting',1,'a(n) = 3n','Twelve objects make four groups of three with none left over. The next full group brings the total to fifteen.','Add the decimal digits to test a number. 27 gives 2 + 7 = 9, a multiple of three, so 27 is one too.',44],
+ ['Counting',0,'a(n) = 3n + 1','One square needs 4 matchsticks. Each extra square in the row shares a side, so it needs only 3 more: 4, 7, 10, 13.','Every term leaves remainder 1 when divided by three. Multiplying two terms keeps that remainder: 4 × 7 = 28 = 3 × 9 + 1.',43],
+ ['Counting',1,'n = 3k + 1 or 3k + 2','Count 1, 2, skip 3, then 4, 5, skip 6. The gaps alternate between 1 and 2.','Every prime except 3 appears here. So does every power of two, because none has 3 as a factor.',43],
+ ['Geometry',2,'a(n) = floor(n² / 4)','Two sides of a rectangle must add to 7. The choices 1 × 6, 2 × 5 and 3 × 4 have areas 6, 10 and 12, so 12 is the best.','When n is even the best rectangle is a square. When n is odd it is an oblong, so squares and oblongs take turns.',11],
+ ['Geometry',1,'a(n) = 3n(n − 1) / 2 + 1','Start with 1 dot and add a triangle of 3 to reach 4. The next triangle has 6 dots, making 10.','Hex rings grow by multiples of six. Centered triangles grow by multiples of three, half as fast.',20],
+ ['Geometry',0,'a(n) = floor(n / 2) + 1','Walk 1 right, 1 up, 2 left, 2 down, 3 right, 3 up. You trace a square spiral without crossing your path.','Total the first four sides to get 1 + 1 + 2 + 2 = 6. Running totals like this one are the quarter-squares.',46],
+ ['Factors',1,'No k² > 1 divides n','Ten qualifies as 2 × 5. Twelve fails because it contains 2 × 2.','A squarefree number uses each of its primes just once. Choosing which primes to use fixes the number.',35],
+ ['Factors',1,'d(n) = number of divisors of n','Six has the divisors 1, 2, 3 and 6, so its count is 4. Seven has only 1 and 7, so its count is 2.','Pair each divisor d with n ÷ d. Only a square has a divisor paired with itself, so only squares have an odd count.',6],
+ ['Factors',1,'g(n) = p(n+1) − p(n)','The primes 7 and 11 are 4 apart. The next pair, 11 and 13, is only 2 apart.','A gap of 2 marks twin primes. Nobody has proved that such gaps go on forever, although most mathematicians expect it.',31],
+ ['Recurrences',0,'L(n) = L(n−1) + L(n−2) + 1','From 3 and 5, add 3 + 5 + 1 to get 9. Then 5 + 9 + 1 gives 15.','Add one to every term and you get 2, 2, 4, 6, 10, 16. Those are twice the Fibonacci numbers.',0],
+ ['Recurrences',2,'P(n) = P(n−2) + P(n−3)','In the block 5, 5, 7, skip 7 and add 5 + 5 to get 10. Then skip 10 and add 5 + 7 to get 12.','With seeds 3, 0, 2 the start is 3, 0, 2, 3, 2, 5. The playable stretch starts at index 2, after the zero.',1],
+ ['Recurrences',0,'N(n) = N(n−1) + N(n−3)','A cow has one calf a year from its fourth year on. With herds of 4, 6 and 9, the next year adds 4 calves to reach 13.','The cows that calve this year are those alive three years ago. That is why the rule reaches three places back.',0],
+ ['Powers',0,'a(n) = 2ⁿ + 1','A ruler with 8 equal spaces needs 9 marks, counting both ends. Halve every space and the 16 spaces need 17 marks.','The terms 3, 5, 17 and 257 are Fermat primes. A prime of this form above 2 needs an exponent that is a power of two.',2],
+ ['Recurrences',3,'a(n) = F(n) − 1','The Fibonacci numbers 1, 1, 2 and 3 total 7. The later Fibonacci number 8 is one more than that.','Each term also adds the previous two and then one more, just as the Leonardo numbers do.',52],
+ ['Counting',0,'a(n) = 3n + 2','Share 11 objects among groups of three. Three groups fill and 2 objects are left over.','No square ever appears here. A square leaves remainder 0 or 1 when divided by three.',44],
+ ['Counting',1,'a(n) = 4n','Five cars have 20 wheels. One more car brings the total to 24.','Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too.',4],
+ ['Factors',1,'n = 2ᵏ × a(n), with a(n) odd','Twelve halves to 6 and then 3, so its odd part is 3. Seven is already odd and stays 7.','Every counting number is a power of two times its odd part, in exactly one way.',5],
+ ['Geometry',1,'a(n) = n(n + 3) / 2','A square has 2 diagonals and a pentagon has 5. A hexagon has 6 corners with 3 diagonals each. Halving 18 gives 9.','Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends.',7],
+ ['Geometry',1,'a(n) = ⌈2√n⌉','Six squares fit in a 2 × 3 block. Its border is 10, so half the border is 5. A row of six would need 14.','The best shape stays as close to a square as it can.',6],
+ ['Geometry',5,'Sides a ≤ b ≤ c with a + b > c','Perimeter 9 allows 1-4-4, 2-3-4 and 3-3-3, so the count is 3. Perimeter 10 allows only 2-4-4 and 3-3-4.','The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles.',43]
 ]
 function reason(i,j){
  let a=seqs[i][2],x=a[j],p=a[j-1]??0,q=a[j-2]??0,r=a[j-3]??0,n=lessons[i][1]+j
@@ -99,6 +119,26 @@ function reason(i,j){
   let k=Math.round(i===41?Math.cbrt(x):Math.sqrt(x))
   return k+(i===41?'³':'²')+' = '+x+', and '+k+' is Fibonacci number '+(j+1)+'.'
  }
+ case 43:return '3 × '+n+' = '+x
+ case 44:return '3 × '+n+' + 1 = '+x
+ case 45:return x+' = 3 × '+Math.floor(x/3)+' + '+x%3+', so dividing by 3 leaves '+x%3+'.'
+ case 46:{let u=Math.floor(n/2);return u+' × '+(n-u)+' = '+x+', with sides adding to '+n+'.'}
+ case 47:return j?p+' + '+3*j+' dots = '+x:'Begin with one center dot.'
+ case 48:return 'Side '+(j+1)+' is the '+(j%2?'second':'first')+' of length '+x+'.'
+ case 49:return x===1?'No square above 1 divides 1.':prime(x)?x+' is prime, so no square above 1 divides it.':x+' = '+factors(x).join(' × ')+', with no prime repeated.'
+ case 50:return 'The divisors of '+n+' are '+[...proper(n),n].join(', ')+'. That makes '+x+'.'
+ case 51:{let two=through(220,prime);return two[j+1]+' − '+two[j]+' = '+x}
+ case 52:return j<2?'Initial value 1.':sum([q,p,1])
+ case 53:return j===0?'Third starting value.':j===1?'3 + 0 = 3 (skip 2).':j===2?'0 + 2 = 2 (skip 3).':sum([r,q])+' (skip '+p+').'
+ case 54:return j<3?'The first three values are 1.':sum([p,r])
+ case 55:return '2^'+n+' + 1 = '+x
+ case 56:return (x+1)+' − 1 = '+x+', and '+(x+1)+' is Fibonacci number '+n+'.'
+ case 57:return '3 × '+n+' + 2 = '+x
+ case 58:return '4 × '+n+' = '+x
+ case 59:{let t=[n];while(t.at(-1)%2===0)t.push(t.at(-1)/2);return t.length>1?t.join(' → '):n+' is already odd.'}
+ case 60:return 'A polygon with '+(n+3)+' sides has '+(n+3)+' × '+n+' / 2 = '+x+' diagonals.'
+ case 61:{let w=Math.floor(x/2);return n+(n===1?' square fits':' squares fit')+' inside '+w+' × '+(x-w)+', and '+w+' + '+(x-w)+' = '+x+'.'}
+ case 62:{let t=[];for(let u=1;3*u<=n;u++)for(let v=u;u+2*v<=n;v++)if(u+v>n-u-v)t.push(u+'-'+v+'-'+(n-u-v));return 'Perimeter '+n+' allows '+(t.length>12?t.length+' triangles, such as '+t.slice(-6).join(', '):t.join(', '))+'.'}
  }
 }
 

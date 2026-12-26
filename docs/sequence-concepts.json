@@ -371,7 +371,7 @@
    {
     "id": "oeis-evens-rule",
     "conceptId": "oeis-evens",
-    "statement": "Take every second integer starting at 0. Written as a rule: a(n) = 2n. The sequence begins 2, 4, 6.",
+    "statement": "Start at 2 and add 2 at each step. Written as a rule: a(n) = 2n. The sequence begins 2, 4, 6.",
     "position": 1,
     "workedExample": {
      "problem": "Evens begins 2, 4, 6. Find the term at position 4.",
@@ -379,7 +379,7 @@
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 2, 4, 6 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Take every second integer starting at 0. Check it against the start: 2, 4, 6 is what a(n) = 2n produces from position 1."
+       "detail": "Start at 2 and add 2 at each step. Check it against the start: 2, 4, 6 is what a(n) = 2n produces from position 1."
       },
       {
        "label": "Work the rule on a case you can picture",
@@ -2156,7 +2156,7 @@
    {
     "id": "oeis-padovan-rule",
     "conceptId": "oeis-padovan",
-    "statement": "Skip the last term. Add the two terms just before it. The OEIS seeds are 1, 0, 0. Written as a rule: P(n) = P(n−2) + P(n−3). The sequence begins 1, 1, 1.",
+    "statement": "Ignore the term immediately before. Add the two terms before that. Written as a rule: P(n) = P(n−2) + P(n−3). The sequence begins 1, 1, 1.",
     "position": 1,
     "workedExample": {
      "problem": "Padovan begins 1, 1, 1. Find the term at position 8.",
@@ -2164,7 +2164,7 @@
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 1, 1, 1 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Skip the last term. Add the two terms just before it. The OEIS seeds are 1, 0, 0. Check it against the start: 1, 1, 1 is what P(n) = P(n−2) + P(n−3) produces from position 5."
+       "detail": "Ignore the term immediately before. Add the two terms before that. Check it against the start: 1, 1, 1 is what P(n) = P(n−2) + P(n−3) produces from position 5."
       },
       {
        "label": "Work the rule on a case you can picture",
@@ -2326,7 +2326,7 @@
    {
     "id": "oeis-abundant-rule",
     "conceptId": "oeis-abundant",
-    "statement": "Keep numbers whose positive divisors smaller than the number add up to more than it. Written as a rule: Sum of proper divisors > n. The sequence begins 12, 18, 20.",
+    "statement": "Add up every divisor of a number except itself. Keep the number when the total exceeds it. Written as a rule: Sum of proper divisors > n. The sequence begins 12, 18, 20.",
     "position": 1,
     "workedExample": {
      "problem": "Abundant begins 12, 18, 20. Find the term at position 4.",
@@ -2334,7 +2334,7 @@
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 12, 18, 20 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Keep numbers whose positive divisors smaller than the number add up to more than it. Check it against the start: 12, 18, 20 is what Sum of proper divisors > n produces from position 1."
+       "detail": "Add up every divisor of a number except itself. Keep the number when the total exceeds it. Check it against the start: 12, 18, 20 is what Sum of proper divisors > n produces from position 1."
       },
       {
        "label": "Work the rule on a case you can picture",
@@ -2754,16 +2754,16 @@
     "statement": "Read the base-two digits in both directions. Keep numbers where the digits agree. Written as a rule: Binary digits read the same both ways. The sequence begins 1, 3, 5.",
     "position": 1,
     "workedExample": {
-     "problem": "Binary palindromes begins 1, 3, 5. Find the term at position 4.",
+     "problem": "Binary palindromes begins 1, 3, 5. Find the term at position 5.",
      "subgoals": [
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 1, 3, 5 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Read the base-two digits in both directions. Keep numbers where the digits agree. Check it against the start: 1, 3, 5 is what Binary digits read the same both ways produces from position 1."
+       "detail": "Read the base-two digits in both directions. Keep numbers where the digits agree. Check it against the start: 1, 3, 5 is what Binary digits read the same both ways produces from position 2."
       },
       {
        "label": "Work the rule on a case you can picture",
-       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "socratic": "You have a rule now, and the question stops at position 5. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
        "detail": "Nine is 1001 in binary. Reversing those digits preserves the number. Ten is 1010, so it fails."
       },
       {
@@ -2839,16 +2839,16 @@
     "statement": "Keep numbers with an even count of ones in binary. Written as a rule: Even number of binary ones. The sequence begins 3, 5, 6.",
     "position": 1,
     "workedExample": {
-     "problem": "Evil numbers begins 3, 5, 6. Find the term at position 4.",
+     "problem": "Evil numbers begins 3, 5, 6. Find the term at position 5.",
      "subgoals": [
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 3, 5, 6 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Keep numbers with an even count of ones in binary. Check it against the start: 3, 5, 6 is what Even number of binary ones produces from position 1."
+       "detail": "Keep numbers with an even count of ones in binary. Check it against the start: 3, 5, 6 is what Even number of binary ones produces from position 2."
       },
       {
        "label": "Work the rule on a case you can picture",
-       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "socratic": "You have a rule now, and the question stops at position 5. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
        "detail": "Six is 110 in binary. It has two ones. Nine is 1001 and also has two, even though 9 is odd."
       },
       {
@@ -3091,7 +3091,7 @@
    {
     "id": "oeis-golomb-rule",
     "conceptId": "oeis-golomb",
-    "statement": "The number k appears exactly a(k) times. List the terms in increasing order, allowing repeats. Written as a rule: Length of run k = a(k). The sequence begins 1, 2, 2.",
+    "statement": "Each term says how many times its own position number occurs in the list. The list never decreases. Written as a rule: Length of run k = a(k). The sequence begins 1, 2, 2.",
     "position": 1,
     "workedExample": {
      "problem": "Golomb begins 1, 2, 2. Find the term at position 4.",
@@ -3099,7 +3099,7 @@
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 1, 2, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "The number k appears exactly a(k) times. List the terms in increasing order, allowing repeats. Check it against the start: 1, 2, 2 is what Length of run k = a(k) produces from position 1."
+       "detail": "Each term says how many times its own position number occurs in the list. The list never decreases. Check it against the start: 1, 2, 2 is what Length of run k = a(k) produces from position 1."
       },
       {
        "label": "Work the rule on a case you can picture",
@@ -3261,7 +3261,7 @@
    {
     "id": "oeis-motzkin-rule",
     "conceptId": "oeis-motzkin",
-    "statement": "Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat. Written as a rule: M(n) = M(n−1) + Σ M(k) M(n−2−k). The sequence begins 1, 1, 2.",
+    "statement": "Each step rises, falls or stays level. Count the walks of n steps that begin and end at the same level and never drop below it. Written as a rule: M(n) = M(n−1) + Σ M(k) M(n−2−k). The sequence begins 1, 1, 2.",
     "position": 1,
     "workedExample": {
      "problem": "Motzkin begins 1, 1, 2. Find the term at position 3.",
@@ -3269,7 +3269,7 @@
       {
        "label": "Read the rule off the opening terms",
        "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
-       "detail": "Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat. Check it against the start: 1, 1, 2 is what M(n) = M(n−1) + Σ M(k) M(n−2−k) produces from position 0."
+       "detail": "Each step rises, falls or stays level. Count the walks of n steps that begin and end at the same level and never drop below it. Check it against the start: 1, 1, 2 is what M(n) = M(n−1) + Σ M(k) M(n−2−k) produces from position 0."
       },
       {
        "label": "Work the rule on a case you can picture",
@@ -3395,6 +3395,1961 @@
       }
      ],
      "answer": "Lazy caterer relates to Triangular (A000217) through a(n) = 1 + n(n + 1) / 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-tetranacci",
+  "name": "Tetranacci (A000078)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-tetranacci",
+   "label": "Tetranacci",
+   "hint": "recurrences tetranacci sequence t(n) = t(n−1) + t(n−2) + t(n−3) + t(n−4)",
+   "match": "^Tetranacci\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000078; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-tetranacci-name-from-terms",
+    "statement": "Recognise Tetranacci from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-tetranacci-extend-by-the-rule",
+    "statement": "Extend Tetranacci by one term from T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-tetranacci-rule",
+    "conceptId": "oeis-tetranacci",
+    "statement": "Start with 0, 0, 0, 1. Sum the last four terms. Written as a rule: T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4). The sequence begins 1, 1, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Tetranacci begins 1, 1, 2. Find the term at position 6.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start with 0, 0, 0, 1. Sum the last four terms. Check it against the start: 1, 1, 2 is what T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4) produces from position 3."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 6. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A flight of five stairs has fifteen routes using strides of 1, 2, 3 or 4. Group them by last stride to get 8 + 4 + 2 + 1."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 4. Fibonacci allows two stride lengths and Tribonacci three. Each extra length adds one more term to the recurrence and one more group to the split."
+      }
+     ],
+     "answer": "4"
+    }
+   },
+   {
+    "id": "oeis-tetranacci-connection",
+    "conceptId": "oeis-tetranacci",
+    "statement": "Fibonacci allows two stride lengths and Tribonacci three. Each extra length adds one more term to the recurrence and one more group to the split. That is what ties Tetranacci to Tribonacci (A000073), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Tetranacci and Tribonacci share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 2 and 1, 1, 2, 4, 7. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Tetranacci is T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4). Tribonacci begins 1, 1, 2, 4, 7."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Fibonacci allows two stride lengths and Tribonacci three. Each extra length adds one more term to the recurrence and one more group to the split."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Tetranacci and Tribonacci agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4) rather than on the terms matching."
+      }
+     ],
+     "answer": "Tetranacci relates to Tribonacci (A000073) through T(n) = T(n−1) + T(n−2) + T(n−3) + T(n−4)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fibonacci-cubed",
+  "name": "Fibonacci cubed (A056570)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fibonacci-cubed",
+   "label": "Fibonacci cubed",
+   "hint": "powers fibonacci cubed sequence a(n) = f(n)³",
+   "match": "^Fibonacci cubed\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A056570; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fibonacci-cubed-name-from-terms",
+    "statement": "Recognise Fibonacci cubed from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fibonacci-cubed-extend-by-the-rule",
+    "statement": "Extend Fibonacci cubed by one term from a(n) = F(n)³, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fibonacci-cubed-rule",
+    "conceptId": "oeis-fibonacci-cubed",
+    "statement": "Cube each Fibonacci number. Written as a rule: a(n) = F(n)³. The sequence begins 1, 1, 8.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fibonacci cubed begins 1, 1, 8. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 8 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Cube each Fibonacci number. Check it against the start: 1, 1, 8 is what a(n) = F(n)³ produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "F(4) = 3 and 3³ = 27. The cube before it is 2³ = 8, so the stretch 1, 8, 27 appears here and in the cubes themselves."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 27. Cubing a sequence keeps its order but not its rule: these are cubes of a recurrence, not a recurrence of cubes. 8 and 27 are adjacent in both, and 64 is in only one of them."
+      }
+     ],
+     "answer": "27"
+    }
+   },
+   {
+    "id": "oeis-fibonacci-cubed-connection",
+    "conceptId": "oeis-fibonacci-cubed",
+    "statement": "Cubing a sequence keeps its order but not its rule: these are cubes of a recurrence, not a recurrence of cubes. 8 and 27 are adjacent in both, and 64 is in only one of them. That is what ties Fibonacci cubed to Cubes (A000578), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fibonacci cubed and Cubes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 8 and 1, 8, 27, 64, 125. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fibonacci cubed is a(n) = F(n)³. Cubes begins 1, 8, 27, 64, 125."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Cubing a sequence keeps its order but not its rule: these are cubes of a recurrence, not a recurrence of cubes. 8 and 27 are adjacent in both, and 64 is in only one of them."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fibonacci cubed and Cubes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = F(n)³ rather than on the terms matching."
+      }
+     ],
+     "answer": "Fibonacci cubed relates to Cubes (A000578) through a(n) = F(n)³."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fibonacci-squared",
+  "name": "Fibonacci squared (A007598)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fibonacci-squared",
+   "label": "Fibonacci squared",
+   "hint": "powers fibonacci squared sequence a(n) = f(n)²",
+   "match": "^Fibonacci squared\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A007598; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fibonacci-squared-name-from-terms",
+    "statement": "Recognise Fibonacci squared from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fibonacci-squared-extend-by-the-rule",
+    "statement": "Extend Fibonacci squared by one term from a(n) = F(n)², without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fibonacci-squared-rule",
+    "conceptId": "oeis-fibonacci-squared",
+    "statement": "Square each Fibonacci number. Written as a rule: a(n) = F(n)². The sequence begins 1, 1, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fibonacci squared begins 1, 1, 4. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Square each Fibonacci number. Check it against the start: 1, 1, 4 is what a(n) = F(n)² produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "F(5) = 5 and 5² = 25. Two identical Fibonacci squares tile a rectangle whose sides are the neighbouring terms, which is why 1, 1, 4, 9, 25 climbs like the squares but skips most of them."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 9. The squares of a recurrence are not the recurrence of the squares. F(n)² equals F(n−1)² + F(n−2)² only when a cross term happens to vanish; the identity that does hold is F(n−1)·F(n+1) − F(n)² = ±1."
+      }
+     ],
+     "answer": "9"
+    }
+   },
+   {
+    "id": "oeis-fibonacci-squared-connection",
+    "conceptId": "oeis-fibonacci-squared",
+    "statement": "The squares of a recurrence are not the recurrence of the squares. F(n)² equals F(n−1)² + F(n−2)² only when a cross term happens to vanish; the identity that does hold is F(n−1)·F(n+1) − F(n)² = ±1. That is what ties Fibonacci squared to Squares (A000290), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fibonacci squared and Squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 4 and 1, 4, 9, 16, 25. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fibonacci squared is a(n) = F(n)². Squares begins 1, 4, 9, 16, 25."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The squares of a recurrence are not the recurrence of the squares. F(n)² equals F(n−1)² + F(n−2)² only when a cross term happens to vanish; the identity that does hold is F(n−1)·F(n+1) − F(n)² = ±1."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fibonacci squared and Squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = F(n)² rather than on the terms matching."
+      }
+     ],
+     "answer": "Fibonacci squared relates to Squares (A000290) through a(n) = F(n)²."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-threes",
+  "name": "Threes (A008585)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-threes",
+   "label": "Threes",
+   "hint": "counting threes sequence a(n) = 3n",
+   "match": "^Threes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A008585; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-threes-name-from-terms",
+    "statement": "Recognise Threes from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-threes-extend-by-the-rule",
+    "statement": "Extend Threes by one term from a(n) = 3n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-threes-rule",
+    "conceptId": "oeis-threes",
+    "statement": "Start at 3 and add 3 at each step. Written as a rule: a(n) = 3n. The sequence begins 3, 6, 9.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Threes begins 3, 6, 9. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 3, 6, 9 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 3 and add 3 at each step. Check it against the start: 3, 6, 9 is what a(n) = 3n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Twelve objects make four groups of three with none left over. The next full group brings the total to fifteen."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 12. Add the decimal digits to test a number. 27 gives 2 + 7 = 9, a multiple of three, so 27 is one too."
+      }
+     ],
+     "answer": "12"
+    }
+   },
+   {
+    "id": "oeis-threes-connection",
+    "conceptId": "oeis-threes",
+    "statement": "Add the decimal digits to test a number. 27 gives 2 + 7 = 9, a multiple of three, so 27 is one too. That is what ties Threes to Threes plus one (A016777), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Threes and Threes plus one share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 3, 6, 9 and 1, 4, 7, 10, 13. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Threes is a(n) = 3n. Threes plus one begins 1, 4, 7, 10, 13."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Add the decimal digits to test a number. 27 gives 2 + 7 = 9, a multiple of three, so 27 is one too."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Threes and Threes plus one agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3n rather than on the terms matching."
+      }
+     ],
+     "answer": "Threes relates to Threes plus one (A016777) through a(n) = 3n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-threes-plus-one",
+  "name": "Threes plus one (A016777)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-threes-plus-one",
+   "label": "Threes plus one",
+   "hint": "counting threes plus one sequence a(n) = 3n + 1",
+   "match": "^Threes plus one\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A016777; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-threes-plus-one-name-from-terms",
+    "statement": "Recognise Threes plus one from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-threes-plus-one-extend-by-the-rule",
+    "statement": "Extend Threes plus one by one term from a(n) = 3n + 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-threes-plus-one-rule",
+    "conceptId": "oeis-threes-plus-one",
+    "statement": "Start at 1 and add 3 at each step. Written as a rule: a(n) = 3n + 1. The sequence begins 1, 4, 7.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Threes plus one begins 1, 4, 7. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 4, 7 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 1 and add 3 at each step. Check it against the start: 1, 4, 7 is what a(n) = 3n + 1 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "One square needs 4 matchsticks. Each extra square in the row shares a side, so it needs only 3 more: 4, 7, 10, 13."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 10. Every term leaves remainder 1 when divided by three. Multiplying two terms keeps that remainder: 4 × 7 = 28 = 3 × 9 + 1."
+      }
+     ],
+     "answer": "10"
+    }
+   },
+   {
+    "id": "oeis-threes-plus-one-connection",
+    "conceptId": "oeis-threes-plus-one",
+    "statement": "Every term leaves remainder 1 when divided by three. Multiplying two terms keeps that remainder: 4 × 7 = 28 = 3 × 9 + 1. That is what ties Threes plus one to Threes (A008585), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Threes plus one and Threes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 4, 7 and 3, 6, 9, 12, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Threes plus one is a(n) = 3n + 1. Threes begins 3, 6, 9, 12, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Every term leaves remainder 1 when divided by three. Multiplying two terms keeps that remainder: 4 × 7 = 28 = 3 × 9 + 1."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Threes plus one and Threes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3n + 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Threes plus one relates to Threes (A008585) through a(n) = 3n + 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-not-threes",
+  "name": "Not threes (A001651)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-not-threes",
+   "label": "Not threes",
+   "hint": "counting not threes sequence n = 3k + 1 or 3k + 2",
+   "match": "^Not threes\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001651; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-not-threes-name-from-terms",
+    "statement": "Recognise Not threes from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-not-threes-extend-by-the-rule",
+    "statement": "Extend Not threes by one term from n = 3k + 1 or 3k + 2, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-not-threes-rule",
+    "conceptId": "oeis-not-threes",
+    "statement": "Keep counting numbers that 3 does not divide. Written as a rule: n = 3k + 1 or 3k + 2. The sequence begins 1, 2, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Not threes begins 1, 2, 4. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Keep counting numbers that 3 does not divide. Check it against the start: 1, 2, 4 is what n = 3k + 1 or 3k + 2 produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Count 1, 2, skip 3, then 4, 5, skip 6. The gaps alternate between 1 and 2."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 5. Every prime except 3 appears here. So does every power of two, because none has 3 as a factor."
+      }
+     ],
+     "answer": "5"
+    }
+   },
+   {
+    "id": "oeis-not-threes-connection",
+    "conceptId": "oeis-not-threes",
+    "statement": "Every prime except 3 appears here. So does every power of two, because none has 3 as a factor. That is what ties Not threes to Threes (A008585), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Not threes and Threes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 4 and 3, 6, 9, 12, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Not threes is n = 3k + 1 or 3k + 2. Threes begins 3, 6, 9, 12, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Every prime except 3 appears here. So does every power of two, because none has 3 as a factor."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Not threes and Threes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on n = 3k + 1 or 3k + 2 rather than on the terms matching."
+      }
+     ],
+     "answer": "Not threes relates to Threes (A008585) through n = 3k + 1 or 3k + 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-quarter-squares",
+  "name": "Quarter-squares (A002620)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-quarter-squares",
+   "label": "Quarter-squares",
+   "hint": "geometry quarter-squares sequence a(n) = floor(n² / 4)",
+   "match": "^Quarter-squares\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A002620; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-quarter-squares-name-from-terms",
+    "statement": "Recognise Quarter-squares from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-quarter-squares-extend-by-the-rule",
+    "statement": "Extend Quarter-squares by one term from a(n) = floor(n² / 4), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-quarter-squares-rule",
+    "conceptId": "oeis-quarter-squares",
+    "statement": "Find the largest whole-number rectangle inside a fixed half-perimeter. Its sides are equal or differ by one. Written as a rule: a(n) = floor(n² / 4). The sequence begins 1, 2, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Quarter-squares begins 1, 2, 4. Find the term at position 5.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Find the largest whole-number rectangle inside a fixed half-perimeter. Its sides are equal or differ by one. Check it against the start: 1, 2, 4 is what a(n) = floor(n² / 4) produces from position 2."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 5. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Two sides of a rectangle must add to 7. The choices 1 × 6, 2 × 5 and 3 × 4 have areas 6, 10 and 12, so 12 is the best."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 6. When n is even the best rectangle is a square. When n is odd it is an oblong, so squares and oblongs take turns."
+      }
+     ],
+     "answer": "6"
+    }
+   },
+   {
+    "id": "oeis-quarter-squares-connection",
+    "conceptId": "oeis-quarter-squares",
+    "statement": "When n is even the best rectangle is a square. When n is odd it is an oblong, so squares and oblongs take turns. That is what ties Quarter-squares to Oblong (A002378), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Quarter-squares and Oblong share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 4 and 2, 6, 12, 20, 30. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Quarter-squares is a(n) = floor(n² / 4). Oblong begins 2, 6, 12, 20, 30."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "When n is even the best rectangle is a square. When n is odd it is an oblong, so squares and oblongs take turns."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Quarter-squares and Oblong agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = floor(n² / 4) rather than on the terms matching."
+      }
+     ],
+     "answer": "Quarter-squares relates to Oblong (A002378) through a(n) = floor(n² / 4)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-centered-triangles",
+  "name": "Centered triangles (A005448)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-centered-triangles",
+   "label": "Centered triangles",
+   "hint": "geometry centered triangles sequence a(n) = 3n(n − 1) / 2 + 1",
+   "match": "^Centered triangles\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A005448; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-centered-triangles-name-from-terms",
+    "statement": "Recognise Centered triangles from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-centered-triangles-extend-by-the-rule",
+    "statement": "Extend Centered triangles by one term from a(n) = 3n(n − 1) / 2 + 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-centered-triangles-rule",
+    "conceptId": "oeis-centered-triangles",
+    "statement": "Start with one dot. Surround it with triangles of 3, 6, 9, … dots. Written as a rule: a(n) = 3n(n − 1) / 2 + 1. The sequence begins 1, 4, 10.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Centered triangles begins 1, 4, 10. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 4, 10 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start with one dot. Surround it with triangles of 3, 6, 9, … dots. Check it against the start: 1, 4, 10 is what a(n) = 3n(n − 1) / 2 + 1 produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Start with 1 dot and add a triangle of 3 to reach 4. The next triangle has 6 dots, making 10."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 19. Hex rings grow by multiples of six. Centered triangles grow by multiples of three, half as fast."
+      }
+     ],
+     "answer": "19"
+    }
+   },
+   {
+    "id": "oeis-centered-triangles-connection",
+    "conceptId": "oeis-centered-triangles",
+    "statement": "Hex rings grow by multiples of six. Centered triangles grow by multiples of three, half as fast. That is what ties Centered triangles to Hex rings (A003215), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Centered triangles and Hex rings share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 4, 10 and 1, 7, 19, 37, 61. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Centered triangles is a(n) = 3n(n − 1) / 2 + 1. Hex rings begins 1, 7, 19, 37, 61."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Hex rings grow by multiples of six. Centered triangles grow by multiples of three, half as fast."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Centered triangles and Hex rings agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3n(n − 1) / 2 + 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Centered triangles relates to Hex rings (A003215) through a(n) = 3n(n − 1) / 2 + 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-spiral-sides",
+  "name": "Spiral sides (A008619)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-spiral-sides",
+   "label": "Spiral sides",
+   "hint": "geometry spiral sides sequence a(n) = floor(n / 2) + 1",
+   "match": "^Spiral sides\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A008619; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-spiral-sides-name-from-terms",
+    "statement": "Recognise Spiral sides from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-spiral-sides-extend-by-the-rule",
+    "statement": "Extend Spiral sides by one term from a(n) = floor(n / 2) + 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-spiral-sides-rule",
+    "conceptId": "oeis-spiral-sides",
+    "statement": "Walk a square spiral outward. Use each side length twice, then make it 1 longer. Written as a rule: a(n) = floor(n / 2) + 1. The sequence begins 1, 1, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Spiral sides begins 1, 1, 2. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Walk a square spiral outward. Use each side length twice, then make it 1 longer. Check it against the start: 1, 1, 2 is what a(n) = floor(n / 2) + 1 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Walk 1 right, 1 up, 2 left, 2 down, 3 right, 3 up. You trace a square spiral without crossing your path."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 2. Total the first four sides to get 1 + 1 + 2 + 2 = 6. Running totals like this one are the quarter-squares."
+      }
+     ],
+     "answer": "2"
+    }
+   },
+   {
+    "id": "oeis-spiral-sides-connection",
+    "conceptId": "oeis-spiral-sides",
+    "statement": "Total the first four sides to get 1 + 1 + 2 + 2 = 6. Running totals like this one are the quarter-squares. That is what ties Spiral sides to Quarter-squares (A002620), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Spiral sides and Quarter-squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 2 and 1, 2, 4, 6, 9. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Spiral sides is a(n) = floor(n / 2) + 1. Quarter-squares begins 1, 2, 4, 6, 9."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Total the first four sides to get 1 + 1 + 2 + 2 = 6. Running totals like this one are the quarter-squares."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Spiral sides and Quarter-squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = floor(n / 2) + 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Spiral sides relates to Quarter-squares (A002620) through a(n) = floor(n / 2) + 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-squarefree",
+  "name": "Squarefree (A005117)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-squarefree",
+   "label": "Squarefree",
+   "hint": "factors squarefree sequence no k² > 1 divides n",
+   "match": "^Squarefree\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A005117; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-squarefree-name-from-terms",
+    "statement": "Recognise Squarefree from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-squarefree-extend-by-the-rule",
+    "statement": "Extend Squarefree by one term from No k² > 1 divides n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-squarefree-rule",
+    "conceptId": "oeis-squarefree",
+    "statement": "Keep numbers that no square above 1 divides. Written as a rule: No k² > 1 divides n. The sequence begins 1, 2, 3.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Squarefree begins 1, 2, 3. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 3 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Keep numbers that no square above 1 divides. Check it against the start: 1, 2, 3 is what No k² > 1 divides n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Ten qualifies as 2 × 5. Twelve fails because it contains 2 × 2."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 5. A squarefree number uses each of its primes just once. Choosing which primes to use fixes the number."
+      }
+     ],
+     "answer": "5"
+    }
+   },
+   {
+    "id": "oeis-squarefree-connection",
+    "conceptId": "oeis-squarefree",
+    "statement": "A squarefree number uses each of its primes just once. Choosing which primes to use fixes the number. That is what ties Squarefree to 5-smooth (A051037), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Squarefree and 5-smooth share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 3 and 1, 2, 3, 4, 5. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Squarefree is No k² > 1 divides n. 5-smooth begins 1, 2, 3, 4, 5."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "A squarefree number uses each of its primes just once. Choosing which primes to use fixes the number."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Squarefree and 5-smooth agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on No k² > 1 divides n rather than on the terms matching."
+      }
+     ],
+     "answer": "Squarefree relates to 5-smooth (A051037) through No k² > 1 divides n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-divisor-counts",
+  "name": "Divisor counts (A000005)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-divisor-counts",
+   "label": "Divisor counts",
+   "hint": "factors divisor counts sequence d(n) = number of divisors of n",
+   "match": "^Divisor counts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000005; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-divisor-counts-name-from-terms",
+    "statement": "Recognise Divisor counts from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-divisor-counts-extend-by-the-rule",
+    "statement": "Extend Divisor counts by one term from d(n) = number of divisors of n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-divisor-counts-rule",
+    "conceptId": "oeis-divisor-counts",
+    "statement": "Count the divisors of each successive integer, including 1 and the number itself. Written as a rule: d(n) = number of divisors of n. The sequence begins 1, 2, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Divisor counts begins 1, 2, 2. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the divisors of each successive integer, including 1 and the number itself. Check it against the start: 1, 2, 2 is what d(n) = number of divisors of n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Six has the divisors 1, 2, 3 and 6, so its count is 4. Seven has only 1 and 7, so its count is 2."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 3. Pair each divisor d with n ÷ d. Only a square has a divisor paired with itself, so only squares have an odd count."
+      }
+     ],
+     "answer": "3"
+    }
+   },
+   {
+    "id": "oeis-divisor-counts-connection",
+    "conceptId": "oeis-divisor-counts",
+    "statement": "Pair each divisor d with n ÷ d. Only a square has a divisor paired with itself, so only squares have an odd count. That is what ties Divisor counts to Squares (A000290), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Divisor counts and Squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 2 and 1, 4, 9, 16, 25. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Divisor counts is d(n) = number of divisors of n. Squares begins 1, 4, 9, 16, 25."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Pair each divisor d with n ÷ d. Only a square has a divisor paired with itself, so only squares have an odd count."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Divisor counts and Squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on d(n) = number of divisors of n rather than on the terms matching."
+      }
+     ],
+     "answer": "Divisor counts relates to Squares (A000290) through d(n) = number of divisors of n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-prime-gaps",
+  "name": "Prime gaps (A001223)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-prime-gaps",
+   "label": "Prime gaps",
+   "hint": "factors prime gaps sequence g(n) = p(n+1) − p(n)",
+   "match": "^Prime gaps\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001223; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-prime-gaps-name-from-terms",
+    "statement": "Recognise Prime gaps from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-prime-gaps-extend-by-the-rule",
+    "statement": "Extend Prime gaps by one term from g(n) = p(n+1) − p(n), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-prime-gaps-rule",
+    "conceptId": "oeis-prime-gaps",
+    "statement": "Subtract each prime from the next prime. Written as a rule: g(n) = p(n+1) − p(n). The sequence begins 1, 2, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Prime gaps begins 1, 2, 2. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Subtract each prime from the next prime. Check it against the start: 1, 2, 2 is what g(n) = p(n+1) − p(n) produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "The primes 7 and 11 are 4 apart. The next pair, 11 and 13, is only 2 apart."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 4. A gap of 2 marks twin primes. Nobody has proved that such gaps go on forever, although most mathematicians expect it."
+      }
+     ],
+     "answer": "4"
+    }
+   },
+   {
+    "id": "oeis-prime-gaps-connection",
+    "conceptId": "oeis-prime-gaps",
+    "statement": "A gap of 2 marks twin primes. Nobody has proved that such gaps go on forever, although most mathematicians expect it. That is what ties Prime gaps to Twin prime starts (A001359), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Prime gaps and Twin prime starts share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 2 and 3, 5, 11, 17, 29. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Prime gaps is g(n) = p(n+1) − p(n). Twin prime starts begins 3, 5, 11, 17, 29."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "A gap of 2 marks twin primes. Nobody has proved that such gaps go on forever, although most mathematicians expect it."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Prime gaps and Twin prime starts agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on g(n) = p(n+1) − p(n) rather than on the terms matching."
+      }
+     ],
+     "answer": "Prime gaps relates to Twin prime starts (A001359) through g(n) = p(n+1) − p(n)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-leonardo",
+  "name": "Leonardo (A001595)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-leonardo",
+   "label": "Leonardo",
+   "hint": "recurrences leonardo sequence l(n) = l(n−1) + l(n−2) + 1",
+   "match": "^Leonardo\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001595; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-leonardo-name-from-terms",
+    "statement": "Recognise Leonardo from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-leonardo-extend-by-the-rule",
+    "statement": "Extend Leonardo by one term from L(n) = L(n−1) + L(n−2) + 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-leonardo-rule",
+    "conceptId": "oeis-leonardo",
+    "statement": "Start with 1 and 1. Add the last two terms, then add 1. Written as a rule: L(n) = L(n−1) + L(n−2) + 1. The sequence begins 1, 1, 3.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Leonardo begins 1, 1, 3. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 3 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start with 1 and 1. Add the last two terms, then add 1. Check it against the start: 1, 1, 3 is what L(n) = L(n−1) + L(n−2) + 1 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "From 3 and 5, add 3 + 5 + 1 to get 9. Then 5 + 9 + 1 gives 15."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 5. Add one to every term and you get 2, 2, 4, 6, 10, 16. Those are twice the Fibonacci numbers."
+      }
+     ],
+     "answer": "5"
+    }
+   },
+   {
+    "id": "oeis-leonardo-connection",
+    "conceptId": "oeis-leonardo",
+    "statement": "Add one to every term and you get 2, 2, 4, 6, 10, 16. Those are twice the Fibonacci numbers. That is what ties Leonardo to Fibonacci (A000045), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Leonardo and Fibonacci share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 3 and 1, 1, 2, 3, 5. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Leonardo is L(n) = L(n−1) + L(n−2) + 1. Fibonacci begins 1, 1, 2, 3, 5."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Add one to every term and you get 2, 2, 4, 6, 10, 16. Those are twice the Fibonacci numbers."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Leonardo and Fibonacci agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on L(n) = L(n−1) + L(n−2) + 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Leonardo relates to Fibonacci (A000045) through L(n) = L(n−1) + L(n−2) + 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-perrin",
+  "name": "Perrin (A001608)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-perrin",
+   "label": "Perrin",
+   "hint": "recurrences perrin sequence p(n) = p(n−2) + p(n−3)",
+   "match": "^Perrin\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A001608; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-perrin-name-from-terms",
+    "statement": "Recognise Perrin from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-perrin-extend-by-the-rule",
+    "statement": "Extend Perrin by one term from P(n) = P(n−2) + P(n−3), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-perrin-rule",
+    "conceptId": "oeis-perrin",
+    "statement": "Start with 3, 0, 2. Skip the newest term and add the two before it. Written as a rule: P(n) = P(n−2) + P(n−3). The sequence begins 2, 3, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Perrin begins 2, 3, 2. Find the term at position 5.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 3, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start with 3, 0, 2. Skip the newest term and add the two before it. Check it against the start: 2, 3, 2 is what P(n) = P(n−2) + P(n−3) produces from position 2."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 5. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "In the block 5, 5, 7, skip 7 and add 5 + 5 to get 10. Then skip 10 and add 5 + 7 to get 12."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 5. With seeds 3, 0, 2 the start is 3, 0, 2, 3, 2, 5. The playable stretch starts at index 2, after the zero."
+      }
+     ],
+     "answer": "5"
+    }
+   },
+   {
+    "id": "oeis-perrin-connection",
+    "conceptId": "oeis-perrin",
+    "statement": "With seeds 3, 0, 2 the start is 3, 0, 2, 3, 2, 5. The playable stretch starts at index 2, after the zero. That is what ties Perrin to Primes (A000040), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Perrin and Primes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 3, 2 and 2, 3, 5, 7, 11. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Perrin is P(n) = P(n−2) + P(n−3). Primes begins 2, 3, 5, 7, 11."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "With seeds 3, 0, 2 the start is 3, 0, 2, 3, 2, 5. The playable stretch starts at index 2, after the zero."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Perrin and Primes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on P(n) = P(n−2) + P(n−3) rather than on the terms matching."
+      }
+     ],
+     "answer": "Perrin relates to Primes (A000040) through P(n) = P(n−2) + P(n−3)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-narayana-s-cows",
+  "name": "Narayana’s cows (A000930)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-narayana-s-cows",
+   "label": "Narayana’s cows",
+   "hint": "recurrences narayana’s cows sequence n(n) = n(n−1) + n(n−3)",
+   "match": "^Narayana’s cows\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000930; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-narayana-s-cows-name-from-terms",
+    "statement": "Recognise Narayana’s cows from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-narayana-s-cows-extend-by-the-rule",
+    "statement": "Extend Narayana’s cows by one term from N(n) = N(n−1) + N(n−3), without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-narayana-s-cows-rule",
+    "conceptId": "oeis-narayana-s-cows",
+    "statement": "Start with 1, 1, 1. Add the last term to the one three places back. Written as a rule: N(n) = N(n−1) + N(n−3). The sequence begins 1, 1, 1.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Narayana’s cows begins 1, 1, 1. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 1 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start with 1, 1, 1. Add the last term to the one three places back. Check it against the start: 1, 1, 1 is what N(n) = N(n−1) + N(n−3) produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A cow has one calf a year from its fourth year on. With herds of 4, 6 and 9, the next year adds 4 calves to reach 13."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 2. The cows that calve this year are those alive three years ago. That is why the rule reaches three places back."
+      }
+     ],
+     "answer": "2"
+    }
+   },
+   {
+    "id": "oeis-narayana-s-cows-connection",
+    "conceptId": "oeis-narayana-s-cows",
+    "statement": "The cows that calve this year are those alive three years ago. That is why the rule reaches three places back. That is what ties Narayana’s cows to Fibonacci (A000045), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Narayana’s cows and Fibonacci share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 1 and 1, 1, 2, 3, 5. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Narayana’s cows is N(n) = N(n−1) + N(n−3). Fibonacci begins 1, 1, 2, 3, 5."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The cows that calve this year are those alive three years ago. That is why the rule reaches three places back."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Narayana’s cows and Fibonacci agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on N(n) = N(n−1) + N(n−3) rather than on the terms matching."
+      }
+     ],
+     "answer": "Narayana’s cows relates to Fibonacci (A000045) through N(n) = N(n−1) + N(n−3)."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-powers-plus-one",
+  "name": "Powers plus one (A000051)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-powers-plus-one",
+   "label": "Powers plus one",
+   "hint": "powers powers plus one sequence a(n) = 2ⁿ + 1",
+   "match": "^Powers plus one\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000051; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-powers-plus-one-name-from-terms",
+    "statement": "Recognise Powers plus one from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-powers-plus-one-extend-by-the-rule",
+    "statement": "Extend Powers plus one by one term from a(n) = 2ⁿ + 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-powers-plus-one-rule",
+    "conceptId": "oeis-powers-plus-one",
+    "statement": "Add one to each power of two. Written as a rule: a(n) = 2ⁿ + 1. The sequence begins 2, 3, 5.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Powers plus one begins 2, 3, 5. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 3, 5 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Add one to each power of two. Check it against the start: 2, 3, 5 is what a(n) = 2ⁿ + 1 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A ruler with 8 equal spaces needs 9 marks, counting both ends. Halve every space and the 16 spaces need 17 marks."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 9. The terms 3, 5, 17 and 257 are Fermat primes. A prime of this form above 2 needs an exponent that is a power of two."
+      }
+     ],
+     "answer": "9"
+    }
+   },
+   {
+    "id": "oeis-powers-plus-one-connection",
+    "conceptId": "oeis-powers-plus-one",
+    "statement": "The terms 3, 5, 17 and 257 are Fermat primes. A prime of this form above 2 needs an exponent that is a power of two. That is what ties Powers plus one to Powers of 2 (A000079), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Powers plus one and Powers of 2 share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 3, 5 and 1, 2, 4, 8, 16. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Powers plus one is a(n) = 2ⁿ + 1. Powers of 2 begins 1, 2, 4, 8, 16."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The terms 3, 5, 17 and 257 are Fermat primes. A prime of this form above 2 needs an exponent that is a power of two."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Powers plus one and Powers of 2 agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 2ⁿ + 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Powers plus one relates to Powers of 2 (A000079) through a(n) = 2ⁿ + 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fibonacci-less-one",
+  "name": "Fibonacci less one (A000071)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fibonacci-less-one",
+   "label": "Fibonacci less one",
+   "hint": "recurrences fibonacci less one sequence a(n) = f(n) − 1",
+   "match": "^Fibonacci less one\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000071; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fibonacci-less-one-name-from-terms",
+    "statement": "Recognise Fibonacci less one from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fibonacci-less-one-extend-by-the-rule",
+    "statement": "Extend Fibonacci less one by one term from a(n) = F(n) − 1, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fibonacci-less-one-rule",
+    "conceptId": "oeis-fibonacci-less-one",
+    "statement": "Subtract one from each Fibonacci number. Written as a rule: a(n) = F(n) − 1. The sequence begins 1, 2, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fibonacci less one begins 1, 2, 4. Find the term at position 6.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 2, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Subtract one from each Fibonacci number. Check it against the start: 1, 2, 4 is what a(n) = F(n) − 1 produces from position 3."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 6. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "The Fibonacci numbers 1, 1, 2 and 3 total 7. The later Fibonacci number 8 is one more than that."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 7. Each term also adds the previous two and then one more, just as the Leonardo numbers do."
+      }
+     ],
+     "answer": "7"
+    }
+   },
+   {
+    "id": "oeis-fibonacci-less-one-connection",
+    "conceptId": "oeis-fibonacci-less-one",
+    "statement": "Each term also adds the previous two and then one more, just as the Leonardo numbers do. That is what ties Fibonacci less one to Leonardo (A001595), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fibonacci less one and Leonardo share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 2, 4 and 1, 1, 3, 5, 9. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fibonacci less one is a(n) = F(n) − 1. Leonardo begins 1, 1, 3, 5, 9."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Each term also adds the previous two and then one more, just as the Leonardo numbers do."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fibonacci less one and Leonardo agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = F(n) − 1 rather than on the terms matching."
+      }
+     ],
+     "answer": "Fibonacci less one relates to Leonardo (A001595) through a(n) = F(n) − 1."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-threes-plus-two",
+  "name": "Threes plus two (A016789)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-threes-plus-two",
+   "label": "Threes plus two",
+   "hint": "counting threes plus two sequence a(n) = 3n + 2",
+   "match": "^Threes plus two\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A016789; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-threes-plus-two-name-from-terms",
+    "statement": "Recognise Threes plus two from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-threes-plus-two-extend-by-the-rule",
+    "statement": "Extend Threes plus two by one term from a(n) = 3n + 2, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-threes-plus-two-rule",
+    "conceptId": "oeis-threes-plus-two",
+    "statement": "Start at 2 and add 3 at each step. Written as a rule: a(n) = 3n + 2. The sequence begins 2, 5, 8.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Threes plus two begins 2, 5, 8. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 5, 8 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 2 and add 3 at each step. Check it against the start: 2, 5, 8 is what a(n) = 3n + 2 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Share 11 objects among groups of three. Three groups fill and 2 objects are left over."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 11. No square ever appears here. A square leaves remainder 0 or 1 when divided by three."
+      }
+     ],
+     "answer": "11"
+    }
+   },
+   {
+    "id": "oeis-threes-plus-two-connection",
+    "conceptId": "oeis-threes-plus-two",
+    "statement": "No square ever appears here. A square leaves remainder 0 or 1 when divided by three. That is what ties Threes plus two to Threes plus one (A016777), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Threes plus two and Threes plus one share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 5, 8 and 1, 4, 7, 10, 13. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Threes plus two is a(n) = 3n + 2. Threes plus one begins 1, 4, 7, 10, 13."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "No square ever appears here. A square leaves remainder 0 or 1 when divided by three."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Threes plus two and Threes plus one agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3n + 2 rather than on the terms matching."
+      }
+     ],
+     "answer": "Threes plus two relates to Threes plus one (A016777) through a(n) = 3n + 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fours",
+  "name": "Fours (A008586)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fours",
+   "label": "Fours",
+   "hint": "counting fours sequence a(n) = 4n",
+   "match": "^Fours\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A008586; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fours-name-from-terms",
+    "statement": "Recognise Fours from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fours-extend-by-the-rule",
+    "statement": "Extend Fours by one term from a(n) = 4n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fours-rule",
+    "conceptId": "oeis-fours",
+    "statement": "Start at 4 and add 4 at each step. Written as a rule: a(n) = 4n. The sequence begins 4, 8, 12.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fours begins 4, 8, 12. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 4, 8, 12 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 4 and add 4 at each step. Check it against the start: 4, 8, 12 is what a(n) = 4n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Five cars have 20 wheels. One more car brings the total to 24."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 16. Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too."
+      }
+     ],
+     "answer": "16"
+    }
+   },
+   {
+    "id": "oeis-fours-connection",
+    "conceptId": "oeis-fours",
+    "statement": "Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too. That is what ties Fours to Evens (A005843), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fours and Evens share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 4, 8, 12 and 2, 4, 6, 8, 10. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fours is a(n) = 4n. Evens begins 2, 4, 6, 8, 10."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fours and Evens agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 4n rather than on the terms matching."
+      }
+     ],
+     "answer": "Fours relates to Evens (A005843) through a(n) = 4n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-odd-parts",
+  "name": "Odd parts (A000265)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-odd-parts",
+   "label": "Odd parts",
+   "hint": "factors odd parts sequence n = 2ᵏ × a(n), with a(n) odd",
+   "match": "^Odd parts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000265; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-odd-parts-name-from-terms",
+    "statement": "Recognise Odd parts from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-odd-parts-extend-by-the-rule",
+    "statement": "Extend Odd parts by one term from n = 2ᵏ × a(n), with a(n) odd, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-odd-parts-rule",
+    "conceptId": "oeis-odd-parts",
+    "statement": "Halve each counting number until the result is odd. Written as a rule: n = 2ᵏ × a(n), with a(n) odd. The sequence begins 1, 1, 3.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Odd parts begins 1, 1, 3. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 3 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Halve each counting number until the result is odd. Check it against the start: 1, 1, 3 is what n = 2ᵏ × a(n), with a(n) odd produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Twelve halves to 6 and then 3, so its odd part is 3. Seven is already odd and stays 7."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 1. Every counting number is a power of two times its odd part, in exactly one way."
+      }
+     ],
+     "answer": "1"
+    }
+   },
+   {
+    "id": "oeis-odd-parts-connection",
+    "conceptId": "oeis-odd-parts",
+    "statement": "Every counting number is a power of two times its odd part, in exactly one way. That is what ties Odd parts to Odds (A005408), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Odd parts and Odds share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 3 and 1, 3, 5, 7, 9. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Odd parts is n = 2ᵏ × a(n), with a(n) odd. Odds begins 1, 3, 5, 7, 9."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Every counting number is a power of two times its odd part, in exactly one way."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Odd parts and Odds agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on n = 2ᵏ × a(n), with a(n) odd rather than on the terms matching."
+      }
+     ],
+     "answer": "Odd parts relates to Odds (A005408) through n = 2ᵏ × a(n), with a(n) odd."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-polygon-diagonals",
+  "name": "Polygon diagonals (A000096)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-polygon-diagonals",
+   "label": "Polygon diagonals",
+   "hint": "geometry polygon diagonals sequence a(n) = n(n + 3) / 2",
+   "match": "^Polygon diagonals\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000096; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-polygon-diagonals-name-from-terms",
+    "statement": "Recognise Polygon diagonals from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-polygon-diagonals-extend-by-the-rule",
+    "statement": "Extend Polygon diagonals by one term from a(n) = n(n + 3) / 2, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-polygon-diagonals-rule",
+    "conceptId": "oeis-polygon-diagonals",
+    "statement": "Count the diagonals of a square, a pentagon, a hexagon and so on. Written as a rule: a(n) = n(n + 3) / 2. The sequence begins 2, 5, 9.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Polygon diagonals begins 2, 5, 9. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 5, 9 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the diagonals of a square, a pentagon, a hexagon and so on. Check it against the start: 2, 5, 9 is what a(n) = n(n + 3) / 2 produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A square has 2 diagonals and a pentagon has 5. A hexagon has 6 corners with 3 diagonals each. Halving 18 gives 9."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 14. Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends."
+      }
+     ],
+     "answer": "14"
+    }
+   },
+   {
+    "id": "oeis-polygon-diagonals-connection",
+    "conceptId": "oeis-polygon-diagonals",
+    "statement": "Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends. That is what ties Polygon diagonals to Triangular (A000217), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Polygon diagonals and Triangular share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 5, 9 and 1, 3, 6, 10, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Polygon diagonals is a(n) = n(n + 3) / 2. Triangular begins 1, 3, 6, 10, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Polygon diagonals and Triangular agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = n(n + 3) / 2 rather than on the terms matching."
+      }
+     ],
+     "answer": "Polygon diagonals relates to Triangular (A000217) through a(n) = n(n + 3) / 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-snug-borders",
+  "name": "Snug borders (A027434)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-snug-borders",
+   "label": "Snug borders",
+   "hint": "geometry snug borders sequence a(n) = ⌈2√n⌉",
+   "match": "^Snug borders\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A027434; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-snug-borders-name-from-terms",
+    "statement": "Recognise Snug borders from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-snug-borders-extend-by-the-rule",
+    "statement": "Extend Snug borders by one term from a(n) = ⌈2√n⌉, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-snug-borders-rule",
+    "conceptId": "oeis-snug-borders",
+    "statement": "Pack unit squares into a shape with the shortest border. Record half of that border. Written as a rule: a(n) = ⌈2√n⌉. The sequence begins 2, 3, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Snug borders begins 2, 3, 4. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 3, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Pack unit squares into a shape with the shortest border. Record half of that border. Check it against the start: 2, 3, 4 is what a(n) = ⌈2√n⌉ produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Six squares fit in a 2 × 3 block. Its border is 10, so half the border is 5. A row of six would need 14."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 4. The best shape stays as close to a square as it can."
+      }
+     ],
+     "answer": "4"
+    }
+   },
+   {
+    "id": "oeis-snug-borders-connection",
+    "conceptId": "oeis-snug-borders",
+    "statement": "The best shape stays as close to a square as it can. That is what ties Snug borders to Squares (A000290), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Snug borders and Squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 3, 4 and 1, 4, 9, 16, 25. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Snug borders is a(n) = ⌈2√n⌉. Squares begins 1, 4, 9, 16, 25."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The best shape stays as close to a square as it can."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Snug borders and Squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = ⌈2√n⌉ rather than on the terms matching."
+      }
+     ],
+     "answer": "Snug borders relates to Squares (A000290) through a(n) = ⌈2√n⌉."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-triangle-counts",
+  "name": "Triangle counts (A005044)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-triangle-counts",
+   "label": "Triangle counts",
+   "hint": "geometry triangle counts sequence sides a ≤ b ≤ c with a + b > c",
+   "match": "^Triangle counts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A005044; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-triangle-counts-name-from-terms",
+    "statement": "Recognise Triangle counts from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-triangle-counts-extend-by-the-rule",
+    "statement": "Extend Triangle counts by one term from Sides a ≤ b ≤ c with a + b > c, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-triangle-counts-rule",
+    "conceptId": "oeis-triangle-counts",
+    "statement": "Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5. Written as a rule: Sides a ≤ b ≤ c with a + b > c. The sequence begins 1, 1, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Triangle counts begins 1, 1, 2. Find the term at position 8.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5. Check it against the start: 1, 1, 2 is what Sides a ≤ b ≤ c with a + b > c produces from position 5."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 8. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Perimeter 9 allows 1-4-4, 2-3-4 and 3-3-3, so the count is 3. Perimeter 10 allows only 2-4-4 and 3-3-4."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 1. The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles."
+      }
+     ],
+     "answer": "1"
+    }
+   },
+   {
+    "id": "oeis-triangle-counts-connection",
+    "conceptId": "oeis-triangle-counts",
+    "statement": "The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles. That is what ties Triangle counts to Threes (A008585), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Triangle counts and Threes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 2 and 3, 6, 9, 12, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Triangle counts is Sides a ≤ b ≤ c with a + b > c. Threes begins 3, 6, 9, 12, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Triangle counts and Threes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on Sides a ≤ b ≤ c with a + b > c rather than on the terms matching."
+      }
+     ],
+     "answer": "Triangle counts relates to Threes (A008585) through Sides a ≤ b ≤ c with a + b > c."
     }
    }
   ]

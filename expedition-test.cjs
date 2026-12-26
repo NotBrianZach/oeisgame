@@ -40,7 +40,11 @@ newGame(false,'',0,7);s=state
 for(let i=1;i<=6;i++){
  s.life=0;win();reward(1)
  if(i%2===0){
-  let id=s.event;assert.equal(id,i/2-1)
+  // The floor decides which SLOT of the drawn trio, not which trial. Trials used
+  // to be hard-mapped as floor/2-1; now the run draws three distinct ones and
+  // the floor indexes that draw, so what is asserted is the slot.
+  let id=s.event;assert.equal(id,s.trials[i/2-1])
+  assert.equal(new Set(s.trials).size,3,'a run should draw three distinct trials')
   roadside(currentTrial()[3])
   assert(has(lessonsOfRoad[id][5]))
   let old=JSON.stringify(s);roadside(-1);assert.equal(JSON.stringify(s),old)

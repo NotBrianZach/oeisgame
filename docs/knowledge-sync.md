@@ -101,7 +101,7 @@ export async function syncPractice(bookId: number): Promise<number> {
 }
 ```
 
-Seeding the 40 nodes needs a `books` row, because `knowledge_nodes.book_id` is
+Seeding the 63 nodes needs a `books` row, because `knowledge_nodes.book_id` is
 not nullable. One synthetic row per user, `label: 'A000045'`, `description:
 seqs[i][5]` (the rule text), `page_refs: []`.
 
@@ -153,7 +153,7 @@ The crediting path below is still unimplemented and the reasons have narrowed to
    scheduler is assistance-aware, which is precisely what the per-attempt outbox
    records; `knowledge_nodes`'s SM-2 is graph-blind and stores an assisted success
    identically to an independent one. That route has its own prerequisite: the
-   forty concepts in `docs/sequence-concepts.json` are `fidelity: 'guided'`, so
+   sixty-three concepts in `docs/sequence-concepts.json` are `fidelity: 'guided'`, so
    `tests/games-logic.mjs` forbids citing them and nothing can be practised
    against them. Promote those to `checked` first.
 

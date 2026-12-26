@@ -46,7 +46,7 @@ newGame(false,'',2,7)
 assert.notEqual(state.boss,boss)
 assert.deepEqual(state.journey.practice.slice().sort((a,b)=>a-b),[7,8,9,11])
 meta.wins=0
-for(let i=0;i<3;i++)for(let j=0;j<200;j++){
+for(let i=0;i<lessonsOfRoad.length;i++)for(let j=0;j<200;j++){
  let [title,q,answers,right,why,r]=puzzle(i)
  assert(title&&q&&why&&r)
  assert.equal(new Set(answers).size,3)

@@ -121,7 +121,11 @@ for the entry tier and was left in deliberately.
 These are simulated policies with limited choices. Human rates will differ; the
 value of the table is the *comparison between cells*, not the absolute numbers.
 
-### The one combination that does not work
+### The one combination that did not work
+
+> **Since changed.** With scholar pools and the Coprime strike block, the best
+> policy wins 104 of 180 (58%). It is still the lowest complexity on Master, and
+> the start menu now says that instead. The original finding follows.
 
 Elementary on Master clears on roughly one seed in fifteen even for the best
 policy. It is the narrowest catalogue against the harshest clock. It is reachable,

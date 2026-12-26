@@ -47,7 +47,7 @@ const seqs=[
  ['Primes','000040',through(80,prime),6,0,'Keep integers greater than 1 with exactly two positive divisors.'],
  ['Powers of 2','000079',first(30,n=>2**n),5,1,'Start at 1. Double at each step.'],
  ['Counting','000027',range(52,n=>n),3,0,'Start at 1 and add 1 at every step.'],
- ['Evens','005843',range(27,n=>2*n),0,5,'Take every second integer starting at 0.'],
+ ['Evens','005843',range(27,n=>2*n),0,5,'Start at 2 and add 2 at each step.'],
  ['Odds','005408',range(27,n=>2*n-1),2,3,'Start at 1 and add 2 at each step.'],
  ['Squares','000290',range(10,n=>n*n),2,6,'Multiply each integer by itself.'],
  ['Triangular','000217',range(12,triangle),4,4,'Keep a running total of the counting numbers.'],
@@ -68,9 +68,9 @@ const seqs=[
  ['Square pyramids','000330',range(9,n=>n*(n+1)*(2*n+1)/6),5,5,'Stack square layers with sides 1, 2, 3 and so on.'],
  ['Tetrahedral','000292',range(10,n=>n*(n+1)*(n+2)/6),4,5,'Stack triangular layers of increasing size.'],
  ['Recamán','005132',recaman,4,3,'From 0, take jumps of increasing length. Start with a jump of 1. Subtract if the result is positive and unused. Otherwise add.'],
- ['Padovan','000931',grow([1,0,0],61,(a,n)=>a[n-2]+a[n-3]).slice(5),3,2,'Skip the last term. Add the two terms just before it. The OEIS seeds are 1, 0, 0.'],
+ ['Padovan','000931',grow([1,0,0],61,(a,n)=>a[n-2]+a[n-3]).slice(5),3,2,'Ignore the term immediately before. Add the two terms before that.'],
  ['Happy numbers','007770',through(100,n=>happyPath(n).at(-1)===1),4,5,'Square the decimal digits and add them. Repeat. Keep starting numbers that reach 1.'],
- ['Abundant','005101',through(90,n=>proper(n).reduce((a,b)=>a+b,0)>n),7,6,'Keep numbers whose positive divisors smaller than the number add up to more than it.'],
+ ['Abundant','005101',through(90,n=>proper(n).reduce((a,b)=>a+b,0)>n),7,6,'Add up every divisor of a number except itself. Keep the number when the total exceeds it.'],
  ['Lucky numbers','000959',luckyList(),3,4,'Remove every second integer. The next survivor after 1 is 3, so remove every third survivor. Use 7 next, then 9, and continue.'],
  ['Semiprimes','001358',through(72,n=>factors(n).length===2),4,3,'Multiply exactly two primes. They can be equal.'],
  ['Composites','002808',through(60,n=>n>1&&!prime(n)),3,2,'Keep integers above 1 that split into two factors both greater than 1.'],
@@ -79,9 +79,9 @@ const seqs=[
  ['Evil numbers','001969',through(65,n=>weight(n)%2===0),2,4,'Keep numbers with an even count of ones in binary.'],
  ['Odious numbers','000069',through(65,n=>weight(n)%2===1),4,2,'Keep numbers with an odd count of ones in binary.'],
  ['5-smooth','051037',through(80,n=>factors(n).every(x=>x<=5)),2,2,'Allow only 2, 3 and 5 as prime factors. Include 1, which has no prime factors.'],
- ['Golomb','001462',golomb,3,4,'The number k appears exactly a(k) times. List the terms in increasing order, allowing repeats.'],
+ ['Golomb','001462',golomb,3,4,'Each term says how many times its own position number occurs in the list. The list never decreases.'],
  ['Binary weight','000120',range(64,weight),2,3,'Count the ones in the binary expansion of each successive integer.'],
- ['Motzkin','001006',grow([1,1],22,(a,n)=>a[n-1]+first(n-1,k=>a[k]*a[n-k-2]).reduce((u,v)=>u+v,0)),3,4,'Count paths of n steps that start and end at height zero, never go below it and can go up, down or flat.'],
+ ['Motzkin','001006',grow([1,1],22,(a,n)=>a[n-1]+first(n-1,k=>a[k]*a[n-k-2]).reduce((u,v)=>u+v,0)),3,4,'Each step rises, falls or stays level. Count the walks of n steps that begin and end at the same level and never drop below it.'],
  ['Lazy caterer','000124',first(13,n=>triangle(n)+1),4,2,'Count the most pieces possible after n straight cuts across a disk.'],
  // APPENDED, never inserted. A lesson code is a bit field over these indices and
  // every grade table is aligned to them, so inserting here would silently retarget
@@ -96,7 +96,30 @@ const seqs=[
  // window with anything else: {1,8}, {8,27} and the length-3 {1,8,27} all come from
  // here. Twelve terms is where the playable range ends — 144³ is already 2,985,984.
  ['Fibonacci cubed','056570',grow([1,1],12,(a,n)=>a[n-1]+a[n-2]).map(x=>x**3),3,5,'Cube each Fibonacci number.'],
- ['Fibonacci squared','007598',grow([1,1],16,(a,n)=>a[n-1]+a[n-2]).map(x=>x*x),2,6,'Square each Fibonacci number.']
+ ['Fibonacci squared','007598',grow([1,1],16,(a,n)=>a[n-1]+a[n-2]).map(x=>x*x),2,6,'Square each Fibonacci number.'],
+ // Added so that every scholar has something left to draft below College. Chosen
+ // for small terms a starting deck can reach, since Elementary has no Index.
+ ['Threes','008585',range(27,n=>3*n),2,4,'Start at 3 and add 3 at each step.'],
+ ['Threes plus one','016777',first(27,n=>3*n+1),4,2,'Start at 1 and add 3 at each step.'],
+ ['Not threes','001651',through(60,n=>n%3>0),3,2,'Keep counting numbers that 3 does not divide.'],
+ ['Quarter-squares','002620',range(16,n=>Math.floor((n+1)**2/4)),2,4,'Find the largest whole-number rectangle inside a fixed half-perimeter. Its sides are equal or differ by one.'],
+ ['Centered triangles','005448',range(12,n=>3*n*(n-1)/2+1),4,4,'Start with one dot. Surround it with triangles of 3, 6, 9, … dots.'],
+ ['Spiral sides','008619',first(40,n=>Math.floor(n/2)+1),2,3,'Walk a square spiral outward. Use each side length twice, then make it 1 longer.'],
+ ['Squarefree','005117',through(80,n=>{for(let k=2;k*k<=n;k++)if(n%(k*k)===0)return false;return true}),3,2,'Keep numbers that no square above 1 divides.'],
+ ['Divisor counts','000005',range(60,n=>proper(n).length+1),2,3,'Count the divisors of each successive integer, including 1 and the number itself.'],
+ ['Prime gaps','001223',through(200,prime).map((p,k,a)=>a[k+1]-p).slice(0,-1),4,2,'Subtract each prime from the next prime.'],
+ ['Leonardo','001595',grow([1,1],35,(a,n)=>a[n-1]+a[n-2]+1),4,2,'Start with 1 and 1. Add the last two terms, then add 1.'],
+ ['Perrin','001608',grow([3,0,2],50,(a,n)=>a[n-2]+a[n-3]).slice(2),3,3,'Start with 3, 0, 2. Skip the newest term and add the two before it.'],
+ ['Narayana’s cows','000930',grow([1,1,1],50,(a,n)=>a[n-1]+a[n-3]),3,3,'Start with 1, 1, 1. Add the last term to the one three places back.'],
+ ['Powers plus one','000051',first(30,n=>2**n+1),5,2,'Add one to each power of two.'],
+ ['Fibonacci less one','000071',grow([1,2],36,(a,n)=>a[n-1]+a[n-2]+1),3,3,'Subtract one from each Fibonacci number.'],
+ // Second Elementary batch: three more each for the two scholars who play there.
+ ['Threes plus two','016789',first(27,n=>3*n+2),4,2,'Start at 2 and add 3 at each step.'],
+ ['Fours','008586',range(27,n=>4*n),2,5,'Start at 4 and add 4 at each step.'],
+ ['Odd parts','000265',range(60,n=>{while(n%2===0)n/=2;return n}),3,2,'Halve each counting number until the result is odd.'],
+ ['Polygon diagonals','000096',range(12,n=>n*(n+3)/2),4,3,'Count the diagonals of a square, a pentagon, a hexagon and so on.'],
+ ['Snug borders','027434',range(60,n=>Math.ceil(2*Math.sqrt(n))),2,3,'Pack unit squares into a shape with the shortest border. Record half of that border.'],
+ ['Triangle counts','005044',Array.from({length:50},(_,k)=>k+5).map(n=>Math.round(n*n/12)-Math.floor(n/4)*Math.floor((n+2)/4)),3,3,'Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5.']
 ]
 // The one sequence the engine names rather than plays.
 //
@@ -234,7 +257,27 @@ const abilities=[
  // double-dips on the thing they are good at. The caps put them at the top of the
  // band instead of above it.
  ['Volume','Pierce armor and gain 2 block per term, up to 8.',n=>({pierce:1,block:Math.min(8,2*n)})],
- ['Area','Gain block equal to the number of terms, squared, up to 9.',n=>({block:Math.min(9,n*n)})]
+ ['Area','Gain block equal to the number of terms, squared, up to 9.',n=>({block:Math.min(9,n*n)})],
+ ['Third beat','Weaken by 1 and bank 1 block per card for next turn.',n=>({weak:1,bank:n})],
+ ['Carry one','Gain a Shift and add 2 damage to your next cast.',()=>({shift:1,echo:2})],
+ ['Leave a remainder','Apply 2 burn and draw 1.',()=>({burn:2,draw:1})],
+ ['Best fit','Gain 1 block per card. Your next cast gains 3 block.',n=>({block:n,guard:3})],
+ ['Three fronts','Reflect up to 4 blocked damage and bank 2 block.',()=>({reflect:4,bank:2})],
+ ['Turn the corner','Draw 1 and gain a Redraw.',()=>({draw:1,redraw:1})],
+ ['No repeats','Draw 1 and add 2 damage to your next cast.',()=>({draw:1,echo:2})],
+ ['Full accounting','Bank block equal to the largest value played (max 7).',(n,c)=>({bank:Math.min(7,Math.max(...c.map(x=>x.v)))})],
+ ['Mind the gap','Pierce armor and draw 1.',()=>({pierce:1,draw:1})],
+ ['Plus one','Next cast gains 1 damage per card in this one (max 5).',n=>({echo:Math.min(5,n)})],
+ ['Prime witness','Weaken by 2 and add 1 damage to your next cast.',()=>({weak:2,echo:1})],
+ ['Growing herd','Draw 1 and earn 2 gold.',()=>({draw:1,gold:2})],
+ ['End bits','Apply 2 burn and add 2 damage to your next cast.',()=>({burn:2,echo:2})],
+ ['Running tally','Bank 4 block and gain a Shift.',()=>({bank:4,shift:1})],
+ ['Two left over','Next cast gains 2 damage and 2 block.',()=>({echo:2,guard:2})],
+ ['Four square','Gain 4 block and weaken by 1.',()=>({block:4,weak:1})],
+ ['Halve again','Apply 2 burn and gain a Double.',()=>({burn:2,double:1})],
+ ['Cross-brace','Gain 1 block per card and draw 1.',n=>({block:n,draw:1})],
+ ['Tight fit','Bank 3 block and reflect up to 3 blocked damage.',()=>({bank:3,reflect:3})],
+ ['Three sides','Weaken by 1 and draw 1. With exactly three cards, draw 2 instead.',n=>({weak:1,draw:n===3?2:1})]
 ]
 function effects(cards,hits){
  let result={}
@@ -291,9 +334,40 @@ const foes=[
  ['Paper Crane',53,[9,15,11],'Match your sum’s parity to the number of ones in the turn’s binary digits. Other casts deal half damage.',37,'Mountain fold'],
  ['Cinder Fox',57,[10,12,12],'Three tails feed a Tribonacci blaze. Play all three suits together to reset it.',13,'Three tails'],
  ['Lady Meridian',137,[13,18,15,12],'Follow Recamán’s jumps. Match the target by value or sum to reclaim Index and keep your next turn intact.',24,'Stolen hour'],
- ['Jade Ouroboros',154,[11,15,12],'Its bite grows like Fibonacci. Cast the two preceding terms together to break the cycle.',0,'Twin fangs']
+ ['Jade Ouroboros',154,[11,15,12],'Its bite grows like Fibonacci. Cast the two preceding terms together to break the cycle.',0,'Twin fangs'],
+ // APPENDED, like every other index-keyed table here. `foeGrade`, `tactics` and
+ // `bossRoll` are all aligned to these positions and `state.route` stores them,
+ // so inserting would retarget a saved run's history.
+ //
+ // Each of the four answers to a counter SHAPE the roster did not have. Every
+ // existing boss is answered by including a particular value, totalling one, or
+ // playing a particular size or parity — all of them questions about one cast's
+ // contents. These ask something else.
+ ['The Sieve Warden',168,[12,16,13,11],'Its ward counts anything composite. A cast made only of primes passes through it.',30,'Sieve ward'],
+ ['The Hollow Theorem',174,[13,14,17],'It cannot be touched by a cast you have not transformed. Δ Transform any play to reach it.',17,'Hollow proof'],
+ // The secret two. Excluded from `bossPool`, so they are never drawn and never
+ // promised at the camp — they replace the final floor's occupant on the
+ // threshold, which is the whole effect. See `revealed`.
+ ['The Keeper',205,[14,18,13,16],'The tower itself. Its count rises and falls like a Motzkin path; answer with the term it has reached.',38,'Closing walk'],
+ ['The Nameless Ordinal',212,[15,13,19,14],'It knows every sequence you do. Cast one it has not yet named this battle.',15,'Unspoken name']
 ]
-const bosses=[5,10,11],isBoss=f=>bosses.includes(f)
+const bosses=[5,10,11,12,13,14,15],isBoss=f=>bosses.includes(f)
+// Secret bosses are bosses in every way that matters to the engine — health,
+// rage, the final-floor check — and are simply never DRAWN. Keeping them inside
+// `bosses` rather than parallel to it is what makes that true for free: every
+// `isBoss` reader already handles them, and only the pool has to know.
+const secrets=[14,15]
+const isSecret=f=>secrets.includes(f)
+// Atlas links in one run that summon the Nameless Ordinal. Set above the 9.4
+// that the strongest simulated policy averages, so it is a target rather than
+// a by-product. See `revealed`.
+const SECRET_LINKS=12
+// Boss health on the seven-floor journey, which does not use `foes[f][1]` — that
+// column is the five-stage figure and is far too low for a final floor. A boss
+// absent from this table falls back to its own column scaled like a floor-7
+// enemy, so adding a boss cannot silently produce a NaN health bar.
+const bossRoll={5:196,10:184,11:199,12:206,13:214,14:248,15:256}
+const bossHP=f=>bossRoll[f]??Math.round(foes[f][1]*1.3)
 function threat(s=state){
  let f=s.foe,t=s.turn,k=s.step||0,seq=seqs[foes[f][4]][2],at=i=>seq[wrap(i,seq.length)]
  let v=0,bonus=0,armor=0,heal=0,goal='',result='',detail='',open=true,trail=[]
@@ -331,10 +405,32 @@ function threat(s=state){
  case 11:
   v=at(k+3);bonus=Math.min(21,v);trail=[at(k+1),at(k+2),v];goal='Play '+trail[0]+' & '+trail[1];result='Stop +'+bonus
   detail='The next bite adds '+trail[0]+' + '+trail[1]+' = '+v+' attack (capped at 21). Include both addends in one cast to cancel that bonus, inflict 3 burn and reset the next bite to 3.';break
+ case 12:
+  // Armor rather than a target value: there is nothing to "play", only a
+  // standard to meet, so the goal names the standard.
+  armor=Math.min(18,6+3*k);goal='Cast only primes';result='Pierce the ward'
+  detail='The ward thickens by 3 each turn you feed it a composite, up to 18 armor. A cast in which EVERY value is prime ignores it entirely. 1 is not prime and will not pass.';break
+ case 13:
+  bonus=Math.min(14,2*k);goal='Transform the cast';result='Reach it'
+  detail='Untransformed casts deal half damage, and each one it shrugs off adds 2 attack up to 14. Any Δ Transform recipe counts — the theorem does not care which, only that the values were derived rather than played.';break
+ case 14:
+  // A Motzkin walk returns to zero, so the trail genuinely rises and falls.
+  v=at(t);trail=seq.slice(t,t+3);armor=angry()?10:4;bonus=angry()?6:0;goal='Play '+v;result='Answer the walk'
+  detail='The walk counts paths of '+t+' steps that start and end level: '+v+'. Play it to answer. Below half health the Keeper raises its walls to 10 armor and strikes 6 harder.';break
+ case 15:
+  // `named` is the set of primary spells it has already heard, so the demand
+  // changes every time it is met.
+  goal='Name a new spell';result='Unspoken'
+  detail='Every primary spell you cast is named and will not work twice. It has heard '+((s=>s.named?.length||0)(state))+' so far. A cast whose primary sequence is new deals full damage; a repeat deals half and heals it 6.';break
  }
  return {v,bonus,armor,heal,goal,result,detail,open,trail}
 }
-function counter(nums,cards){
+// `m` is optional because two callers ask hypothetically — `encounters.js`
+// previews whether a hand COULD counter, before any cast object exists. The two
+// bosses whose answer is a property of the cast rather than of its values
+// therefore read it defensively and report false when asked without one, which
+// is the honest answer to "could these numbers alone counter": no.
+function counter(nums,cards,m=null){
  let s=state,f=s.foe,q=threat(),sum=nums.reduce((a,b)=>a+b,0)
  if(!q.open||s.broken)return false
  switch(f){
@@ -344,14 +440,34 @@ function counter(nums,cards){
  case 9:return new Set(cards.map(c=>c.k)).size===3
  case 10:return nums.includes(q.v)||sum===q.v
  case 11:return nums.includes(q.trail[0])&&nums.includes(q.trail[1])
+ // A predicate over EVERY value rather than membership of one. An empty cast
+ // cannot vacuously satisfy it, which `nums.length` is there to prevent.
+ case 12:return nums.length>0&&nums.every(prime)
+ // Properties of the cast, not of its values.
+ case 13:return !!m?.trans
+ case 14:return nums.includes(q.v)
+ case 15:return !!m&&m.hits.length>0&&!(s.named||[]).includes(m.hits[0])
  default:return nums.includes(q.v)
  }
 }
 function resolveCounter(m){
  let s=state
- if(m.counter&&s.foe!==8){
+ // `s.broken` means "answered for the rest of this TURN", which is wrong for the
+ // three foes whose demand is renewed by every cast: the Paper Crane, the
+ // Hollow Theorem and the Nameless Ordinal. Breaking for them would let one
+ // qualifying cast carry an unlimited number of lazy ones behind it.
+ if(m.counter&&![8,13,15].includes(s.foe)){
   s.broken=true
   if(s.foe===10)s.indexSpent=false
+ }
+ // The Nameless Ordinal remembers primary spells for the whole battle and heals
+ // when it hears one twice. Recorded here rather than in `finishCast`, which
+ // also runs for every hypothetical preview the hand can produce — naming a
+ // spell by hovering over it would be the most frustrating bug in the game.
+ if(s.foe===15&&m.hits?.length){
+  s.named??=[]
+  if(m.counter)s.named.push(m.hits[0])
+  else s.life=Math.min(s.full,s.life+6)
  }
 }
 // All transformations operate on the actual face values, in ascending order.
@@ -371,7 +487,7 @@ const transforms=[
  ['÷','Neighbor ratios','Divide each value after the first by the one before it.',a=>a.slice(1).map((x,i)=>x/a[i])]
 ]
 const scholars=[
- ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage and pierce armor.',1],
+ ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage, pierce armor and gain 3 block (2 at Elementary, 6 from College up).',1],
  ['Analyst','Chain rule','Start with two extra transforms per fight. Each transformed cast draws a card and banks 3 block.',6],
  ['Geometer','Tessellation','Play a shape such as Squares or Triangular to gain 4 block and reflect up to 4 blocked damage.',7]
 ]
@@ -392,7 +508,169 @@ const terrain=['','A prime sum adds 3 damage.','Equal first and last residues mo
 const lessonsOfRoad=[
  ['The forked oak','Which pair is coprime?', ['14 and 21','14 and 25','14 and 35'],1,'14 = 2 × 7 and 25 = 5². Their only common positive divisor is 1.','euclid'],
  ['The bronze dial','The clock has seven hours. Which value lands on the same hour as 3?', ['31','33','35'],0,'31 = 4 × 7 + 3. Subtracting four full cycles leaves 3.','gauss'],
- ['The star chart','The gaps in 1, 4, 9, 16 are 3, 5, 7. Which constant appears in the second differences?', ['4','1','2'],2,'5 − 3 = 2 and 7 − 5 = 2. Squaring produces constant second differences.','newton']
+ ['The star chart','The gaps in 1, 4, 9, 16 are 3, 5, 7. Which constant appears in the second differences?', ['4','1','2'],2,'5 − 3 = 2 and 7 − 5 = 2. Squaring produces constant second differences.','newton'],
+ // APPENDED like the sequence catalogue, and for a weaker but real version of
+ // the same reason: a save in progress stores the trio it drew as indices into
+ // this table, so inserting a row would hand a loaded run a different trial
+ // than the one it was showing.
+ //
+ // Each new row pays a relic that matches its concept. Four of the five take the
+ // remaining mathematician relics, which is the whole of `mathRelics` spoken for
+ // across the eight trials; the fifth pays Prism, because divisor-counting has
+ // no mathematician in the set and a trial that paid nothing new would be the
+ // one nobody is glad to see.
+ ['The glass triangle','Each entry is the sum of the two above it. Which row follows 1, 3, 3, 1?',['1, 3, 6, 3, 1','1, 4, 6, 4, 1','1, 4, 5, 4, 1'],1,'Add neighbouring pairs: 1 + 3 = 4, 3 + 3 = 6, 3 + 1 = 4. The ends stay 1.','pascal'],
+ ['The plumb line','A right triangle has legs 5 and 12. How long is its longest side?',['17','15','13'],2,'5² + 12² = 25 + 144 = 169, and 13² = 169.','pythagoras'],
+ ['The endless ledger','A shelf holds 4 books and you may take any of them, including none. How many choices is that?',['16','8','12'],0,'Each book is taken or left independently, so the count doubles once per book: 2⁴ = 16. Taking none is one of the choices.','cantor'],
+ ['The orrery','A sequence runs 2, 6, 18, 54. What is its common ratio?',['6','3','4'],1,'Divide any term by the one before it: 6 ÷ 2 = 3, and 18 ÷ 6 = 3.','kepler'],
+ ['The miller’s stones','Which of these has an odd number of divisors?',['10','11','9'],2,'Divisors pair up as d and N ÷ d, so the count is even unless one divisor is its own partner — which happens exactly when N is a perfect square. 9 = 3².','prism']
+]
+// Superscripts for the exponents these questions print. Beyond the table it
+// falls back to `^n`, which is ugly but never wrong.
+const sup=x=>['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][x]??('^'+x)
+// The Pythagorean triples the plumb line draws from. Listed rather than
+// generated because a generated triple can come out similar to its own decoys,
+// and every decoy below is built by nudging one side of a triple that is exact.
+const triples=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41]]
+// Question generators, ALIGNED BY INDEX with `lessonsOfRoad` above — the same
+// idiom as `seqGrade` against `seqs`, and `trial-test` pins the two lengths
+// together so a new trial cannot ship with no questions behind it.
+//
+// Each entry has `easy`, asked without algebra for Elementary, and `asks`, the
+// variants for every other complexity. A generator returns the question, the
+// answer, three options and the explanation; `puzzle` shuffles and locates the
+// answer, so a generator never has to track which position it ended up in.
+//
+// Every option set must stay DISTINCT after `String()`. That is the one
+// mechanical trap here: `2 ** n` and `n * n` collide at n = 2 and n = 4, and an
+// option list with a duplicate silently becomes a two-way guess.
+const trialAsks=[
+ {// The forked oak · coprimality
+  easy(){
+   let n=2+roll(8),k=2*n
+   return {q:'Which pair has no shared factor bigger than 1?',answer:(k+1)+' and '+(k+3),opts:[(k+1)+' and '+(k+3),k+' and '+(k+2),k+' and '+(2*k)],
+    why:(k+1)+' and '+(k+3)+' are both odd, so 2 cannot divide either, and they are only 2 apart. Both other pairs are even.'}
+  },
+  asks:[
+   ()=>{let n=2+roll(8);return {q:'What is the greatest common divisor of '+(3*n)+' and '+(5*n)+'?',answer:n,opts:[n,2*n,3*n],
+    why:'Remove the shared factor '+n+' and you are left with 3 and 5, which share nothing.'}},
+   ()=>{let n=2+roll(8);return {q:'Which pair has greatest common divisor '+n+'?',answer:n+' and '+2*n,opts:[n+' and '+2*n,2*n+' and '+4*n,n+' and '+(n+1)],
+    why:'The smaller value '+n+' divides both members, and nothing larger can divide '+n+' itself.'}},
+   ()=>{let k=2*(2+roll(8));return {q:'Which value is coprime to '+k+'?',answer:k+1,opts:[k+2,k*2,k+1],
+    why:'Consecutive integers '+k+' and '+(k+1)+' differ by 1, so any common divisor would have to divide 1. The other two choices are even.'}}
+  ]},
+ {// The bronze dial · modular arithmetic
+  easy(){
+   let n=2+roll(8),v=1+roll(6)
+   return {q:'You count around a 7-hour clock starting at 0. Where do you stop after '+(7*n+v)+' steps?',answer:v,opts:[v,(v+1)%7,(v+3)%7],
+    why:'Every 7 steps brings you back to 0. Take away '+n+' full loops and '+v+' steps are left.'}
+  },
+  asks:[
+   ()=>{let n=2+roll(8),v=1+roll(6);return {q:'A hand starts at '+v+' on a dial marked 0–6. After '+(n*7+3)+' ticks, where is it?',answer:(v+3)%7,opts:[(v+3)%7,(v+5)%7,(v+7)%7],
+    why:'Skip '+n+' whole turns of the dial. The final 3 ticks take you from '+v+' to '+((v+3)%7)+'.'}},
+   ()=>{let n=2+roll(8),v=1+roll(6);return {q:'Which remainder does '+(n*7+v)+' leave when divided by 7?',answer:v,opts:[v,(v+2)%7,(v+5)%7],
+    why:'Subtract '+n+' groups of 7 to leave '+v+'.'}},
+   ()=>{let n=2+roll(8),v=1+roll(6);return {q:'Which value leaves remainder '+v+' when divided by 7?',answer:7*n+v,opts:[7*n+v,7*n+v-1,7*n+v+1],
+    why:(7*n+v)+' = 7 × '+n+' + '+v+'. Removing '+n+' whole cycles leaves '+v+'.'}}
+  ]},
+ {// The star chart · differences
+  easy(){
+   let k=1+roll(5)
+   return {q:'The squares are 1, 4, 9, 16, 25, 36. How much is added to get from '+(k*k)+' to '+((k+1)*(k+1))+'?',answer:2*k+1,opts:[2*k+1,2*k+3,Math.max(1,2*k-1)],
+    why:(k+1)+' × '+(k+1)+' = '+((k+1)*(k+1))+' and '+k+' × '+k+' = '+(k*k)+'. The gap is '+(2*k+1)+', and every such gap is odd.'}
+  },
+  asks:[
+   ()=>{let n=2+roll(8);return {q:'The squares have a constant second difference. What comes after '+range(3,k=>(n+k)**2).join(', ')+'?',answer:(n+4)**2,opts:[(n+4)**2,(n+4)**2-2,(n+4)**2+2],
+    why:'Add the next odd border of '+(2*(n+4)-1)+' to '+(n+3)**2+' to get '+(n+4)**2+'.'}},
+   ()=>{let n=2+roll(8);return {q:'Which is the next gap between successive cubes after '+[n,n+1,n+2].map(x=>(x+1)**3-x**3).join(', ')+'?',answer:(n+4)**3-(n+3)**3,opts:[(n+4)**3-(n+3)**3,(n+4)**3-(n+3)**3-6,(n+4)**3-(n+3)**3+6],
+    why:'The gaps grow by 6 each time. The next is '+(n+4)+'³ − '+(n+3)+'³ = '+((n+4)**3-(n+3)**3)+'.'}},
+   ()=>{let n=2+roll(8),v=1+roll(6);return {q:'Find the constant second difference of '+range(4,x=>n*x*x+v).join(', ')+'.',answer:n*2,opts:[n,n*2,n*3],
+    why:'First differences are '+[3*n,5*n,7*n].join(', ')+'. Subtract neighbours again to get '+(2*n)+'.'}}
+  ]},
+ {// The glass triangle · binomial coefficients
+  easy(){
+   let k=1+roll(4),row=range(k+2,i=>choose(k+1,i-1))
+   return {q:'Each entry is the sum of the two above it. Which row follows '+row.join(', ')+'?',
+    answer:range(k+3,i=>choose(k+2,i-1)).join(', '),
+    opts:[range(k+3,i=>choose(k+2,i-1)).join(', '),range(k+3,i=>i===1||i===k+3?1:choose(k+1,i-1)).join(', '),range(k+3,i=>choose(k+2,i-1)+(i===2?1:0)).join(', ')],
+    why:'Add neighbouring pairs and keep 1 at each end. The row above sums to '+2**(k+1)+', and every row doubles the one before it.'}
+  },
+  asks:[
+   // n from 4, not 2. The decoy `choose(n,2)+n` is `choose(n+1,2)`, which equals
+   // the other decoy `n(n-1)` exactly at n = 3 — found by fuzzing, not by
+   // reading. Below 4 this question also stops being worth asking.
+   ()=>{let n=4+roll(6);return {q:'How many different pairs can be chosen from '+n+' objects?',answer:choose(n,2),opts:[choose(n,2),n*(n-1),choose(n,2)+n],
+    why:'Each of the '+n+' objects pairs with the '+(n-1)+' others, which counts every pair twice. So '+n+' × '+(n-1)+' ÷ 2 = '+choose(n,2)+'.'}},
+   ()=>{let n=2+roll(8);return {q:'What do the entries in row '+n+' of Pascal’s triangle add up to? Row 0 is a single 1.',answer:2**n,opts:[2**n,2**(n-1),2**n+n],
+    why:'Every entry feeds two entries in the next row, so each row totals twice the one before. Row 0 totals 1, so row '+n+' totals 2'+sup(n)+' = '+2**n+'.'}},
+   // `2n` as a decoy equals `choose(n,2)` at n = 5. `2n+1` cannot: it would need
+   // n² − 5n − 2 = 0, which has no integer root.
+   // From 4, because row 3 is 1, 3, 3, 1 — asking for the third entry when the
+   // second is also 3 is correct and useless.
+   ()=>{let n=4+roll(6);return {q:'In row '+n+' of Pascal’s triangle the second entry is '+n+'. What is the third?',answer:choose(n,2),opts:[choose(n,2),n+1,2*n+1],
+    why:'The third entry counts the ways to choose 2 from '+n+', which is '+n+' × '+(n-1)+' ÷ 2 = '+choose(n,2)+'.'}}
+  ]},
+ {// The plumb line · right triangles
+  easy(){
+   let k=1+roll(3)
+   return {q:'A right triangle has legs '+(3*k)+' and '+(4*k)+'. How long is its longest side?',answer:5*k,opts:[5*k,6*k,7*k],
+    why:(3*k)+'² + '+(4*k)+'² = '+(9*k*k)+' + '+(16*k*k)+' = '+(25*k*k)+', and '+(5*k)+'² = '+(25*k*k)+'.'}
+  },
+  asks:[
+   ()=>{let t=triples[roll(triples.length)];return {q:'Which triple of side lengths makes a right triangle?',answer:t.join(', '),
+    opts:[t.join(', '),[t[0],t[1]+1,t[2]].join(', '),[t[0]+1,t[1],t[2]].join(', ')],
+    why:t[0]+'² + '+t[1]+'² = '+(t[0]**2+t[1]**2)+', which is exactly '+t[2]+'². Lengthening either leg overshoots.'}},
+   ()=>{let t=triples[roll(triples.length)];return {q:'A right triangle has legs '+t[0]+' and '+t[1]+'. How long is the hypotenuse?',answer:t[2],opts:[t[2],t[2]+1,t[0]+t[1]],
+    why:t[0]+'² + '+t[1]+'² = '+(t[0]**2+t[1]**2)+' = '+t[2]+'². Adding the legs instead would give '+(t[0]+t[1])+', which is always too long.'}},
+   ()=>{let t=triples[roll(triples.length)];return {q:'A right triangle has hypotenuse '+t[2]+' and one leg '+t[0]+'. How long is the other leg?',answer:t[1],opts:[t[1],t[2]-t[0],t[1]+2],
+    why:t[2]+'² − '+t[0]+'² = '+(t[2]**2-t[0]**2)+' = '+t[1]+'². Subtracting the lengths instead would give '+(t[2]-t[0])+'.'}}
+  ]},
+ {// The endless ledger · counting subsets
+  easy(){
+   let k=3+roll(5)
+   return {q:'A shelf holds '+k+' books and you may take any of them, including none. How many choices is that?',answer:2**k,opts:[2**k,2**(k-1),2**k-k],
+    why:'Each book is taken or left independently, so the count doubles once per book: 2'+sup(k)+' = '+2**k+'. Taking none is one of the choices.'}
+  },
+  asks:[
+   ()=>{let k=3+roll(7);return {q:'How many subsets of a set of '+k+' elements have an even number of elements?',answer:2**(k-1),opts:[2**(k-1),2**k,2**(k-1)-1],
+    why:'Exactly half of all '+2**k+' subsets have even size. Pair each subset with the one differing only in whether the first element is present — that pairing always joins an even subset to an odd one.'}},
+   ()=>{let k=3+roll(7);return {q:'A set of '+k+' elements has '+2**k+' subsets. How many does a set of '+(k+1)+' elements have?',answer:2**(k+1),opts:[2**(k+1),2**k+1,2**k+k],
+    why:'Each new element doubles the count: every old subset appears once with it and once without. '+2**k+' × 2 = '+2**(k+1)+'.'}},
+   ()=>{let k=3+roll(7);return {q:'How many subsets of a set of '+k+' elements leave at least one element out?',answer:2**k-1,opts:[2**k-1,2**k,2**(k-1)],
+    why:'Every subset except the whole set qualifies, so '+2**k+' − 1 = '+(2**k-1)+'.'}}
+  ]},
+ {// The orrery · geometric growth
+  easy(){
+   let v=1+roll(6)
+   return {q:'A pattern runs '+[v,v*2,v*4,v*8].join(', ')+'. What comes next?',answer:v*16,opts:[v*16,v*10,v*12],
+    why:'Each term is twice the one before it, so the next is 2 × '+(v*8)+' = '+(v*16)+'.'}
+  },
+  asks:[
+   ()=>{let v=1+roll(6),r=2+roll(3);return {q:'A geometric sequence begins '+[v,v*r,v*r*r].join(', ')+'. What is its common ratio?',answer:r,opts:[r,r+1,r*2],
+    why:'Divide any term by the one before it: '+(v*r)+' ÷ '+v+' = '+r+'.'}},
+   ()=>{let v=1+roll(6),r=2+roll(3);return {q:'What is the fifth term of a geometric sequence starting at '+v+' with ratio '+r+'?',answer:v*r**4,opts:[v*r**4,v*r**3,v*r**5],
+    why:'Multiply by '+r+' four times: '+v+' × '+r+sup(4)+' = '+(v*r**4)+'.'}},
+   ()=>{let m=2+roll(3);return {q:'Kepler’s third law says the square of a period equals the cube of a distance. At distance '+(m*m)+', what is the period?',answer:m**3,opts:[m**3,m**4,m*m],
+    why:(m*m)+'³ = '+(m**6)+', and '+(m**3)+'² = '+(m**6)+'. So the period is '+(m**3)+'.'}}
+  ]},
+ {// The miller's stones · divisors
+  easy(){
+   let N=[12,18,20,28,32][roll(5)],d=proper(N).concat(N)
+   return {q:'How many positive numbers divide '+N+' exactly, counting 1 and '+N+' itself?',answer:d.length,opts:[d.length,d.length-1,d.length+2],
+    why:'The divisors of '+N+' are '+d.join(', ')+'.'}
+  },
+  asks:[
+   ()=>{let a=2+roll(5);return {q:'How many positive divisors does 2'+sup(a)+' have?',answer:a+1,opts:[a+1,a,2*a],
+    why:'Every divisor is 2 raised to some power from 0 up to '+a+', which is '+(a+1)+' values.'}},
+   // The two decoys are the two real mistakes — multiplying the exponents and
+   // adding them. They collide with each other only at a = b = 2, so `b` is
+   // drawn strictly above `a` to put that case out of reach by construction
+   // rather than by a reroll that could still be unlucky.
+   ()=>{let a=1+roll(3),b=a+1+roll(2);return {q:'A number factors as 2'+sup(a)+' × 3'+sup(b)+'. How many positive divisors does it have?',answer:(a+1)*(b+1),opts:[(a+1)*(b+1),a*b,a+b],
+    why:'Choose the power of 2 in '+(a+1)+' ways and the power of 3 in '+(b+1)+' ways, independently: '+(a+1)+' × '+(b+1)+' = '+((a+1)*(b+1))+'. Multiplying or adding the exponents themselves counts neither.'}},
+   ()=>{let m=2+roll(6);return {q:'Which of these has an odd number of divisors?',answer:m*m,opts:[m*m,m*m+1,m*m+2],
+    why:'Divisors pair up as d and N ÷ d, so the count is even unless one divisor is its own partner — which happens exactly when N is a perfect square. '+(m*m)+' = '+m+'².'}}
+  ]}
 ]
 // Edges track pairs of spell families. Each stores a verifiable worked example.
 const links=[
@@ -455,7 +733,35 @@ const links=[
  [41,0,-1,[],'These are the cubes of Fibonacci numbers, not a recurrence of their own. 2³ = 8 and 3³ = 27, but 8 + 27 is not 125.','bank',6],
  // Fibonacci squared is the bridge between the squares and the recurrences.
  [42,6,-1,[1,4,9,25],'Squaring Fibonacci lands on squares of its own terms: 1, 4, 9 and 25 are all perfect squares, but 16 is missing because 4 is not a Fibonacci number.','reflect',6],
- [42,0,-1,[],'Two neighbouring Fibonacci squares do not add to the next one. What does hold is that F(n−1) × F(n+1) differs from F(n)² by exactly 1, alternating in sign.','echo',6]
+ [42,0,-1,[],'Two neighbouring Fibonacci squares do not add to the next one. What does hold is that F(n−1) × F(n+1) differs from F(n)² by exactly 1, alternating in sign.','echo',6],
+ [3,43,-1,[],'Take every third counting number: 3, 6, 9, 12.','draw',1],
+ [43,44,7,[3,6,9,12],'Add one to a multiple of three. The remainder on division by three is now 1.','weak',4],
+ [43,45,-1,[],'Every counting number is either a multiple of three or not. Together these two sequences cover them all.','burn',4],
+ [48,3,-1,[],'A square spiral uses every counting number as a side length, twice each: 1, 1, 2, 2, 3, 3.','shift',1],
+ [46,48,0,[1,2,4,6,9],'Growing the best rectangle adds a strip along its longer side. Those strips are the sides of a square spiral.','bank',6],
+ [46,6,-1,[],'Every second quarter-square is a square. In 1, 2, 4, 6, 9, 12, 16 the squares are 1, 4, 9 and 16.','reflect',5],
+ [47,43,0,[1,4,10,19],'Each new triangle around the center has 3 more dots than the last.','echo',6],
+ [47,7,-1,[],'A centered triangle is three copies of a triangular number around one dot. For example, 19 = 3 × 6 + 1.','guard',6],
+ [49,1,-1,[],'A prime has no square factor above 1, so every prime is squarefree. Products of different primes, such as 6, also qualify.','draw',2],
+ [49,30,-1,[],'Composites can go either way. 10 = 2 × 5 is squarefree, but 12 contains 2².','guard',6],
+ [50,1,-1,[],'A number is prime exactly when its divisor count is 2.','echo',5],
+ [50,6,-1,[],'Divisors pair up unless one is its own partner, so the count is odd only for squares. 9 has 1, 3 and 9.','reflect',5],
+ [1,51,0,[2,3,5,7,11],'Subtract neighboring primes. After the first gap of 1, every gap is even.','burn',4],
+ [52,0,-1,[],'Each Leonardo number is twice a Fibonacci number, less one. For example, 15 = 2 × 8 − 1.','echo',6],
+ [53,25,-1,[],'Perrin and Padovan share a rule and differ only in their starting terms.','weak',3],
+ [53,1,-1,[],'When p is prime, p divides the Perrin number at position p. Position 7 holds 7 and position 11 holds 22.','draw',2],
+ [54,0,-1,[],'Fibonacci adds the term two places back. Narayana’s cows wait one year longer and add the term three places back.','guard',6],
+ [2,55,7,[1,2,4,8],'Add one to a power of two. Above 2, its binary form has a 1 at each end and zeros between.','burn',5],
+ [0,56,6,[2,3,5,8],'Subtract one from a Fibonacci number. The result is a running total of the Fibonacci numbers.','bank',6],
+ [44,57,7,[1,4,7,10],'Add one to a number that leaves remainder 1 on division by three. The remainder becomes 2.','echo',5],
+ [57,43,7,[2,5,8,11],'Add one to a number that leaves remainder 2 on division by three. The leftover pair becomes a full group.','weak',4],
+ [4,58,5,[2,4,6,8],'Doubling an even number gives a multiple of four.','guard',6],
+ [59,5,-1,[],'Halving stops at an odd number, so every odd part is odd. An odd number is already its own odd part.','draw',2],
+ [59,2,-1,[],'The odd part of a power of two is 1. For example, 8 halves to 4, 2 and then 1.','burn',4],
+ [7,60,6,[3,6,10,15],'A polygon’s diagonal count is always one less than a triangular number. A hexagon has 9 = 10 − 1.','reflect',5],
+ [61,6,-1,[],'A square number of tiles fits most snugly as a square. Nine tiles form a 3 × 3 block with half-border 6.','reflect',5],
+ [61,46,-1,[],'Quarter-squares ask for the most area inside a border. Snug borders ask for the least border around an area.','bank',6],
+ [62,43,-1,[],'A perimeter allows a triangle with three equal whole-number sides exactly when it is a multiple of three.','heal',2]
 ]
 function chooseIdentity(hits,source){
  let prior=state.lastHits||[],found=[]
@@ -473,9 +779,13 @@ function addMath(m,cards,source=[]){
  let s=state,a=m.nums,n=a.length,lo=a[0],hi=a[n-1],notes=m.notes=[],fx=m.fx
  const give=(k,v)=>fx[k]=(fx[k]||0)+v
  let common=gcd(lo,hi)
- if(s.job===0&&common===1){m.dmg+=3;fx.pierce=1;notes.push('Coprime strike · +3 damage and pierce')}
+ // The block is what keeps this scholar level on Master. In balance.cjs, raising
+ // the damage to 5 instead changed almost nothing: they were running out of health.
+ // The amount follows complexity because the gap did. Against the other scholars
+ // on Master, 3 was too much at Elementary and too little once Index opens.
+ if(s.job===0&&common===1){let b=[2,3,6,6][grade()];m.dmg+=3;m.block+=b;fx.pierce=1;notes.push('Coprime strike · +3 damage, +'+b+' block and pierce')}
  if(s.job===1&&m.trans){give('draw',1);give('bank',3);notes.push('Chain rule · Draw 1 and bank 3')}
- if(s.job===2&&m.hits.some(i=>[6,7,9,11,20,21,22,23].includes(i))){m.block+=4;give('reflect',4);notes.push('Tessellation · +4 block and 4 reflect')}
+ if(s.job===2&&m.hits.some(i=>[6,7,9,11,20,21,22,23,46,47,48,60,61,62].includes(i))){m.block+=4;give('reflect',4);notes.push('Tessellation · +4 block and 4 reflect')}
  if(has('euclid')&&common>1){give('bank',5);notes.push('Euclid · GCD '+common)}
  if(has('gauss')&&new Set(a.map(x=>x%7)).size<n){give('weak',3);notes.push('Gauss · Equal residues')}
  if(has('cantor')&&[3,6].includes(n)){give('burn',2);give('shift',1);notes.push('Cantor · '+n+' terms')}
@@ -535,15 +845,22 @@ function suitBonus(m,cards){
 }
 function finishCast(m,cards,source=[]){
  let s=state
+ // Block from an ability is ordinary block for this cast, so it joins the total
+ // here, where numbers and transforms meet. It stays in `fx` only so the effect
+ // line can name it: `resolveEffects` must not pay it a second time.
+ m.block+=m.fx.block||0
  addMath(m,cards,source)
- let fx=m.fx,answer=m.counter=counter(m.nums,cards)
+ let fx=m.fx,answer=m.counter=counter(m.nums,cards,m)
  if(answer){
-  if([2,5,6].includes(s.foe))fx.shatter=1
+  if([2,5,6,12].includes(s.foe))fx.shatter=1
   if([1,5].includes(s.foe))fx.weak=(fx.weak||0)+3
-  if(s.foe===11)fx.burn=(fx.burn||0)+3
+  if([11,14].includes(s.foe))fx.burn=(fx.burn||0)+3
  }
  journeyPreview(m,cards)
- m.penalty=s.foe===8&&!answer?Math.ceil(m.dmg/2):0
+ // Three foes halve an unanswered cast rather than merely resisting it: the
+ // Paper Crane's parity fold, the Hollow Theorem's demand for a transform, and
+ // the Nameless Ordinal's refusal to hear a spell twice.
+ m.penalty=[8,13,15].includes(s.foe)&&!answer?Math.ceil(m.dmg/2):0
  m.dmg-=m.penalty
  m.loss=Math.min(s.life,Math.max(0,m.dmg-(fx.pierce||fx.shatter?0:s.armor)))
  return m
@@ -567,12 +884,21 @@ function transformChoices(cards){
 
 function recharge(s=state){
  if((s.tier??GRADE_DEFAULT)<1)return 0
- return 2+(s.job===1?2:0)+(s.relics.includes('newton')?1:0)
+ // Never below one. Zero charges would read as "transforms are gone", which is a
+ // complexity decision and not a difficulty one.
+ return Math.max(1,2+(s.job===1?2:0)+(s.relics.includes('newton')?1:0)+ascSum('charge',s.asc||0))
 }
 function adventurer(job){
  let s=state
  if(s.job!=null||!scholars[job]||!jobPool().includes(job))return
  s.job=job;s.charges=recharge(s);s.stages??=5
+ // A scholar chosen after the run was dealt. Before the first cast the opening
+ // loadout is re-dealt from their school; later on the player keeps what they
+ // have learned and only the drafts change.
+ if(s.school==null){
+  s.school=job
+  if(!s.castsMade&&s.floor===1)s.patterns=loadout()
+ }
  if(canIndex()&&s.castsMade===0&&s.turn===1&&s.floor===1){
   s.lens=scholars[job][3];s.page=0
   s.indexMode=true;s.preferIndex=true
@@ -595,7 +921,7 @@ function adventurer(job){
 //
 // So: the number exists before it is needed, which is the only time it can be
 // added for free. Version 1 is implicit — any save written before this field.
-const SAVE_VERSION=2
+const SAVE_VERSION=3
 function migrate(){
  let s=state
  // Absent means version 1, which is every save written before the field existed.
@@ -606,6 +932,24 @@ function migrate(){
  s.tier??=GRADE_DEFAULT
  s.seed??=0
  if(s.rng)setSeed(s.rng)
+ // Ascension arrived at version 3. A run in progress from before it is a run at
+ // rung 0, which is every run the game used to have — so the default is the old
+ // behaviour exactly, and `ascSum` over an empty prefix is 0 in every field.
+ //
+ // `meta.ascension` is left ABSENT rather than defaulted to `{}` with zeros in
+ // it, because `ascUnlocked` reads absence as "this scholar has never won on
+ // Master" and a zero would claim they had. An existing Master win does not
+ // retroactively open the ladder: `meta.records.master.wins` says somebody won,
+ // but not which scholar did it, and guessing would hand the Geometer a ladder
+ // the Arithmetician earned.
+ s.asc??=0
+ // A save from before the trial pool kept the fixed trio in its original order,
+ // which is what [0,1,2] is. Restoring it rather than redrawing means a loaded
+ // run shows the trial it was already showing.
+ s.trials??=[0,1,2]
+ // A run in progress from before unlocks existed reports nothing as newly
+ // opened, which is honest: it cannot know what was open when it started.
+ s.had??=unlockIds()
  initLens(s);s.stages??=5;s.charges??=recharge(s);s.fired??=[];s.lastHits??=[]
  meta.links??=[];s.links??=[];s.weaves??=0
  // Stamped last, so anything added above can still see the version it arrived as.
@@ -625,17 +969,20 @@ const levels={
 // Master. Saves made before complexity existed default to College, which is
 // exactly the old behaviour.
 const grades=[
- ['Elementary','Count, add and spot shapes. One way to cast, a six-card hand and eleven sequences.'],
- ['High school','Adds \u0394 Transform, algebra and solid shapes. Twenty-two sequences.'],
- ['College','Adds Index mode, the Link Atlas and every specialization. Thirty-four sequences.'],
+ ['Elementary','Count, add and spot shapes. One way to cast, a six-card hand and twenty-three sequences.'],
+ ['High school','Adds \u0394 Transform, algebra and solid shapes. Forty-two sequences.'],
+ ['College','Adds Index mode, the Link Atlas and every specialization. Fifty-five sequences.'],
  ['Doctorate','The whole catalogue, including self-referential and sieve sequences, and no worked hints.']
 ]
 // One rating per entry, aligned by index with the table it grades.
-const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1,3,3,2]
+const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1,3,3,2,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0]
 const opGrade=[1,1,1,1,2,1,1,1,1,2,2,2]
 const goalGrade=[0,0,1,2,0,0,2,0,0,0,0,0]
 const perkGrade=[0,0,1,1,0,0,0,0,2,2,0,0]
-const foeGrade=[0,0,0,0,0,0,0,0,2,1,2,0]
+// The Hollow Theorem demands a transform and the Nameless Ordinal demands a
+// second sequence to switch to, so neither is answerable at Elementary — the
+// one place a counter that cannot be met is a wall rather than a puzzle.
+const foeGrade=[0,0,0,0,0,0,0,0,2,1,2,0,0,1,2,2]
 const jobGrade=[0,1,0]
 const relicGrade={newton:1,kepler:2}
 const GRADE_DEFAULT=2
@@ -671,6 +1018,46 @@ const seqPool=(t=grade())=>{
  let pool=seqs.map((_,i)=>i).filter(i=>seqGrade[i]<=t)
  let lesson=lessonSet()
  return lesson?pool.filter(i=>lesson.includes(i)):pool
+}
+// ===== Schools =====
+//
+// Which sequences belong to which scholar, aligned by index with `scholars`.
+// A sequence appears in at most one row. Everything in none of them is common
+// ground, which every scholar shares: Fibonacci, Counting, Evens, Odds, Squares.
+//
+// A school governs what a run EQUIPS and what its rewards OFFER. It does not
+// hide anything: Index, the Atlas, the Codex and the one trial per battle still
+// reach the whole catalogue, because those are how a player studies a sequence
+// and not how a scholar comes to own one.
+//
+// Five common and three of their own make the opening eight. Everything past the
+// first three in a row is there to be drafted, so each row needs several entries
+// at every tier its scholar can play. `school-test` holds that floor.
+const schools=[
+ // Primes, powers, divisors and sieves.
+ [1,2,10,24,26,27,28,29,30,31,32,35,43,44,45,49,50,51,57,58,59],
+ // Recurrences, counting problems and sequences that describe themselves.
+ [8,12,13,14,15,16,17,18,19,33,34,36,37,40,52,53,54,55,56],
+ // Shapes, solids, dissections and lattice paths.
+ [7,46,11,9,20,21,22,23,25,38,39,41,42,47,48,60,61,62]
+]
+const schoolOf=i=>schools.findIndex(set=>set.includes(i))
+// What a scholar may equip or draft. No scholar means the whole tier, which is
+// also what a save from before schools existed gets: `state.school` is absent
+// there, so a run in progress keeps the rules it started with.
+//
+// A lesson wins outright. It is an explicit list somebody chose, and splitting
+// eight sequences three ways would leave a scholar with almost none of them.
+const canOwn=(i,job=state?.school)=>job==null||schoolOf(i)<0||schoolOf(i)===job
+const draftPool=(t=grade(),job=state?.school,lesson=lessonSet())=>
+ seqs.map((_,i)=>i).filter(i=>seqGrade[i]<=t&&(lesson?lesson.includes(i):canOwn(i,job)))
+// The opening eight: the common five, then the first three of the scholar's own
+// that this tier reaches, in the order `schools` lists them. That order is a
+// choice. The Geometer opens on Quarter-squares and not Cubes because 1, 8, 27 is
+// almost uncastable from the starting deck.
+const loadout=(t=grade(),job=state?.school,lesson=lessonSet())=>{
+ let pool=draftPool(t,job,lesson),own=(schools[job]||[]).filter(i=>pool.includes(i))
+ return pool.filter(i=>!own.includes(i)).concat(own).slice(0,8).sort((a,b)=>a-b)
 }
 // A lesson code: one tier character, then the chosen set as a 40-bit field.
 //
@@ -724,7 +1111,7 @@ function lessonOf(code){
  return {tier,set}
 }
 const goalPool=(t=grade())=>disciplines.map((_,i)=>i).filter(i=>goalGrade[i]<=t)
-const bossPool=(t=grade())=>bosses.filter(f=>foeGrade[f]<=t)
+const bossPool=(t=grade())=>bosses.filter(f=>!isSecret(f)&&foeGrade[f]<=t)
 const foePool=(t=grade())=>[2,3,4,6,7,8,9].filter(f=>foeGrade[f]<=t)
 const jobPool=(t=grade())=>scholars.map((_,i)=>i).filter(i=>jobGrade[i]<=t)
 const opPool=(t=grade())=>transforms.map((_,i)=>i).filter(i=>opGrade[i]<=t)
@@ -745,6 +1132,84 @@ const gradeTax=[.25,1,1,1]
 // The attack surcharge is a stronger lever than the repeat tax, so it gets its
 // own gentler curve. Both are tuned against balance.cjs; see docs/analysis.md §3.
 const gradeSurcharge=[.6,1,1,1]
+
+// ===== Ascension =====
+//
+// A third axis, and deliberately the narrowest one. Complexity decides which
+// mechanics exist; difficulty decides how hard the opposition hits; ascension
+// starts where difficulty runs out. Rung 1 is strictly harder than Master,
+// which is why it unlocks by winning on Master and why every ascending run
+// IS a Master run — `startJourney` forces the mode rather than offering it.
+// Without that, "ascension 7 on Study" would be a weaker run than plain Master
+// wearing a harder-sounding label.
+//
+// ── CUMULATIVE, AND WHY THE TABLE SAYS SO IN DATA ─────────────────────────
+//
+// A run at rung n carries every modifier from 1 through n. Each entry therefore
+// states only its OWN delta and `ascSum` adds up the prefix — which is what
+// lets `ascension-test` assert the ladder is monotonic in every field without
+// knowing what any particular rung means. Writing the totals per rung instead
+// would make rung 14 a number nobody can check against rung 13.
+//
+// ── ONE KNOB PER RUNG ─────────────────────────────────────────────────────
+//
+// Each rung moves one thing and says which in its own words. That is a design
+// constraint, not a stylistic one: a player who loses at rung 12 should be able
+// to name what killed them, and a rung that quietly moved four numbers at once
+// cannot be named. Where a knob returns for a second turn it is labelled II.
+const ASC_MAX=20
+const ascents=[
+ null,
+ // Rung 1 moves the attack, not the elites. An elite modifier here measured as a
+ // byte-identical run in `balance.cjs`, because column 0 is never an elite and a
+ // player who hugs it would never meet the change — and the FIRST rung is the one
+ // that has to land. Elites wait for rung 6, by which point the ladder has
+ // already given a reason to leave column 0.
+ ['Pressing attack','Every enemy attacks for 2 more.',{atk:2}],
+ ['Thicker hide','Enemies have 5% more health.',{hp:.05}],
+ ['Lean rations','You start with 4 less health.',{life:-4}],
+ ['Early deadlines','Floor goals carry a deadline from floor 1, and cost 1 more attack when missed.',{press:1},'early'],
+ ['Long memory','Repeating a primary spell costs 2 more damage and block.',{tax:2}],
+ ['Sharpened elites','Elites attack for 4 more instead of 2.',{elite:2}],
+ ['Crowned bosses','Bosses have 8% more health.',{bossHp:.08}],
+ ['Thin purse','You start with 8 less gold.',{gold:-8}],
+ ['Guarded routes','Every branching column except the first is an elite.',{},'allElite'],
+ ['Bitter camps','Resting restores half as much health.',{},'grim'],
+ ['Thicker hide II','Enemies have a further 5% more health.',{hp:.05}],
+ ['Costly study','Camp services cost a quarter more.',{price:.25}],
+ ['Heavier deadlines','A missed goal costs 2 more attack.',{press:2}],
+ ['Pressing attack II','Every enemy attacks for a further 2 more.',{atk:2}],
+ ['Fewer gifts','One less choice in every reward draft.',{gifts:1}],
+ ['Crowned bosses II','Bosses have a further 8% more health.',{bossHp:.08}],
+ ['Lean rations II','You start with a further 4 less health.',{life:-4}],
+ ['Spent focus','One less transform charge per battle.',{charge:-1}],
+ ['Long memory II','Repeating a primary spell costs a further 2.',{tax:2}],
+ // The top rung adds no flat number at all, and that is the point. A surcharge
+ // here would simply outscale the player; rage is conditional, announced, and
+ // answerable — the same bargain The Last King has always offered, extended to
+ // whichever boss the route gives you.
+ ['The waking Keeper','Bosses gain the rage that only The Last King had: more attack and armor below half health.',{},'rage']
+]
+// The rung a run is being played at. Zero is "not ascending", which is every
+// run the game has ever had, so every read below is a no-op by default.
+const ascLevel=(s=state)=>(typeof s==='object'&&s?s.asc:0)||0
+const ascSum=(key,n=ascLevel())=>{
+ let total=0
+ for(let i=1;i<=Math.min(n,ASC_MAX);i++)total+=ascents[i][2][key]||0
+ return total
+}
+const ascHas=(flag,n=ascLevel())=>{
+ for(let i=1;i<=Math.min(n,ASC_MAX);i++)if(ascents[i][3]===flag)return true
+ return false
+}
+// Highest rung this scholar has CLEARED. `null` means the ladder is still
+// locked for them, which is a different thing from having cleared none of it,
+// and the picker needs to tell those two apart.
+const ascCleared=job=>meta.ascension?.[job]
+const ascUnlocked=job=>ascCleared(job)!=null
+// One rung above what you have cleared, which is the standard shape: the ladder
+// opens as you climb rather than all at once.
+const ascCap=job=>ascUnlocked(job)?Math.min(ASC_MAX,ascCleared(job)+1):0
 
 const disciplines=[
  ['Three terms','Cast at least three terms.','Look for three neighboring ranks in Index. A three-term spell activates its special effect.',m=>m.nums.length>=3],
@@ -772,10 +1237,18 @@ function startJourney(mode){
  let s=state
  meta.grades??={}
  if(!Object.hasOwn(levels,mode))mode='normal'
+ // Ascension starts where difficulty stops, so an ascending run IS a Master run.
+ // Forcing it here rather than trusting the caller means a save, a seed or a
+ // test that sets `asc` without the mode cannot produce the one incoherent
+ // combination: a high rung resting on Study's gentler numbers.
+ if(ascLevel(s))mode='master'
  if(meta.lastBoss===s.boss)s.boss=shuffle(bossPool().filter(b=>b!==s.boss))[0]??s.boss
  if(s.planning!==true)meta.lastBoss=s.boss
  s.journey={mode,skills:[],cleared:[],misses:0,answered:0,attempts:0,log:[],runDamage:0}
- s.max=s.hp=levels[mode][2];s.hard=mode==='hard'||mode==='master'
+ // Floored well above zero: a rung is meant to start you thinner, not dead.
+ s.max=s.hp=Math.max(24,levels[mode][2]+ascSum('life'))
+ s.gold=Math.max(0,s.gold+ascSum('gold'))
+ s.hard=mode==='hard'||mode==='master'
  meta.records??={};meta.badges??={}
  if(meta.wins&&mode!=='study'){
   // Replay the skills the player has practiced least, with random tie breaks.
@@ -786,13 +1259,16 @@ function startJourney(mode){
 }
 function fatigue(){
  let full=state.journey?.mode==='master'?6:state.journey?.mode==='hard'?4:0
- return full?Math.max(2,Math.round(full*gradeTax[grade()])):0
+ // Ascension only ever adds to a tax that already exists. A rung cannot invent
+ // one, because every ascending run is a Master run and Master already charges.
+ return full?Math.max(2,Math.round(full*gradeTax[grade()]))+ascSum('tax'):0
 }
 function pressure(floor=state.floor,elite=state.elite){
  let mode=state.journey?.mode
- if(!mode||mode==='study'||floor<(mode==='normal'?4:2))return 0
+ if(!mode||mode==='study')return 0
+ if(floor<(ascHas('early')?1:mode==='normal'?4:2))return 0
  let base=(mode==='master'?6:mode==='hard'?5:4)+(elite?2:0)+(floor>=6?2:0)
- return Math.max(2,Math.round(base*gradeTax[grade()]))
+ return Math.max(2,Math.round(base*gradeTax[grade()]))+ascSum('press')
 }
 function nextTask(floor,elite=false){
  let s=state,open=goalPool(),deck=[4,5,6,7,8,9,11].filter(x=>open.includes(x))
@@ -868,6 +1344,78 @@ function closeFloor(won){
   r.skills=Math.max(r.skills,new Set(p.cleared).size)
  }
 }
+// ===== Unlocks =====
+//
+// What a finished run leaves behind. The game already had exactly one of these
+// — a three-relic choice at `meta.best >= 3` — and nothing else, so a victory
+// paid in a counter nobody could spend. These are the preparations a run starts
+// with, and they are the reason to finish the next one.
+//
+// ── WHY A TABLE AND NOT SIX INLINE CONDITIONS ─────────────────────────────
+//
+// Each entry carries its own requirement as a predicate over `meta`, which lets
+// the planner and the end-of-run screen LIST them — met and unmet alike — from
+// the same source the engine gates on. The previous `meta.best >= 3` was
+// written twice, once to gate the picker and once to print "Clear floor 3 to
+// unlock starting relics", and the two could have drifted apart silently.
+//
+// ── WHY `meta.wins` AND NOT A NEW COUNTER ─────────────────────────────────
+//
+// `win()` already increments it on the final floor and has since before any of
+// this, so every existing save brings its history with it: a player with four
+// victories banked opens the shelf, the card and the sequence slot the moment
+// they load. A fresh counter would have reset everyone to zero and called it a
+// feature.
+// ── WHY THE FIRST TWO GATES COUNT FLOORS AND NOT WINS ─────────────────────
+//
+// The first cut of this table put every gate after the first on `meta.wins`,
+// which meant a player who kept dying on floor 5 earned nothing from twenty
+// runs. That is the wrong shape for a loop whose whole job is to make the next
+// attempt more interesting than the last. Progress gates the early
+// preparations and victory gates the late ones, so improving at the game is
+// rewarded before mastering it is.
+//
+// Six wins for the last one was also simply too many: a run is seven floors,
+// and asking for six victories put the whole shelf past the point where anyone
+// still needed it. Four, or any ascension rung — the ladder is already proof of
+// mastery and now pays for itself, which also gives a player who has topped out
+// on victories a second reason to climb.
+const anyAscent=m=>Object.values(m.ascension||{}).some(v=>v>=1)
+const unlocks=[
+ ['relic','Starting relic','Begin holding one relic of your choice.',m=>(m.best||0)>=3,'Clear floor 3.'],
+ ['shelf','A wider shelf','Six starting relics to choose from instead of three.',m=>(m.best||0)>=6,'Reach floor 6.'],
+ ['card','A prepared card','Add one card to your opening deck.',m=>(m.wins||0)>=1,'Win a run.'],
+ ['pattern','A ninth sequence','Start with one extra sequence equipped.',m=>(m.wins||0)>=2,'Win two runs.'],
+ ['vault','The whole shelf','Every relic your complexity reaches is offered at the start.',m=>(m.wins||0)>=4||anyAscent(m),'Win four runs, or clear any ascension rung.']
+]
+const unlocked=id=>!!unlocks.find(u=>u[0]===id)?.[3](meta)
+const unlockIds=()=>unlocks.filter(u=>u[3](meta)).map(u=>u[0])
+// The relics offered before the run begins. Three to start, six once a run has
+// been won, and eventually the whole shelf — which is still filtered by
+// complexity, so Elementary is never offered a relic it cannot be taught.
+//
+// The first three are the original trio and stay first, so a returning player
+// finds what they already know in the place they left it.
+const BOONS=['shift','prism','ink','edge','mirror','echo']
+const boonPool=(t=grade())=>{
+ if(!unlocked('relic'))return []
+ if(unlocked('vault'))return relicPool(t)
+ return BOONS.slice(0,unlocked('shelf')?6:3).filter(k=>(relicGrade[k]??0)<=t)
+}
+// Prepared cards. Every value here is ABSENT from `starter`, which tops out at
+// 10 — a prepared card that duplicated an existing face value would be a
+// marginal upgrade rather than a new reach, and reaching further up a sequence
+// is the thing a deck cannot otherwise buy.
+//
+// One per suit, so the choice is never also a choice about which suit to
+// starve. The suit bonus matches a reward card rather than a starter card,
+// because this is earned.
+const preparedCards=[
+ ['twin','Twin Pillar','An 11 of swords. Reaches the Lucas and Pell terms that no starting card can.',{v:11,k:0,p:4}],
+ ['clock','Clock Face','A 12 of shields. Lands on the oblong and abundant numbers.',{v:12,k:1,p:4}],
+ ['ember','Thirteenth','A 13 of flames. The Fibonacci and Tribonacci term the deck is missing.',{v:13,k:2,p:4}]
+]
+const preparedCard=id=>preparedCards.find(c=>c[0]===id)
 function skillOptions(){
  let s=state,p=s.journey
  if(!p||s.job==null||s.mode!=='road'||![2,4].includes(s.floor)||p.skills.length>=s.floor/2)return []
@@ -881,68 +1429,55 @@ function skillOptions(){
  return pair
 }
 function studyPath(id){if(skillOptions().includes(id))state.journey.skills.push(id)}
+// Build one trial: pick a question for the current complexity, shuffle its
+// options and report where the answer landed.
+//
+// The generators live in `trialAsks` and are aligned by index with
+// `lessonsOfRoad`, so this function no longer branches on which trial it is —
+// which is the whole point of the restructure. Adding a trial is one row and
+// one generator entry, not a new arm in four `if(index===...)` chains.
+//
+// The returned shape is unchanged: [title, question, options, answerIndex,
+// explanation, relic]. Every caller — `trialStage`, `roadside`, `currentTrial`
+// and four test suites — reads that tuple, and none of them needs to know that
+// the questions behind it are now generated differently.
 function puzzle(index){
- // Vary the numbers but keep the concept, worked answer and relic linked.
- let [title,,,,,r]=lessonsOfRoad[index],n=2+roll(8),v=1+roll(6)
- let opts,answer,why,q
- if(grade()===0){
-  // Same three concepts, asked without algebra.
-  if(index===0){
-   let k=2*n
-   answer=(k+1)+' and '+(k+3);opts=[answer,k+' and '+(k+2),k+' and '+(2*k)]
-   q='Which pair has no shared factor bigger than 1?'
-   why=answer+' are both odd, so 2 cannot divide them, and they are only 2 apart. Both other pairs are even.'
-  }else if(index===1){
-   q='You count around a 7-hour clock starting at 0. Where do you stop after '+(7*n+v)+' steps?'
-   answer=v;opts=[v,(v+1)%7,(v+3)%7]
-   why='Every 7 steps brings you back to 0. Take away '+n+' full loops and '+v+' steps are left.'
-  }else{
-   let k=1+roll(5)
-   q='The squares are 1, 4, 9, 16, 25, 36. How much is added to get from '+(k*k)+' to '+((k+1)*(k+1))+'?'
-   answer=2*k+1;opts=[answer,answer+2,Math.max(1,answer-2)]
-   why=(k+1)+' × '+(k+1)+' = '+((k+1)*(k+1))+' and '+k+' × '+k+' = '+(k*k)+'. The gap is '+(2*k+1)+', and every such gap is odd.'
-  }
-  opts=shuffle(opts)
-  return [title,q,opts.map(String),opts.indexOf(answer),why,r]
- }
- let variant=roll(3)
- if(variant===1){
-  if(index===0){
-   q='What is the greatest common divisor of '+(3*n)+' and '+(5*n)+'?';answer=n;opts=[n,2*n,3*n]
-   why='Remove the shared factor '+n+' and you are left with 3 and 5, which are coprime.'
-  }else if(index===1){
-   q='A hand starts at '+v+' on a dial marked 0–6. After '+(n*7+3)+' ticks, where is it?';answer=(v+3)%7;opts=[answer,(answer+2)%7,(answer+4)%7]
-   why='Skip '+n+' whole turns of the dial. The final 3 ticks take you from '+v+' to '+answer+'.'
-  }else{
-   q='The square numbers have a constant second difference. What comes after '+range(3,k=>(n+k)**2).join(', ')+'?';answer=(n+4)**2;opts=[answer,answer-2,answer+2]
-   why='Add the next odd border of '+(2*(n+4)-1)+' to '+(n+3)**2+' to get '+answer+'.'
-  }
- }else if(variant===2){
-  if(index===0){
-   q='Which pair has greatest common divisor '+n+'?';answer=n+' and '+2*n;opts=[answer,2*n+' and '+4*n,n+' and '+(n+1)]
-   why='The smaller value '+n+' divides both members. No larger number can divide the smaller one.'
-  }else if(index===1){
-   q='Which remainder does '+(n*7+v)+' leave when divided by 7?';answer=v;opts=[v,(v+2)%7,(v+5)%7]
-   why='Subtract '+n+' groups of 7 to leave '+v+'.'
-  }else{
-   q='Which is the next gap between successive cubes after '+[n,n+1,n+2].map(x=>(x+1)**3-x**3).join(', ')+'?'
-   answer=(n+4)**3-(n+3)**3;opts=[answer,answer-6,answer+6]
-   why='The gaps are a quadratic sequence. Their differences grow by 6 each time. The next gap is '+(n+4)+'³ − '+(n+3)+'³ = '+answer+'.'
-  }
- }else if(index===0){
-  let k=2*n
-  q='Which value is coprime to '+k+'?';answer=k+1;opts=[k+2,k*2,answer]
-  why='Consecutive integers '+k+' and '+answer+' differ by 1, so any common divisor must divide 1. The other two choices are even.'
- }else if(index===1){
-  q='Which value leaves remainder '+v+' when divided by 7?';answer=7*n+v;opts=[answer,answer-1,answer+1]
-  why=answer+' = 7 × '+n+' + '+v+'. Removing '+n+' whole cycles leaves '+v+'.'
- }else{
-  let series=range(4,x=>n*x*x+v)
-  q='Find the constant second difference of '+series.join(', ')+'.';answer=n*2;opts=[n,answer,3*n]
-  why='First differences are '+[3*n,5*n,7*n].join(', ')+'. Subtract neighbors again to get '+answer+'.'
- }
- opts=shuffle(opts)
- return [title,q,opts.map(String),opts.indexOf(answer),why,r]
+ let row=lessonsOfRoad[index],gen=trialAsks[index]
+ // A trial with no generator falls back to its authored row rather than
+ // throwing. `trial-test` forbids that state, so this is a belt on a brace.
+ if(!gen)return row.slice()
+ let {q,answer,opts,why}=grade()===0?gen.easy():gen.asks[roll(gen.asks.length)]()
+ // Locate the answer AFTER shuffling, by value. A generator never has to know
+ // or state which position it ended up in, which is one fewer thing that can
+ // be authored wrong — and the earlier code's habit of listing the answer first
+ // and trusting `indexOf` is exactly what this preserves.
+ let shown=shuffle(opts).map(String)
+ return [row[0],q,shown,shown.indexOf(String(answer)),why,row[5]]
+}
+// The trials a run will meet, drawn once so the draw is seeded and the three
+// are distinct. Stored on the state because the alternative — deriving it from
+// the floor — is what limited the game to three trials in a fixed order.
+//
+// Falls back to [0,1,2] for a save written before the pool existed, which is
+// precisely the old behaviour: oak at floor 2, dial at 4, chart at 6.
+const TRIAL_SLOTS=3
+// EVERY trial, at every complexity, and the relic grade deliberately does not
+// gate this. Each trial has an `easy` form written for Elementary, which is the
+// whole reason that branch exists — filtering by the relic would have taken the
+// star chart and the orrery away from the tier their simplified questions were
+// written for. A trial whose relic is above the tier still pays: `roadside`
+// already substitutes an affordable relic, and has since before this pool.
+const trialPool=()=>lessonsOfRoad.map((_,i)=>i)
+// Three distinct trials, drawn from the seeded stream. Distinct matters: the
+// reward is a relic, and meeting the same trial twice in one run would offer
+// the same relic twice, which `roadside` can only answer with gold.
+function drawTrials(){
+ let pool=trialPool()
+ let picks=shuffle(pool).slice(0,TRIAL_SLOTS)
+ // Only reachable if the table were ever shorter than three rows. Top up rather
+ // than leave a floor with no trial on it.
+ while(picks.length<TRIAL_SLOTS)picks.push(pool[picks.length%pool.length]??0)
+ return picks
 }
 function currentTrial(){return state.journey?.puzzle??lessonsOfRoad[state.event]}
 
@@ -953,6 +1488,9 @@ function roadside(answer){
  s.solved=answer
  if(answer===-1){heal(10);s.eventResult='You rested and recovered up to 10 HP.'}
  else if(answer===correct){
+  // Counted for the Keeper's reveal. A run that answers all three correctly has
+  // demonstrated the thing the tower is about, which is the condition it opens on.
+  s.trialsRight=(s.trialsRight||0)+1
   let prize=(relicGrade[relic]??0)<=grade()?relic:relicPool().find(k=>!has(k))
   if(!prize||has(prize)){s.gold+=25;s.eventResult='Correct! You own this relic, so take 25 gold.'}
   else{s.relics.push(prize);s.eventResult='Correct! You gained '+relics[prize][0]+'.'}
@@ -1015,7 +1553,11 @@ function buildMap(){
   // see the next row, and the final branching row is kept narrow so the funnel
   // into the boss is not a cliff.
   let w=r===last-1?2:2+roll(2)
-  rows[r]=Array.from({length:w},(_,i)=>({f,t:i===0?'battle':i===w-1?'elite':'battle',e:[]}))
+  // Column 0 stays an ordinary battle at every rung. It is the route a player
+  // who ignores the map walks, and the comment above is explicit that it has to
+  // remain coherent — turning it elite would make "ignore the map" unplayable
+  // rather than merely unambitious.
+  rows[r]=Array.from({length:w},(_,i)=>({f,t:i===0?'battle':ascHas('allElite')||i===w-1?'elite':'battle',e:[]}))
  }
  rows[last]=[{f:s.boss,t:'boss',e:[]}]
  // Edges. Node i reaches the contiguous window [lo_i, hi_i] of the next row, and
@@ -1062,8 +1604,41 @@ function newGame(hard=false,boon='',job=null,stages=5,mode=hard?'hard':'normal',
  // later would equip eight sequences from the tier's full pool and then narrow
  // everything else, which is the one wrong answer that still looks plausible.
  let lesson=Array.isArray(opts.lesson)&&opts.lesson.length>=LESSON_MIN?opts.lesson.slice().sort((a,b)=>a-b):null
- state={planning,tier,lesson,seed:opts.seed||0,rng:seedState,mode:'battle',boss:shuffle(bossPool(tier))[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,relics:boon?[boon]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
- state.patterns=seqPool(tier).slice(0,8)
+ // The rung is clamped to what this scholar has actually unlocked, so a hand-
+ // edited save or a stale planner cannot start a run at a rung the ladder has
+ // not opened. A run with no scholar cannot ascend at all: the ladder is per
+ // class, and `recordAscent` would have nowhere to write the result.
+ let asc=job==null?0:Math.max(0,Math.min(Math.trunc(opts.asc||0),ascCap(job)))
+ // Checked against the COMPLEXITY, not against the unlocks. `boon` is an
+ // explicit argument — a caller that names a relic means it, and `test.cjs`
+ // opens a relic-exhaustion run with `newGame(false,'ink')` for exactly that
+ // reason. What a tier cannot teach it still must not hand out, because the
+ // codex would have no entry for it.
+ //
+ // The unlock gate lives in `preparations()`, which is the only place a PLAYER
+ // chooses one, and the only place where "have you earned this" is the question.
+ let gift=boon&&relicPool(tier).includes(boon)?boon:''
+ state={planning,tier,lesson,asc,seed:opts.seed||0,rng:seedState,mode:'battle',boss:shuffle(bossPool(tier))[0],hard,deck:starter.map(([v,k],id)=>({v,k,id,p:1})),serial:18,relics:gift?[gift]:[],max:44,hp:44,gold:20,floor:1,seen:[],total:0,longest:0,route:[],castsMade:0}
+ // Set before `patterns`, which is dealt from it.
+ if(scholars[job]&&jobPool(tier).includes(job))state.school=job
+ // The preparations a finished run paid for. Recorded on the state so the
+ // end-of-run screen can report what THIS run newly opened rather than what is
+ // open now — the two differ by exactly the run being summarised.
+ state.had=unlockIds()
+ // Same rule as the relic above: shape is checked here, entitlement is checked
+ // in the planner. A caller naming a prepared card gets it.
+ let card=preparedCard(opts.card)
+ // card[3], not card[2]. Index 2 is the description, and spreading a string
+ // yields a character-indexed object that passes every length check and holds
+ // no card — which is exactly how `unlock-test` found this.
+ if(card)state.deck.push({...card[3],id:state.serial++})
+ state.patterns=lesson||state.school==null?seqPool(tier).slice(0,8):loadout(tier)
+ // The ninth sequence has to be inside this scholar's pool and outside the
+ // eight already equipped, or it is either unshowable or a no-op.
+ if(draftPool(tier).includes(opts.extra)&&!state.patterns.includes(opts.extra))state.patterns.push(opts.extra)
+ // Drawn here, inside the seeded stream and before `startJourney`, so one seed
+ // replays the same three trials in the same order as everything else it fixes.
+ state.trials=drawTrials()
  if(stages===7||job!=null){
   state.stages=stages;migrate()
  }
@@ -1079,8 +1654,9 @@ const has=id=>state.relics.includes(id)
 const cap=()=>has('loop')?3:2
 function health(f,floor=state.floor,elite=false){
  if(state.journey){
-  let base=isBoss(f)?({5:196,10:184,11:199})[f]:[0,44,73,88,105,123,140][floor]+(floor===1?0:foes[f][1]-56)
-  return Math.ceil(base*levels[state.journey.mode][3]*gradeHP[grade()]*(elite?1.16:1))
+  let base=isBoss(f)?bossHP(f):[0,44,73,88,105,123,140][floor]+(floor===1?0:foes[f][1]-56)
+  let climb=1+ascSum('hp')+(isBoss(f)?ascSum('bossHp'):0)
+  return Math.ceil(base*levels[state.journey.mode][3]*gradeHP[grade()]*(elite?1.16:1)*climb)
  }
  if(state.stages===7){
   let base=foes[f][1]+(isBoss(f)?66:Math.max(0,floor-2)*14)
@@ -1092,6 +1668,9 @@ function battle(f,elite=false){
  initLens(s)
  for(let k of ['weak','reflect','burn','bank','prior','extra','echo','guard'])s[k]=0
  s.projected=null;s.lastHits=[];s.fired=[];s.charges=recharge(s);s.step=0;s.broken=false;s.mode='battle';s.focus=null;s.focusUsed=false;s.tried=null;s.foe=f;s.elite=elite;s.life=s.full=health(f,s.floor,elite);s.turn=0;s.route.push(f);s.pile=shuffle(s.deck.map(c=>c.id));s.hand=[];s.used=[]
+ // The Nameless Ordinal's memory lasts one battle, not one turn and not one
+ // run. Cleared here with everything else that is per-fight.
+ s.named=[]
  if(s.journey){
   let p=s.journey
   Object.assign(p,{hits:0,cycle:0,damage:0,previousOp:null,first:p.pending??0,pending:null})
@@ -1099,11 +1678,27 @@ function battle(f,elite=false){
  if(f===1&&!s.hard&&(!s.journey||s.journey.mode==='study'||!meta.wins)){s.pile=s.pile.filter(i=>i>=7).concat([6,5,4,3,2,1,0])}
  turn()
 }
-function angry(){return state.foe===5&&state.life*2<=state.full}
+// Rage is The Last King's signature, and the final rung hands it to every boss.
+// Reading it through one predicate rather than `foe===5` is what makes that a
+// one-word change here instead of a hunt through `threat` and `intent`.
+function angry(){return (state.foe===5||ascHas('rage')&&isBoss(state.foe))&&state.life*2<=state.full}
+// The borrowed half of the king's rage: 5 attack and 8 armor, for a boss that
+// got it from rung 20 rather than from its own design. Returns 0 for the king,
+// whose `threat` case already pays it, and 0 for everything that is not a boss.
+const RAGE_ARMOR=8
+function rageEdge(f=state.foe,after=null){
+ if(!ascHas('rage')||f===5||!isBoss(f)||state.broken||after?.counter)return 0
+ let life=state.life-(after?.loss||0)
+ return life>0&&life*2<=state.full?5:0
+}
 function intent(after=null){
  let {foe:f,turn:t,elite,floor,hard}=state,p=foes[f][2]
  let bonus=state.broken||after?.counter?0:threat().bonus
  if(after&&f===5&&!state.broken&&!after.counter&&(state.life-after.loss)*2<=state.full)bonus=5
+ // The Last King carries its rage inside `threat` case 5. A boss that only has
+ // rage because of the final rung has no case of its own, so it is added here —
+ // and only for those, or the king would be charged for it twice.
+ bonus+=rageEdge(f,after)
  let weak=(state.weak||0)+(after?.fx?.weak||0)
  if(state.journey){
   let rank=levels[state.journey.mode][4]
@@ -1113,7 +1708,7 @@ function intent(after=null){
   // not quietly soften Study and Expedition too.
   let surcharge=rank>0?Math.round((rank+extra)*gradeSurcharge[grade()]):rank+extra
   let late=Math.max(0,t-(isBoss(f)?7:5))*(rank>0?3:2)
-  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?2:0)+surcharge+gradeAtk[grade()]+[0,0,2,4,8,11,12,7][floor]+(after?.goal?0:danger())+late-weak)
+  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?2+ascSum('elite'):0)+surcharge+gradeAtk[grade()]+[0,0,2,4,8,11,12,7][floor]+(after?.goal?0:danger())+late+ascSum('atk')-weak)
  }
  return Math.max(0,p[(t-1)%p.length]+bonus+(elite?3:0)+(hard?3:0)+(f===1?0:2)+(state.stages===7?(isBoss(f)?5:Math.ceil(1.7*Math.max(0,floor-2))):!isBoss(f)?2*Math.max(0,floor-2):0)+Math.max(0,t-5)*3-weak)
 }
@@ -1126,7 +1721,8 @@ function turn(){
  let ash=miss&&f===3&&threat().open,stolen=miss&&f===10
  s.step=miss?(s.step||0)+1:0
  s.broken=false;s.indexSpent=false;s.indexMode=s.preferIndex??true;s.turn++
- s.block=s.bank||0;s.bank=0;s.reflect=0;s.weak=0;s.armor=threat().armor
+ s.block=s.bank||0;s.bank=0;s.reflect=0;s.weak=0
+ s.armor=threat().armor+(rageEdge()?RAGE_ARMOR:0)
  s.casts=cap()-(stolen?1:0);s.startCasts=s.casts;s.shift=has('shift')?2:1;s.double=1;s.redraw=1
  if(s.journey){
   s.journey.restored=false;s.journey.mended=false
@@ -1247,23 +1843,48 @@ function endTurn(){
  discard(s.hand.map(c=>c.id));turn()
  return loss
 }
+// A win on Master opens the ladder for the scholar who did it; a win ON the
+// ladder records the rung. Both are per-scholar by design — the request was an
+// ascension for each class, so an Analyst's climb says nothing about a
+// Geometer's, and three scholars means three ladders to walk.
+//
+// `Math.max` rather than assignment: replaying rung 4 after clearing 11 must not
+// cost you rungs 5 through 11.
+function recordAscent(){
+ let s=state,job=s.job
+ if(job==null||s.journey?.mode!=='master')return
+ meta.ascension??={}
+ meta.ascension[job]=Math.max(meta.ascension[job]??0,ascLevel(s))
+}
 function win(){
  let s=state
  closeFloor(true)
  meta.best=Math.max(meta.best,s.floor)
- if(s.floor===finalFloor()){s.mode='won';meta.wins++;return}
+ if(s.floor===finalFloor()){
+  s.mode='won';meta.wins++
+  recordAscent()
+  return
+ }
  s.earned=(s.elite?36:18)+(has('ink')?10:0);s.gold+=s.earned
  if(has('ink'))heal(4)
  let pool=shuffle(relicPool().filter(k=>!has(k)))
  if(s.elite&&pool.length){s.bonus=pool.shift();s.relics.push(s.bonus)}else s.bonus=null
  // A small catalogue can be learned out entirely, so the draft slot has to
  // survive having nothing left to teach.
- let choices=shuffle(seqPool().filter(i=>!s.patterns.includes(i)))
- let id=[s.tried,s.projected,choices[0]].find(i=>i!=null&&!s.patterns.includes(i))
- s.alt=s.projected!=null&&s.projected!==id?s.projected:choices.find(i=>i!==id)
+ let choices=shuffle(draftPool().filter(i=>!s.patterns.includes(i)))
+ // Trying or indexing a sequence nominates it for the draft, but only if this
+ // scholar can own it. A lesson has no schools to respect.
+ let fits=i=>i!=null&&!s.patterns.includes(i)&&(!!s.lesson||canOwn(i))
+ let id=[s.tried,s.projected,choices[0]].find(fits)
+ s.alt=fits(s.projected)&&s.projected!==id?s.projected:choices.find(i=>i!==id)
  if(s.alt==null)delete s.alt
  s.gifts=[{type:'relic',id:pool.shift()},id==null?{type:'vitality'}:{type:'pattern',id},{type:'card',v:shuffle([1,2,3,4,5,6,8,9,11,12,13,16])[0],k:roll(3),p:4}]
  if(!s.gifts[0].id)s.gifts[0]={type:'vitality'}
+ // Narrow the draft from the back, so the relic — the choice a run is actually
+ // built around — is the last thing a rung takes away. Never below one, because
+ // a reward screen with nothing on it is a bug that looks like a rule.
+ let keep=Math.max(1,s.gifts.length-ascSum('gifts'))
+ s.gifts=s.gifts.slice(0,keep)
  s.shop=pool.shift()
  s.mode='reward'
 }
@@ -1276,7 +1897,10 @@ function reward(index){
  else if(g.type==='relic')s.relics.push(g.id)
  else s.deck.push({v:g.v,k:g.k,p:g.p,id:s.serial++})
  s.mode='road';s.bought=[];s.solved=null;s.event=null
- if(s.stages===7&&[2,4,6].includes(s.floor))s.event=s.floor/2-1
+ // The floor still decides WHICH SLOT, so trials remain on floors 2, 4 and 6.
+ // What changed is that the slot now indexes the trio this run drew instead of
+ // being the trial number itself.
+ if(s.stages===7&&[2,4,6].includes(s.floor))s.event=(s.trials??[0,1,2])[s.floor/2-1]
  openRoad()
  if(s.journey){
   let p=s.journey
@@ -1389,17 +2013,59 @@ function openRoad(){
   used.push(n.g)
  }
 }
-function restAmount(){return state.journey?.mode==='master'?6:state.journey?.mode==='hard'?8:12}
+function restAmount(){
+ let base=state.journey?.mode==='master'?6:state.journey?.mode==='hard'?8:12
+ return ascHas('grim')?Math.max(1,Math.floor(base/2)):base
+}
 const prices={rest:18,forge:20,remove:16,shop:32}
+// Every read of a price goes through here, so a rung can move all four at once
+// without the camp screen and `buy` drifting apart on what something costs.
+const cost=k=>Math.round(prices[k]*(1+ascSum('price')))
 function buy(k,id){
- let s=state;if(s.mode!=='road'||s.gold<prices[k]||s.bought.includes(k))return
+ let s=state;if(s.mode!=='road'||s.gold<cost(k)||s.bought.includes(k))return
  let c=s.deck.find(c=>c.id===id)
  if(k==='rest')heal(restAmount())
  else if(k==='forge'&&c)c.p+=3
  else if(k==='remove'&&c)s.deck=s.deck.filter(x=>x!==c)
  else if(k==='shop'&&s.shop)s.relics.push(s.shop)
  else return
- s.gold-=prices[k];s.bought.push(k)
+ s.gold-=cost(k);s.bought.push(k)
+}
+// Which secret boss, if any, this run has earned. Checked at the threshold of
+// the final floor and nowhere earlier — see `onward`.
+//
+// ── WHY THE CONDITIONS ARE RUN STATE AND NOT PROFILE STATE ────────────────
+//
+// Both read what THIS climb did, not what the player has ever done. A secret
+// boss gated on `meta` would appear on a run that did nothing to deserve it and
+// then appear on every run afterwards, which makes it scenery rather than a
+// secret. These have to be re-earned each time.
+//
+// The tier check is not decoration: `tier-test` asserts no foe above the
+// current complexity is ever fought, and a secret that ignored it would be the
+// one way to break that guarantee.
+function revealed(){
+ let s=state
+ if(!s.journey||s.stages!==7)return null
+ let open=f=>foeGrade[f]<=grade()?f:null
+ // ── WHY THE KEEPER NEEDS BOTH HALVES ──────────────────────────────────
+ //
+ // "Three correct trials" alone was the first cut, and `TRIALS=1 npm run
+ // balance` showed it firing on 60 runs out of 60 — a competent player answers
+ // three quizzes every time, so the Keeper became the default final boss and
+ // masked the other secret completely. A secret has to be reachable on purpose
+ // and not by competence alone, so it now also wants every equipped sequence
+ // used: answer everything it asked AND play everything you brought.
+ //
+ // `seen` is appended on each primary hit, so the second half is a record of
+ // use rather than of intent. It also tightens as a run drafts more sequences,
+ // which is the right direction — a bigger loadout is a bigger promise.
+ if((s.trialsRight||0)>=TRIAL_SLOTS&&s.patterns.length&&s.patterns.every(i=>s.seen.includes(i)))return open(14)
+ // The Ordinal answers to the Atlas. Twelve links in one run is above what the
+ // strongest simulated policy averages, and the link mechanic only exists from
+ // College upward — which is exactly where `foeGrade` puts this boss anyway.
+ if((s.links?.length||0)>=SECRET_LINKS)return open(15)
+ return null
 }
 function onward(index){
  let s=state,node=s.ahead?.[index]
@@ -1410,5 +2076,15 @@ function onward(index){
  // the route walked and `openRoad` can ask the right node what it reaches.
  s.at=s.map[s.floor+1].indexOf(node)
  s.taken=[...(s.taken||[]),s.at]
- s.floor++;battle(node.f,node.t==='elite')
+ s.floor++
+ // The substitution happens HERE, on the threshold, and not when the map is
+ // built. The camp screen has already named the ordinary boss and shown its
+ // health; that promise being broken as you walk through the door is the entire
+ // effect, and swapping any earlier would print the secret on the route map.
+ let f=node.f
+ if(s.floor===finalFloor()&&isBoss(f)){
+  let secret=revealed()
+  if(secret!=null)f=s.boss=s.secret=secret
+ }
+ battle(f,node.t==='elite')
 }

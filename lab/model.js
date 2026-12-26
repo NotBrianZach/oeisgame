@@ -33,7 +33,8 @@ const BalanceLab = (() => {
     limit = capSize
     match = limit ? capped : original
     newGame(false,relic,c.job,7,c.mode,false,{tier:c.tier,seed})
-    state.patterns.push(...extra)
+    // A preset can name something this scholar already opens with.
+    state.patterns.push(...extra.filter(i=>!state.patterns.includes(i)))
     return state
   }
 
@@ -242,7 +243,14 @@ const BalanceLab = (() => {
     start(c,c.seed,0)
     let x=c.seed
     const pick=a=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return a[Math.floor(x/4294967296*a.length)]}
-    const pool=seqPool().slice(8), treasures=relicPool()
+    // Only what this scholar could really draft: their own school, less the opening.
+    const pool=draftPool().filter(i=>!state.patterns.includes(i)), treasures=relicPool()
+    function fill(genes) {
+      while (genes.extra.length<Math.min(4,pool.length))
+        genes.extra.push(pick(pool.filter(i=>!genes.extra.includes(i))))
+      genes.extra.sort((a,b)=>a-b)
+      return genes
+    }
     function mutate(parent) {
       const genes=parent ? {...parent,extra:[...parent.extra],cards:[...parent.cards]} :
         {extra:[],cards:[pick(offers),pick(offers)],relic:pick(treasures),policy:pick(policies)}
@@ -253,9 +261,7 @@ const BalanceLab = (() => {
         else if (k===6) genes.relic=pick(treasures)
         else genes.policy=pick(policies)
       }
-      while (genes.extra.length<Math.min(4,pool.length))
-        genes.extra.push(pick(pool.filter(i=>!genes.extra.includes(i))))
-      genes.extra.sort((a,b)=>a-b)
+      fill(genes)
       genes.cards.sort((a,b)=>a-b)
       return genes
     }
@@ -288,7 +294,7 @@ const BalanceLab = (() => {
         do {
           g=mutate(parents.length && k<8 && tries++<20 ? pick(parents).genes : null)
           if (!generation && !k && c.tier===3)
-            g={extra:builds.unity.slice(),cards:[1,2],relic:'echo',policy:'adapt'}
+            g=fill({extra:builds.unity.filter(i=>pool.includes(i)),cards:[1,2],relic:'echo',policy:'adapt'})
           key=JSON.stringify(g)
         } while (seen.has(key))
         seen.add(key)
