@@ -1,6 +1,6 @@
 // Schools: every scholar equips and drafts from sequences no other scholar can.
 const assert=require('node:assert'),fs=require('node:fs')
-const src=['engine','lessons'].map(f=>fs.readFileSync('game/'+f+'.js','utf8')).join('\n')
+const src=['engine','lessons','lens'].map(f=>fs.readFileSync('game/'+f+'.js','utf8')).join('\n')
 let pass=0
 const ok=(name,fn)=>{fn();console.log('  ok  '+name);pass++}
 console.log('scholar schools')
@@ -55,6 +55,32 @@ ok('Coprime strike blocks 2, 3, then 6 as complexity rises',()=>{
   s.job=2
   assert.equal(mine-match(cards).block,[2,3,6,6][t],'tier '+t)
  }
+})
+ok('block an ability promises is paid, by numbers and by transforms',()=>{
+ const cards=nums=>nums.map((v,id)=>({v,k:0,p:0,id}))
+ const without=(i,fn)=>{const keep=abilities[i][2];abilities[i][2]=()=>({});try{return fn()}finally{abilities[i][2]=keep}}
+ let checked=0
+ abilities.forEach(([name,,fx],i)=>{
+  const hand=cards(seqs[i][2].slice(0,3)),due=fx(3,hand).block
+  if(!due)return
+  const s=start(0,3);s.indexMode=false;s.patterns=[i]
+  const m=match(hand)
+  assert.equal(m.block-without(i,()=>match(hand).block),due,name)
+  const before=s.block;s.life=s.full=9999;s.hand=hand;const paid=match(hand);cast(hand.map(c=>c.id))
+  assert.equal(s.block-before,paid.block,name+' was not paid exactly once')
+  checked++
+ })
+ assert.ok(checked>=6,'expected at least six block abilities')
+ // Doubling 2, 4, 6 gives 4, 8, 12.
+ const s=start(0,3),hand=cards([2,4,6]),spec={op:5,target:58}
+ assert.equal(castPreview(hand,spec).block-without(58,()=>castPreview(hand,spec).block),4)
+})
+ok('every effect an ability grants has a label',()=>{
+ start(0,3)
+ abilities.forEach(([name,,fx],i)=>{
+  const hand=seqs[i][2].slice(0,3).map((v,id)=>({v,k:id%3,p:0,id}))
+  assert.ok(!fxText(fx(3,hand)).includes('undefined'),name+' has an unlabelled effect')
+ })
 })
 ok('a lesson replaces the schools',()=>{
  const lesson=[1,7,8,9,12,13,20,22,23]

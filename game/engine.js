@@ -845,6 +845,10 @@ function suitBonus(m,cards){
 }
 function finishCast(m,cards,source=[]){
  let s=state
+ // Block from an ability is ordinary block for this cast, so it joins the total
+ // here, where numbers and transforms meet. It stays in `fx` only so the effect
+ // line can name it: `resolveEffects` must not pay it a second time.
+ m.block+=m.fx.block||0
  addMath(m,cards,source)
  let fx=m.fx,answer=m.counter=counter(m.nums,cards,m)
  if(answer){

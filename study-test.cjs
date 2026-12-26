@@ -44,6 +44,8 @@ assert(matches([1,1,2,5]).has(16))
 assert.equal(reason(24,6),'13 − 7 = 6 was already visited. 13 + 7 = 20.')
 assert.equal(seqs[17][2][5],7)
 assert.equal(seqs[32][2][4],9)
+assert(repeats(51,3,2),'2, 4 occurs more than once in the prime gaps')
+assert(!repeats(6,0,3),'1, 4, 9 occurs once in the squares')
 delete state.focus;delete state.focusUsed;delete state.tried
 let opening=match(state.hand.filter(c=>[2,3,5].includes(c.v)))
 assert.equal(opening.dmg,16)

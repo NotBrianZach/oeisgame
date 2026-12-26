@@ -93,9 +93,15 @@ function labels(i,j,n,mark=true){
   return '<span class="'+(mark&&idx>=j&&idx<j+n?'selected':idx===j+n?'following':'')+'">'+x+'</span>'
  }).join('')+(end<a.length?'…':'')+'</div>'
 }
+// Whether these terms also sit somewhere else in the sequence. Read from the
+// terms, so a new sequence with repeated values needs no entry in a list.
+function repeats(i,j,n){
+ let a=seqs[i][2],key=signature(a.slice(j,j+n))
+ return a.some((_,k)=>k!==j&&k+n<=a.length&&signature(a.slice(k,k+n))===key)
+}
 function detailsFor(i,j,n){
  let a=seqs[i][2],offset=lessons[i][1]
- return labels(i,j,n)+'<div class="index">Term indices '+(offset+j)+'–'+(offset+j+n-1)+(i===24||i===36||i===37?' · First matching stretch shown':'')+'</div>'+
+ return labels(i,j,n)+'<div class="index">Term indices '+(offset+j)+'–'+(offset+j+n-1)+(repeats(i,j,n)?' · First matching stretch shown':'')+'</div>'+
  (j+n<a.length?'<div class="next"><b>Next term · '+a[j+n]+'</b><small>'+reason(i,j+n)+'</small></div>':'<p>End of the included stretch. See the OEIS entry for more terms.</p>')
 }
 function lesson(i,pos){

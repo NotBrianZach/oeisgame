@@ -2,7 +2,7 @@
 const pretty=v=>v.toLocaleString('en-US')
 const nAt=(i,page)=>lessons[i][1]+page
 function fxText(f){
- const words={echo:'next damage',guard:'next block',bank:'block next turn',draw:'draw',weak:'weaken',burn:'burn',reflect:'reflect',heal:'heal',shift:'Shift',double:'Double',redraw:'Redraw',gold:'gold',returnCard:'Recover a card',shatter:'Shatter armor',pierce:'Pierce armor'}
+ const words={echo:'next damage',guard:'next block',block:'block now',bank:'block next turn',draw:'draw',weak:'weaken',burn:'burn',reflect:'reflect',heal:'heal',shift:'Shift',double:'Double',redraw:'Redraw',gold:'gold',returnCard:'Recover a card',shatter:'Shatter armor',pierce:'Pierce armor'}
  return Object.entries(f).filter(([,v])=>v).map(([k,v])=>['returnCard','pierce','shatter'].includes(k)?words[k]:k==='draw'?'Draw '+v:v+' '+words[k]).join(' · ')
 }
 function abilityNote(i){
