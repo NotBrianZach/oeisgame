@@ -923,7 +923,52 @@ function adventurer(job){
 //
 // So: the number exists before it is needed, which is the only time it can be
 // added for free. Version 1 is implicit — any save written before this field.
-const SAVE_VERSION=3
+const SAVE_VERSION=5
+// Version 4 was written by a different build, which aireadalong.com served for a
+// while. It shares the first forty-three sequences and fifty-one links with this
+// one, then appended its own, so the same number names a different sequence there.
+// These are its extra entries in order, by A-number and by the pair each link
+// joined. Whatever this build does not have maps to nothing.
+const V4_SEQS=['000005','000010','000203','001906','000984','000166','005448','001844','005900']
+const V4_LINKS=[['000005','000040'],['000010','000040'],['000203','005101'],['001906','000045'],['000984','000108'],['000166','000142'],['005448','000217'],['000290','001844'],['005900','001844'],['000041','000045']]
+function fromV4(s){
+ const at=id=>seqs.findIndex(x=>x[1]===id)
+ const seq=i=>{let k=i==null?-1:i<43?i:at(V4_SEQS[i-43]);return k<0?null:k}
+ const link=j=>{
+  if(j<51)return j
+  let pair=V4_LINKS[j-51]?.map(at),k=pair?links.findIndex(l=>l[0]===pair[0]&&l[1]===pair[1]):-1
+  return k<0?null:k
+ }
+ const all=(list,to)=>[...new Set((list||[]).map(to).filter(x=>x!=null))]
+ for(let k of ['known','practiced'])if(meta[k])meta[k]=all(meta[k],seq)
+ if(meta.links)meta.links=all(meta.links,link)
+ for(let k of ['links','fired'])if(s[k])s[k]=all(s[k],link)
+ for(let k of ['seen','named','lastHits'])if(s[k])s[k]=all(s[k],seq)
+ for(let k of ['focus','tried','projected'])if(s[k]!=null)s[k]=seq(s[k])
+ if(s.lens!=null){
+  let k=seq(s.lens)
+  // Clearing it lets initLens choose again. A spent Index stays spent.
+  s.lens=k;s.page=k==null?0:wrap(s.page||0,seqs[k][2].length)
+ }
+ // A lesson is a list somebody chose, so it is only topped up to stay playable.
+ if(s.lesson){
+  s.lesson=all(s.lesson,seq)
+  for(let i=0;i<seqs.length&&s.lesson.length<LESSON_MIN;i++)if(seqGrade[i]<=s.tier&&!s.lesson.includes(i))s.lesson.push(i)
+  s.lesson.sort((a,b)=>a-b)
+ }
+ // A spell or a reward that no longer exists becomes another one, the scholar's
+ // own first, so nobody comes back to a smaller spellbook.
+ let gifts=s.gifts||[],spells=gifts.filter(g=>g.type==='pattern')
+ let kept=all([...(s.patterns||[]),...spells.map(g=>g.id),s.alt],seq)
+ let own=s.job==null?[]:draftPool(s.tier,s.job,s.lesson),pool=[...new Set([...own,...draftPool(s.tier,null,s.lesson)])].filter(i=>!kept.includes(i))
+ const swap=i=>seq(i)??pool.shift()
+ if(s.patterns)s.patterns=s.patterns.map(swap).filter(i=>i!=null)
+ for(let g of spells){
+  g.id=swap(g.id)
+  if(g.id==null){g.type='vitality';delete g.id}
+ }
+ if(s.alt!=null){s.alt=swap(s.alt);if(s.alt==null)delete s.alt}
+}
 function migrate(){
  let s=state
  // Absent means version 1, which is every save written before the field existed.
@@ -933,6 +978,7 @@ function migrate(){
  // Complexity predates nothing: a save without it kept Index and the Atlas.
  s.tier??=GRADE_DEFAULT
  s.seed??=0
+ if(s.v===4)fromV4(s)
  if(s.rng)setSeed(s.rng)
  // Ascension arrived at version 3. A run in progress from before it is a run at
  // rung 0, which is every run the game used to have — so the default is the old
