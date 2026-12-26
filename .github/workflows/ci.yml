@@ -16,6 +16,16 @@ jobs:
       - run: npm test
       # Balance Lab loads the same engine and pins figures that a balance change moves.
       - run: node lab/test.cjs
+  # Opens the game several times in a real Chrome. The service worker only takes
+  # over from the second visit, so nothing else here would notice it failing.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run test:browser
   balance:
     runs-on: ubuntu-latest
     steps:

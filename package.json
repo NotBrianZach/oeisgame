@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "test": "node test.cjs && node index-test.cjs && node study-test.cjs && node enemy-test.cjs && node expedition-test.cjs && node journey-test.cjs && node music-test.cjs && node tier-test.cjs && node seed-test.cjs && node map-test.cjs && node guide-test.cjs && node dispatch-test.cjs && node offline-test.cjs && node lesson-test.cjs && node ascension-test.cjs && node trial-test.cjs && node unlock-test.cjs && node boss-test.cjs && node school-test.cjs",
+    "test:browser": "node browser-test.cjs",
     "balance": "TALENTS=1 node balance.cjs 75 study normal hard master",
     "ladder": "ASC=0,1,5,10,15,20 TALENTS=1 node balance.cjs 40 master",
     "start": "node --version >/dev/null && echo 'Serving game/ at http://127.0.0.1:8000/' && npx --yes http-server game -p 8000 -a 127.0.0.1 -c-1",

@@ -264,6 +264,12 @@ Run the checks from the repository root with Node.js (tested on Node 20, 22 and 
 npm test
 ```
 
+Open the game repeatedly in a real Chrome, or do the same to a deployed copy by passing its address. This needs Node 22 or newer. GitHub runs it on every pull request, and against the live game every three hours.
+
+```sh
+npm run test:browser
+```
+
 Or individually:
 
 ```sh
