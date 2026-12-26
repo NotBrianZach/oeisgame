@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d1b">
+<title>Balance Lab · Sequencebreaker</title>
+<link rel="stylesheet" href="lab.css">
+<body>
+<header>
+  <div class="wrap hero">
+    <div class="brand"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="24" cy="24" r="18"/><path d="M24 1 31 17 47 24 31 31 24 47 17 31 1 24 17 17Z"/><path d="M24 16 31 24 24 32 17 24Z" fill="currentColor"/>
+    </svg>Sequencebreaker</div>
+    <h1>Balance Lab</h1>
+    <p>Test a draft, replay a climb, or hunt for a broken build.</p>
+  </div>
+</header>
+<nav aria-label="Experiment"><div class="wrap tabs">
+  <button data-kind="draft"><svg viewBox="0 0 24 24"><rect x="9" y="4" width="12" height="17" rx="2"/><path d="M6 18 2 5l9-3M15 9l2 3-2 3-2-3z"/></svg>Draft value</button>
+  <button data-kind="campaign"><svg viewBox="0 0 24 24"><path d="M3 20h6v-5h6v-5h6M4 15V3h10l-2 3 2 3H4"/></svg>Campaigns</button>
+  <button data-kind="overlap"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="6"/><circle cx="16" cy="14" r="6"/><circle cx="12" cy="8" r="6"/></svg>Overlap</button>
+  <button data-kind="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8m-4-4h8"/></svg>Build search</button>
+</div></nav>
+<main class="wrap">
+  <aside>
+    <form class="panel" id="controls">
+      <h2><span class="diamond">✧</span>Experiment</h2>
+      <fieldset id="fields"></fieldset>
+      <button class="run" id="go">▶ &nbsp; Run simulation</button>
+      <progress hidden max="100" value="0" id="meter"></progress>
+      <div id="status" role="status"></div>
+    </form>
+    <details class="rules"><summary>How it works</summary><div id="notes"></div></details>
+  </aside>
+  <section id="report" aria-label="Results"></section>
+</main>
+<footer class="wrap">Sequencebreaker &nbsp; · &nbsp; Local sandbox &nbsp; · &nbsp; No save data used</footer>
+<script src="ui.js"></script>
+</body>
+</html>

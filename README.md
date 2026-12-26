@@ -238,6 +238,10 @@ The MP3s in `game/music/` are ready to play. Serve over HTTP for Web Audio loopi
 
 To edit the composition, install Python 3.10+, NumPy, SciPy and FFmpeg with libmp3lame. Run `python3 compose.py /tmp/sequencebreaker-masters` to regenerate the game tracks and save stereo WAV masters and a continuous MP3 suite in the specified directory. The synths, drums and reverb are generated in code without external samples.
 
+## Balance Lab
+
+[Run the simulator](lab/README.md) to compare draft ranks across all starter hands, replay campaigns with paired seeds, measure sequence overlap and evolve boss builds. The browser and Node runner share the game engine. For a quick test, run `node lab/run.cjs draft --build=unity`. Run `node lab/test.cjs` for the simulator checks.
+
 ## Development
 
 The files in `game/` are the editable source and the complete static game. No build step or dependency installation is required. The artwork is WebP; regenerate it from any source with `ffmpeg -i art.png -c:v libwebp -quality 88`.
