@@ -57,7 +57,13 @@ const lessons=[
  ['Recurrences',2,'P(n) = P(n−2) + P(n−3)','In the block 5, 5, 7, skip 7 and add 5 + 5 to get 10. Then skip 10 and add 5 + 7 to get 12.','With seeds 3, 0, 2 the start is 3, 0, 2, 3, 2, 5. The playable stretch starts at index 2, after the zero.',1],
  ['Recurrences',0,'N(n) = N(n−1) + N(n−3)','A cow has one calf a year from its fourth year on. With herds of 4, 6 and 9, the next year adds 4 calves to reach 13.','The cows that calve this year are those alive three years ago. That is why the rule reaches three places back.',0],
  ['Powers',0,'a(n) = 2ⁿ + 1','A ruler with 8 equal spaces needs 9 marks, counting both ends. Halve every space and the 16 spaces need 17 marks.','The terms 3, 5, 17 and 257 are Fermat primes. A prime of this form above 2 needs an exponent that is a power of two.',2],
- ['Recurrences',3,'a(n) = F(n) − 1','The Fibonacci numbers 1, 1, 2 and 3 total 7. The later Fibonacci number 8 is one more than that.','Each term also adds the previous two and then one more, just as the Leonardo numbers do.',52]
+ ['Recurrences',3,'a(n) = F(n) − 1','The Fibonacci numbers 1, 1, 2 and 3 total 7. The later Fibonacci number 8 is one more than that.','Each term also adds the previous two and then one more, just as the Leonardo numbers do.',52],
+ ['Counting',0,'a(n) = 3n + 2','Share 11 objects among groups of three. Three groups fill and 2 objects are left over.','No square ever appears here. A square leaves remainder 0 or 1 when divided by three.',44],
+ ['Counting',1,'a(n) = 4n','Five cars have 20 wheels. One more car brings the total to 24.','Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too.',4],
+ ['Factors',1,'n = 2ᵏ × a(n), with a(n) odd','Twelve halves to 6 and then 3, so its odd part is 3. Seven is already odd and stays 7.','Every counting number is a power of two times its odd part, in exactly one way.',5],
+ ['Geometry',1,'a(n) = n(n + 3) / 2','A square has 2 diagonals and a pentagon has 5. A hexagon has 6 corners with 3 diagonals each. Halving 18 gives 9.','Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends.',7],
+ ['Geometry',1,'a(n) = ⌈2√n⌉','Six squares fit in a 2 × 3 block. Its border is 10, so half the border is 5. A row of six would need 14.','The best shape stays as close to a square as it can.',6],
+ ['Geometry',5,'Sides a ≤ b ≤ c with a + b > c','Perimeter 9 allows 1-4-4, 2-3-4 and 3-3-3, so the count is 3. Perimeter 10 allows only 2-4-4 and 3-3-4.','The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles.',43]
 ]
 function reason(i,j){
  let a=seqs[i][2],x=a[j],p=a[j-1]??0,q=a[j-2]??0,r=a[j-3]??0,n=lessons[i][1]+j
@@ -127,6 +133,12 @@ function reason(i,j){
  case 54:return j<3?'The first three values are 1.':sum([p,r])
  case 55:return '2^'+n+' + 1 = '+x
  case 56:return (x+1)+' − 1 = '+x+', and '+(x+1)+' is Fibonacci number '+n+'.'
+ case 57:return '3 × '+n+' + 2 = '+x
+ case 58:return '4 × '+n+' = '+x
+ case 59:{let t=[n];while(t.at(-1)%2===0)t.push(t.at(-1)/2);return t.length>1?t.join(' → '):n+' is already odd.'}
+ case 60:return 'A polygon with '+(n+3)+' sides has '+(n+3)+' × '+n+' / 2 = '+x+' diagonals.'
+ case 61:{let w=Math.floor(x/2);return n+(n===1?' square fits':' squares fit')+' inside '+w+' × '+(x-w)+', and '+w+' + '+(x-w)+' = '+x+'.'}
+ case 62:{let t=[];for(let u=1;3*u<=n;u++)for(let v=u;u+2*v<=n;v++)if(u+v>n-u-v)t.push(u+'-'+v+'-'+(n-u-v));return 'Perimeter '+n+' allows '+(t.length>12?t.length+' triangles, such as '+t.slice(-6).join(', '):t.join(', '))+'.'}
  }
 }
 

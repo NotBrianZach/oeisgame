@@ -25,7 +25,7 @@ ok('every scholar opens with eight, three of them their own',()=>each((j,t)=>{
 }))
 ok('every scholar has something left to draft at every tier',()=>each((j,t)=>{
  const s=start(j,t),left=draftPool().filter(i=>!s.patterns.includes(i)).length
- assert.ok(left>=(t?6:3),scholars[j][0]+' at tier '+t+' can draft only '+left)
+ assert.ok(left>=6,scholars[j][0]+' at tier '+t+' can draft only '+left)
 }))
 ok('a whole run never offers another scholar\\'s sequence, even one just cast',()=>each((j,t)=>{
  const s=start(j,t),theirs=seqs.map((_,i)=>i).filter(i=>foreign(i,j)&&seqGrade[i]<=t)

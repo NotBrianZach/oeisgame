@@ -4843,5 +4843,515 @@
     }
    }
   ]
+ },
+ {
+  "id": "oeis-threes-plus-two",
+  "name": "Threes plus two (A016789)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-threes-plus-two",
+   "label": "Threes plus two",
+   "hint": "counting threes plus two sequence a(n) = 3n + 2",
+   "match": "^Threes plus two\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A016789; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-threes-plus-two-name-from-terms",
+    "statement": "Recognise Threes plus two from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-threes-plus-two-extend-by-the-rule",
+    "statement": "Extend Threes plus two by one term from a(n) = 3n + 2, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-threes-plus-two-rule",
+    "conceptId": "oeis-threes-plus-two",
+    "statement": "Start at 2 and add 3 at each step. Written as a rule: a(n) = 3n + 2. The sequence begins 2, 5, 8.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Threes plus two begins 2, 5, 8. Find the term at position 3.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 5, 8 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 2 and add 3 at each step. Check it against the start: 2, 5, 8 is what a(n) = 3n + 2 produces from position 0."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 3. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Share 11 objects among groups of three. Three groups fill and 2 objects are left over."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 11. No square ever appears here. A square leaves remainder 0 or 1 when divided by three."
+      }
+     ],
+     "answer": "11"
+    }
+   },
+   {
+    "id": "oeis-threes-plus-two-connection",
+    "conceptId": "oeis-threes-plus-two",
+    "statement": "No square ever appears here. A square leaves remainder 0 or 1 when divided by three. That is what ties Threes plus two to Threes plus one (A016777), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Threes plus two and Threes plus one share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 5, 8 and 1, 4, 7, 10, 13. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Threes plus two is a(n) = 3n + 2. Threes plus one begins 1, 4, 7, 10, 13."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "No square ever appears here. A square leaves remainder 0 or 1 when divided by three."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Threes plus two and Threes plus one agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 3n + 2 rather than on the terms matching."
+      }
+     ],
+     "answer": "Threes plus two relates to Threes plus one (A016777) through a(n) = 3n + 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-fours",
+  "name": "Fours (A008586)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-fours",
+   "label": "Fours",
+   "hint": "counting fours sequence a(n) = 4n",
+   "match": "^Fours\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A008586; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-fours-name-from-terms",
+    "statement": "Recognise Fours from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-fours-extend-by-the-rule",
+    "statement": "Extend Fours by one term from a(n) = 4n, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-fours-rule",
+    "conceptId": "oeis-fours",
+    "statement": "Start at 4 and add 4 at each step. Written as a rule: a(n) = 4n. The sequence begins 4, 8, 12.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Fours begins 4, 8, 12. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 4, 8, 12 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Start at 4 and add 4 at each step. Check it against the start: 4, 8, 12 is what a(n) = 4n produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Five cars have 20 wheels. One more car brings the total to 24."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 16. Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too."
+      }
+     ],
+     "answer": "16"
+    }
+   },
+   {
+    "id": "oeis-fours-connection",
+    "conceptId": "oeis-fours",
+    "statement": "Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too. That is what ties Fours to Evens (A005843), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Fours and Evens share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 4, 8, 12 and 2, 4, 6, 8, 10. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Fours is a(n) = 4n. Evens begins 2, 4, 6, 8, 10."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Only the last two digits decide it. 316 ends in 16, a multiple of four, so 316 is one too."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Fours and Evens agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = 4n rather than on the terms matching."
+      }
+     ],
+     "answer": "Fours relates to Evens (A005843) through a(n) = 4n."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-odd-parts",
+  "name": "Odd parts (A000265)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-odd-parts",
+   "label": "Odd parts",
+   "hint": "factors odd parts sequence n = 2ᵏ × a(n), with a(n) odd",
+   "match": "^Odd parts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000265; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-odd-parts-name-from-terms",
+    "statement": "Recognise Odd parts from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-odd-parts-extend-by-the-rule",
+    "statement": "Extend Odd parts by one term from n = 2ᵏ × a(n), with a(n) odd, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-odd-parts-rule",
+    "conceptId": "oeis-odd-parts",
+    "statement": "Halve each counting number until the result is odd. Written as a rule: n = 2ᵏ × a(n), with a(n) odd. The sequence begins 1, 1, 3.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Odd parts begins 1, 1, 3. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 3 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Halve each counting number until the result is odd. Check it against the start: 1, 1, 3 is what n = 2ᵏ × a(n), with a(n) odd produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Twelve halves to 6 and then 3, so its odd part is 3. Seven is already odd and stays 7."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 1. Every counting number is a power of two times its odd part, in exactly one way."
+      }
+     ],
+     "answer": "1"
+    }
+   },
+   {
+    "id": "oeis-odd-parts-connection",
+    "conceptId": "oeis-odd-parts",
+    "statement": "Every counting number is a power of two times its odd part, in exactly one way. That is what ties Odd parts to Odds (A005408), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Odd parts and Odds share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 3 and 1, 3, 5, 7, 9. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Odd parts is n = 2ᵏ × a(n), with a(n) odd. Odds begins 1, 3, 5, 7, 9."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Every counting number is a power of two times its odd part, in exactly one way."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Odd parts and Odds agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on n = 2ᵏ × a(n), with a(n) odd rather than on the terms matching."
+      }
+     ],
+     "answer": "Odd parts relates to Odds (A005408) through n = 2ᵏ × a(n), with a(n) odd."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-polygon-diagonals",
+  "name": "Polygon diagonals (A000096)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-polygon-diagonals",
+   "label": "Polygon diagonals",
+   "hint": "geometry polygon diagonals sequence a(n) = n(n + 3) / 2",
+   "match": "^Polygon diagonals\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A000096; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-polygon-diagonals-name-from-terms",
+    "statement": "Recognise Polygon diagonals from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-polygon-diagonals-extend-by-the-rule",
+    "statement": "Extend Polygon diagonals by one term from a(n) = n(n + 3) / 2, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-polygon-diagonals-rule",
+    "conceptId": "oeis-polygon-diagonals",
+    "statement": "Count the diagonals of a square, a pentagon, a hexagon and so on. Written as a rule: a(n) = n(n + 3) / 2. The sequence begins 2, 5, 9.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Polygon diagonals begins 2, 5, 9. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 5, 9 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the diagonals of a square, a pentagon, a hexagon and so on. Check it against the start: 2, 5, 9 is what a(n) = n(n + 3) / 2 produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "A square has 2 diagonals and a pentagon has 5. A hexagon has 6 corners with 3 diagonals each. Halving 18 gives 9."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 14. Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends."
+      }
+     ],
+     "answer": "14"
+    }
+   },
+   {
+    "id": "oeis-polygon-diagonals-connection",
+    "conceptId": "oeis-polygon-diagonals",
+    "statement": "Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends. That is what ties Polygon diagonals to Triangular (A000217), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Polygon diagonals and Triangular share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 5, 9 and 1, 3, 6, 10, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Polygon diagonals is a(n) = n(n + 3) / 2. Triangular begins 1, 3, 6, 10, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "Each corner joins to every corner except itself and its two neighbors. Halve the total because each diagonal has two ends."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Polygon diagonals and Triangular agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = n(n + 3) / 2 rather than on the terms matching."
+      }
+     ],
+     "answer": "Polygon diagonals relates to Triangular (A000217) through a(n) = n(n + 3) / 2."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-snug-borders",
+  "name": "Snug borders (A027434)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-snug-borders",
+   "label": "Snug borders",
+   "hint": "geometry snug borders sequence a(n) = ⌈2√n⌉",
+   "match": "^Snug borders\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A027434; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-snug-borders-name-from-terms",
+    "statement": "Recognise Snug borders from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-snug-borders-extend-by-the-rule",
+    "statement": "Extend Snug borders by one term from a(n) = ⌈2√n⌉, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-snug-borders-rule",
+    "conceptId": "oeis-snug-borders",
+    "statement": "Pack unit squares into a shape with the shortest border. Record half of that border. Written as a rule: a(n) = ⌈2√n⌉. The sequence begins 2, 3, 4.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Snug borders begins 2, 3, 4. Find the term at position 4.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 2, 3, 4 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Pack unit squares into a shape with the shortest border. Record half of that border. Check it against the start: 2, 3, 4 is what a(n) = ⌈2√n⌉ produces from position 1."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 4. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Six squares fit in a 2 × 3 block. Its border is 10, so half the border is 5. A row of six would need 14."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 4. The best shape stays as close to a square as it can."
+      }
+     ],
+     "answer": "4"
+    }
+   },
+   {
+    "id": "oeis-snug-borders-connection",
+    "conceptId": "oeis-snug-borders",
+    "statement": "The best shape stays as close to a square as it can. That is what ties Snug borders to Squares (A000290), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Snug borders and Squares share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 2, 3, 4 and 1, 4, 9, 16, 25. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Snug borders is a(n) = ⌈2√n⌉. Squares begins 1, 4, 9, 16, 25."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The best shape stays as close to a square as it can."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Snug borders and Squares agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on a(n) = ⌈2√n⌉ rather than on the terms matching."
+      }
+     ],
+     "answer": "Snug borders relates to Squares (A000290) through a(n) = ⌈2√n⌉."
+    }
+   }
+  ]
+ },
+ {
+  "id": "oeis-triangle-counts",
+  "name": "Triangle counts (A005044)",
+  "subjectId": "functions",
+  "scope": {
+   "id": "oeis-triangle-counts",
+   "label": "Triangle counts",
+   "hint": "geometry triangle counts sequence sides a ≤ b ≤ c with a + b > c",
+   "match": "^Triangle counts\\b"
+  },
+  "fidelity": "guided",
+  "caveat": "Membership is decided by the sequence's name, and more than one OEIS entry can carry it. This node is A005044; a match on the name alone does not establish that.",
+  "objectives": [
+   {
+    "id": "oeis-triangle-counts-name-from-terms",
+    "statement": "Recognise Triangle counts from a consecutive stretch of its terms, and say which rule produced them.",
+    "taskKinds": [
+     "state"
+    ]
+   },
+   {
+    "id": "oeis-triangle-counts-extend-by-the-rule",
+    "statement": "Extend Triangle counts by one term from Sides a ≤ b ≤ c with a + b > c, without looking the sequence up.",
+    "taskKinds": [
+     "evaluate"
+    ]
+   }
+  ],
+  "knowledgePoints": [
+   {
+    "id": "oeis-triangle-counts-rule",
+    "conceptId": "oeis-triangle-counts",
+    "statement": "Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5. Written as a rule: Sides a ≤ b ≤ c with a + b > c. The sequence begins 1, 1, 2.",
+    "position": 1,
+    "workedExample": {
+     "problem": "Triangle counts begins 1, 1, 2. Find the term at position 8.",
+     "subgoals": [
+      {
+       "label": "Read the rule off the opening terms",
+       "socratic": "You have 1, 1, 2 in front of you and nothing else. Look at what separates each term from the next: what would have to be true of that step, every time, for this list to keep going the way it does?",
+       "detail": "Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5. Check it against the start: 1, 1, 2 is what Sides a ≤ b ≤ c with a + b > c produces from position 5."
+      },
+      {
+       "label": "Work the rule on a case you can picture",
+       "socratic": "You have a rule now, and the question stops at position 8. What does the rule hand you there, and which earlier terms did you have to settle first to get it?",
+       "detail": "Perimeter 9 allows 1-4-4, 2-3-4 and 3-3-3, so the count is 3. Perimeter 10 allows only 2-4-4 and 3-3-4."
+      },
+      {
+       "label": "Say what the rule bought",
+       "socratic": "You reached that term. Count what you actually computed on the way: did every earlier term have to pass through your hands, or only some of them — and what does that say about having a rule rather than a list?",
+       "detail": "The answer is 1. The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles."
+      }
+     ],
+     "answer": "1"
+    }
+   },
+   {
+    "id": "oeis-triangle-counts-connection",
+    "conceptId": "oeis-triangle-counts",
+    "statement": "The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles. That is what ties Triangle counts to Threes (A008585), and it is a claim about the two rules rather than a coincidence in the terms.",
+    "position": 2,
+    "workedExample": {
+     "problem": "Triangle counts and Threes share structure. State what crosses between them and what does not.",
+     "subgoals": [
+      {
+       "label": "Name the two rules side by side",
+       "socratic": "Put the two openings one above the other: 1, 1, 2 and 3, 6, 9, 12, 15. Before deciding what connects them, what is different about the way each one is produced?",
+       "detail": "Triangle counts is Sides a ≤ b ≤ c with a + b > c. Threes begins 3, 6, 9, 12, 15."
+      },
+      {
+       "label": "Find the step that carries one into the other",
+       "socratic": "Something you can do to one of these two lists turns it into the other. What would you try first, and what is it in the terms that suggests it rather than something else?",
+       "detail": "The two shorter sides must reach past the longest one. This is why a larger perimeter can allow fewer triangles."
+      },
+      {
+       "label": "Say where the correspondence stops",
+       "socratic": "Suppose Triangle counts and Threes agreed on their first six terms exactly. Would that settle the connection between them? If not, what would you need in its place?",
+       "detail": "Sharing terms is not sharing a rule. Agreement on the opening of a sequence is evidence for a connection and never a proof of one, and the claim above rests on Sides a ≤ b ≤ c with a + b > c rather than on the terms matching."
+      }
+     ],
+     "answer": "Triangle counts relates to Threes (A008585) through Sides a ≤ b ≤ c with a + b > c."
+    }
+   }
+  ]
  }
 ]

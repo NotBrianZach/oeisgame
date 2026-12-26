@@ -20,10 +20,10 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 
 | Complexity | Sequences | Adds | Interface |
 | --- | ---: | --- | --- |
-| Elementary | 17 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
-| **High school** (default) | 36 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
-| College | 49 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
-| Doctorate | 57 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
+| Elementary | 23 | Numbers casts, Shift and Double | Six-card hand. No transform bar, index bar or Atlas |
+| **High school** (default) | 42 | Δ Transform and eight recipes | Seven-card hand. No index bar or Atlas |
+| College | 55 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
+| Doctorate | 63 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception, and the start menu says so.
 
@@ -41,7 +41,7 @@ Column 0 is never an elite and always continues into column 0, so ignoring the m
 
 **Lesson** in the start menu narrows the catalogue to the sequences a particular lesson covers. Complexity still decides which mechanics exist; a lesson decides what they operate on, so it is always a subset of its tier — the picker lists nothing the run would then refuse to show, and lowering the complexity prunes picks the new tier cannot reach.
 
-Each selection has a code — one character of complexity, then the set as a base-36 bit field — of fixed width, so a mistyped code is refused rather than decoded as a different lesson. The width tracks the catalogue (13 characters at fifty-seven sequences), which means a code made against an older build is refused too: its bits meant different sequences. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
+Each selection has a code — one character of complexity, then the set as a base-36 bit field — of fixed width, so a mistyped code is refused rather than decoded as a different lesson. The width tracks the catalogue (14 characters at sixty-three sequences), which means a code made against an older build is refused too: its bits meant different sequences. At least eight sequences are required: below that a floor goal stops being meetable, which would read as a permanent attack penalty rather than as a mistake.
 
 ## Sharing a result
 
@@ -91,13 +91,13 @@ Each scholar has sequences no other scholar can equip or draft. Five are common 
 
 | Scholar | Own sequences | Elementary | High school | College | Doctorate |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Arithmetician | Primes, powers, divisors and remainders | 6 | 10 | 16 | 18 |
+| Arithmetician | Primes, powers, divisors and remainders | 9 | 13 | 19 | 21 |
 | Analyst | Recurrences, counting problems and self-description | – | 10 | 16 | 19 |
-| Geometer | Shapes, solids, dissections and lattice paths | 6 | 11 | 12 | 15 |
+| Geometer | Shapes, solids, dissections and lattice paths | 9 | 14 | 15 | 18 |
 
 A run opens with the five common sequences and three of its scholar's own. Rewards and the ninth-sequence preparation draw only from the same pool. Index mode, the Atlas, the Codex and the one trial per battle still reach the whole catalogue.
 
-That leaves at least three sequences to draft at Elementary and seven at High school. A scholar who has learned them all is offered Vitality instead. A lesson replaces these pools: every scholar draws on the sequences the lesson lists. Runs saved before this change keep the full catalogue until they end.
+That leaves six sequences to draft at Elementary and at least seven at High school. A scholar who has learned them all is offered Vitality instead. A lesson replaces these pools: every scholar draws on the sequences the lesson lists. Runs saved before this change keep the full catalogue until they end.
 
 ## Difficulty and progression
 

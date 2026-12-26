@@ -112,7 +112,14 @@ const seqs=[
  ['Perrin','001608',grow([3,0,2],50,(a,n)=>a[n-2]+a[n-3]).slice(2),3,3,'Start with 3, 0, 2. Skip the newest term and add the two before it.'],
  ['Narayana’s cows','000930',grow([1,1,1],50,(a,n)=>a[n-1]+a[n-3]),3,3,'Start with 1, 1, 1. Add the last term to the one three places back.'],
  ['Powers plus one','000051',first(30,n=>2**n+1),5,2,'Add one to each power of two.'],
- ['Fibonacci less one','000071',grow([1,2],36,(a,n)=>a[n-1]+a[n-2]+1),3,3,'Subtract one from each Fibonacci number.']
+ ['Fibonacci less one','000071',grow([1,2],36,(a,n)=>a[n-1]+a[n-2]+1),3,3,'Subtract one from each Fibonacci number.'],
+ // Second Elementary batch: three more each for the two scholars who play there.
+ ['Threes plus two','016789',first(27,n=>3*n+2),4,2,'Start at 2 and add 3 at each step.'],
+ ['Fours','008586',range(27,n=>4*n),2,5,'Start at 4 and add 4 at each step.'],
+ ['Odd parts','000265',range(60,n=>{while(n%2===0)n/=2;return n}),3,2,'Halve each counting number until the result is odd.'],
+ ['Polygon diagonals','000096',range(12,n=>n*(n+3)/2),4,3,'Count the diagonals of a square, a pentagon, a hexagon and so on.'],
+ ['Snug borders','027434',range(60,n=>Math.ceil(2*Math.sqrt(n))),2,3,'Pack unit squares into a shape with the shortest border. Record half of that border.'],
+ ['Triangle counts','005044',Array.from({length:50},(_,k)=>k+5).map(n=>Math.round(n*n/12)-Math.floor(n/4)*Math.floor((n+2)/4)),3,3,'Count the triangles with whole-number sides and a given perimeter. Start at perimeter 5.']
 ]
 // The one sequence the engine names rather than plays.
 //
@@ -264,7 +271,13 @@ const abilities=[
  ['Prime witness','Weaken by 2 and add 1 damage to your next cast.',()=>({weak:2,echo:1})],
  ['Growing herd','Draw 1 and earn 2 gold.',()=>({draw:1,gold:2})],
  ['End bits','Apply 2 burn and add 2 damage to your next cast.',()=>({burn:2,echo:2})],
- ['Running tally','Bank 4 block and gain a Shift.',()=>({bank:4,shift:1})]
+ ['Running tally','Bank 4 block and gain a Shift.',()=>({bank:4,shift:1})],
+ ['Two left over','Next cast gains 2 damage and 2 block.',()=>({echo:2,guard:2})],
+ ['Four square','Gain 4 block and weaken by 1.',()=>({block:4,weak:1})],
+ ['Halve again','Apply 2 burn and gain a Double.',()=>({burn:2,double:1})],
+ ['Cross-brace','Gain 1 block per card and draw 1.',n=>({block:n,draw:1})],
+ ['Tight fit','Bank 3 block and reflect up to 3 blocked damage.',()=>({bank:3,reflect:3})],
+ ['Three sides','Weaken by 1 and draw 1. With exactly three cards, draw 2 instead.',n=>({weak:1,draw:n===3?2:1})]
 ]
 function effects(cards,hits){
  let result={}
@@ -474,7 +487,7 @@ const transforms=[
  ['÷','Neighbor ratios','Divide each value after the first by the one before it.',a=>a.slice(1).map((x,i)=>x/a[i])]
 ]
 const scholars=[
- ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage and pierce armor.',1],
+ ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage, gain 3 block and pierce armor.',1],
  ['Analyst','Chain rule','Start with two extra transforms per fight. Each transformed cast draws a card and banks 3 block.',6],
  ['Geometer','Tessellation','Play a shape such as Squares or Triangular to gain 4 block and reflect up to 4 blocked damage.',7]
 ]
@@ -739,7 +752,16 @@ const links=[
  [53,1,-1,[],'When p is prime, p divides the Perrin number at position p. Position 7 holds 7 and position 11 holds 22.','draw',2],
  [54,0,-1,[],'Fibonacci adds the term two places back. Narayana’s cows wait one year longer and add the term three places back.','guard',6],
  [2,55,7,[1,2,4,8],'Add one to a power of two. Above 2, its binary form has a 1 at each end and zeros between.','burn',5],
- [0,56,6,[2,3,5,8],'Subtract one from a Fibonacci number. The result is a running total of the Fibonacci numbers.','bank',6]
+ [0,56,6,[2,3,5,8],'Subtract one from a Fibonacci number. The result is a running total of the Fibonacci numbers.','bank',6],
+ [44,57,7,[1,4,7,10],'Add one to a number that leaves remainder 1 on division by three. The remainder becomes 2.','echo',5],
+ [57,43,7,[2,5,8,11],'Add one to a number that leaves remainder 2 on division by three. The leftover pair becomes a full group.','weak',4],
+ [4,58,5,[2,4,6,8],'Doubling an even number gives a multiple of four.','guard',6],
+ [59,5,-1,[],'Halving stops at an odd number, so every odd part is odd. An odd number is already its own odd part.','draw',2],
+ [59,2,-1,[],'The odd part of a power of two is 1. For example, 8 halves to 4, 2 and then 1.','burn',4],
+ [7,60,6,[3,6,10,15],'A polygon’s diagonal count is always one less than a triangular number. A hexagon has 9 = 10 − 1.','reflect',5],
+ [61,6,-1,[],'A square number of tiles fits most snugly as a square. Nine tiles form a 3 × 3 block with half-border 6.','reflect',5],
+ [61,46,-1,[],'Quarter-squares ask for the most area inside a border. Snug borders ask for the least border around an area.','bank',6],
+ [62,43,-1,[],'A perimeter allows a triangle with three equal whole-number sides exactly when it is a multiple of three.','heal',2]
 ]
 function chooseIdentity(hits,source){
  let prior=state.lastHits||[],found=[]
@@ -757,9 +779,11 @@ function addMath(m,cards,source=[]){
  let s=state,a=m.nums,n=a.length,lo=a[0],hi=a[n-1],notes=m.notes=[],fx=m.fx
  const give=(k,v)=>fx[k]=(fx[k]||0)+v
  let common=gcd(lo,hi)
- if(s.job===0&&common===1){m.dmg+=3;fx.pierce=1;notes.push('Coprime strike · +3 damage and pierce')}
+ // The block is what keeps this scholar level on Master. In balance.cjs, raising
+ // the damage to 5 instead changed almost nothing: they were running out of health.
+ if(s.job===0&&common===1){m.dmg+=3;m.block+=3;fx.pierce=1;notes.push('Coprime strike · +3 damage, +3 block and pierce')}
  if(s.job===1&&m.trans){give('draw',1);give('bank',3);notes.push('Chain rule · Draw 1 and bank 3')}
- if(s.job===2&&m.hits.some(i=>[6,7,9,11,20,21,22,23,46,47,48].includes(i))){m.block+=4;give('reflect',4);notes.push('Tessellation · +4 block and 4 reflect')}
+ if(s.job===2&&m.hits.some(i=>[6,7,9,11,20,21,22,23,46,47,48,60,61,62].includes(i))){m.block+=4;give('reflect',4);notes.push('Tessellation · +4 block and 4 reflect')}
  if(has('euclid')&&common>1){give('bank',5);notes.push('Euclid · GCD '+common)}
  if(has('gauss')&&new Set(a.map(x=>x%7)).size<n){give('weak',3);notes.push('Gauss · Equal residues')}
  if(has('cantor')&&[3,6].includes(n)){give('burn',2);give('shift',1);notes.push('Cantor · '+n+' terms')}
@@ -939,13 +963,13 @@ const levels={
 // Master. Saves made before complexity existed default to College, which is
 // exactly the old behaviour.
 const grades=[
- ['Elementary','Count, add and spot shapes. One way to cast, a six-card hand and seventeen sequences.'],
- ['High school','Adds \u0394 Transform, algebra and solid shapes. Thirty-six sequences.'],
- ['College','Adds Index mode, the Link Atlas and every specialization. Forty-nine sequences.'],
+ ['Elementary','Count, add and spot shapes. One way to cast, a six-card hand and twenty-three sequences.'],
+ ['High school','Adds \u0394 Transform, algebra and solid shapes. Forty-two sequences.'],
+ ['College','Adds Index mode, the Link Atlas and every specialization. Fifty-five sequences.'],
  ['Doctorate','The whole catalogue, including self-referential and sieve sequences, and no worked hints.']
 ]
 // One rating per entry, aligned by index with the table it grades.
-const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1,3,3,2,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+const seqGrade=[0,0,0,0,0,0,0,0,1,1,0,0,1,1,2,2,3,2,1,1,1,0,1,1,3,3,2,2,3,2,1,2,2,2,2,2,3,2,3,1,3,3,2,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0]
 const opGrade=[1,1,1,1,2,1,1,1,1,2,2,2]
 const goalGrade=[0,0,1,2,0,0,2,0,0,0,0,0]
 const perkGrade=[0,0,1,1,0,0,0,0,2,2,0,0]
@@ -1005,11 +1029,11 @@ const seqPool=(t=grade())=>{
 // at every tier its scholar can play. `school-test` holds that floor.
 const schools=[
  // Primes, powers, divisors and sieves.
- [1,2,10,24,26,27,28,29,30,31,32,35,43,44,45,49,50,51],
+ [1,2,10,24,26,27,28,29,30,31,32,35,43,44,45,49,50,51,57,58,59],
  // Recurrences, counting problems and sequences that describe themselves.
  [8,12,13,14,15,16,17,18,19,33,34,36,37,40,52,53,54,55,56],
  // Shapes, solids, dissections and lattice paths.
- [7,46,11,9,20,21,22,23,25,38,39,41,42,47,48]
+ [7,46,11,9,20,21,22,23,25,38,39,41,42,47,48,60,61,62]
 ]
 const schoolOf=i=>schools.findIndex(set=>set.includes(i))
 // What a scholar may equip or draft. No scholar means the whole tier, which is
