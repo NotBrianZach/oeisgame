@@ -487,7 +487,7 @@ const transforms=[
  ['÷','Neighbor ratios','Divide each value after the first by the one before it.',a=>a.slice(1).map((x,i)=>x/a[i])]
 ]
 const scholars=[
- ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage, gain 3 block and pierce armor.',1],
+ ['Arithmetician','Coprime strike','When the smallest and largest values share no factor above 1, deal 3 extra damage, gain 3 block (2 at Elementary) and pierce armor.',1],
  ['Analyst','Chain rule','Start with two extra transforms per fight. Each transformed cast draws a card and banks 3 block.',6],
  ['Geometer','Tessellation','Play a shape such as Squares or Triangular to gain 4 block and reflect up to 4 blocked damage.',7]
 ]
@@ -781,7 +781,8 @@ function addMath(m,cards,source=[]){
  let common=gcd(lo,hi)
  // The block is what keeps this scholar level on Master. In balance.cjs, raising
  // the damage to 5 instead changed almost nothing: they were running out of health.
- if(s.job===0&&common===1){m.dmg+=3;m.block+=3;fx.pierce=1;notes.push('Coprime strike · +3 damage, +3 block and pierce')}
+ // Elementary gets 2, because 3 put them far ahead of the Geometer there.
+ if(s.job===0&&common===1){let b=allows(1)?3:2;m.dmg+=3;m.block+=b;fx.pierce=1;notes.push('Coprime strike · +3 damage, +'+b+' block and pierce')}
  if(s.job===1&&m.trans){give('draw',1);give('bank',3);notes.push('Chain rule · Draw 1 and bank 3')}
  if(s.job===2&&m.hits.some(i=>[6,7,9,11,20,21,22,23,46,47,48,60,61,62].includes(i))){m.block+=4;give('reflect',4);notes.push('Tessellation · +4 block and 4 reflect')}
  if(has('euclid')&&common>1){give('bank',5);notes.push('Euclid · GCD '+common)}
