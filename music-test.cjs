@@ -17,7 +17,7 @@ class Context{
  decodeAudioData(url){return {url,duration:32}}
 }
 const ctx=vm.createContext({document:dom,window:dom,location:{protocol:'https:'},AudioContext:Context,
- game:{querySelector:()=>({})},modal:{},save:noop,popup:noop,btn:noop,head:noop,settings:noop,
+ game:{querySelector:()=>({})},modal:{},save:noop,popup:noop,btn:noop,refreshHead:noop,settings:noop,
  fetch(url){
   requests.push(url)
   assert(fs.statSync('game/'+url).size>50000)
