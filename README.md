@@ -14,6 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory game
 
 Visit [localhost:8000](http://localhost:8000/). The game runs entirely in the browser. Progress is saved in local storage for that browser and origin. Use the same address and port to resume your run.
 
+The game opens on three saves, with Settings and the game guide below them. Each save has its own run, unlocks and records; sound settings are shared. Select the game's name in the header, or **Settings → Saved games**, to return there. A run from before there were three is Save 1. `game/startscreen.js` and `game/startscreen.css` are the same files in every game on aireadalong.com/games, so change them in all of them together.
+
 ## Complexity
 
 Complexity decides which mechanics exist and how much of the interface is drawn. It is independent of difficulty: any complexity can be played on any of the four difficulty modes.
