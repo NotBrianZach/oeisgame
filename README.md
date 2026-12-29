@@ -27,6 +27,8 @@ Complexity decides which mechanics exist and how much of the interface is drawn.
 | College | 59 | Index mode, the Link Atlas, the four remaining recipes | The full interface |
 | Doctorate | 70 | Self-referential and sieve sequences, Tetranacci and the Fibonacci powers | The full interface, with worked goal hints withheld |
 
+A transform can cast a sequence you have not equipped, but never one above your complexity or outside your lesson.
+
 Enemy health and attack scale with complexity, so a narrow catalogue is a smaller game rather than a harder one. Elementary on Master is the exception: it has the lowest simulated win rate of any complexity there, and the start menu says so.
 
 A save written before complexity existed keeps College rules, which is exactly the previous behaviour.
@@ -236,9 +238,9 @@ Every rung can be won. This is the share of runs the strongest built-in policy w
 
 | Rung | 0 | 1 | 5 | 10 | 15 | 16 | 17 | 18 | 19 | 20 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wins | 87% | 75% | 63% | 53% | 16% | 14% | 11% | 9% | 9% | 8% |
+| Wins | 93% | 88% | 71% | 53% | 20% | 19% | 14% | 7% | 7% | 7% |
 
-Rung 20 falls to 3.5% at High school and 4.1% at Doctorate. Rung 19 adds almost nothing for this policy, which already avoids repeating spells. The harness is a greedy bot and not a human proxy, and it always walks column 0, which is why rung 9 is invisible to it.
+Rung 20 falls to 3.1% at High school and 5.6% at Doctorate. Rungs 16, 19 and 20 add almost nothing for this policy. The harness is a greedy bot and not a human proxy. It reads the map and picks its road by health, taking elites when it can afford them, so it now meets the ones rung 9 adds. Reproduce a column with `TIER=2 ASC=20 POLICY=adapt TALENTS=1 node balance.cjs 540 master`.
 
 ## Music
 
@@ -303,7 +305,7 @@ Run a reproducible comparison with 75 seeds for each policy and mode.
 TALENTS=1 node balance.cjs 75 study normal hard master
 ```
 
-Set `TIER=0..3` to measure one complexity; the default is College. The three policies prioritize immediate damage, balance damage with block, or also consider counters, effects and transformations. Each takes the regular path, rests at trials and picks relic rewards. Specialization choices alternate by seed. The output tracks wins, deaths, turns, damage per visited floor and boss results. These are simulated policies with limited choices, so human win rates may differ. Omit `TALENTS` to measure the effect of skipping upgrades. Use `node sim.cjs` for the earlier five-floor route.
+Set `TIER=0..3` to measure one complexity; the default is College. The three policies prioritize immediate damage, balance damage with block, or also consider counters, effects and transformations. Each plans its road through the map by health, stopping where it helps and fighting elites when it can afford them. Set `ROUTE=safe` for the earlier bot, which avoids elites. Set `POLICY` to run only one of them. Each rests at trials and picks relic rewards. Specialization choices alternate by seed. The output tracks wins, deaths, turns, damage per visited floor and boss results. These are simulated policies with limited choices, so human win rates may differ. Omit `TALENTS` to measure the effect of skipping upgrades. Use `node sim.cjs` for the earlier five-floor route.
 
 ## Design notes
 

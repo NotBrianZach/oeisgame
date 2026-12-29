@@ -62,6 +62,29 @@ T('a gated tier can never reach a gated mechanic',()=>{
  }
 })
 
+T('a transform never lands on a sequence above the tier or outside the lesson',()=>{
+ const taught=[0,1,2,3,4,5,6,7,8]
+ for(const t of [1,2,3])for(const lesson of [null,taught]){
+  let seen=0,refused=0
+  for(let seed=1;seed<=40;seed++){
+   const s=start(t,'normal',seed*7919)
+   if(lesson)s.lesson=lesson
+   for(const n of [2,3,4]){
+    const cards=visibleHand().slice(0,n),a=cards.map(c=>c.v).sort((x,y)=>x-y),casts=s.casts
+    for(const m of transformChoices(cards)){seen++;assert.ok(inPool(m.trans.target),seqs[m.trans.target][0]+' offered at tier '+t)}
+    // Asked for by name, it is refused as well.
+    for(const op of opPool())for(const target of matches(transforms[op][3](a)).keys())if(!inPool(target)){
+     refused++
+     assert.equal(castPreview(cards,{op,target}),null)
+     cast(cards.map(c=>c.id),{op,target});assert.equal(s.casts,casts,'a refused transform spent a cast')
+    }
+   }
+  }
+  assert.ok(seen>0,'no transforms offered at tier '+t)
+  if(t<3||lesson)assert.ok(refused>0,'nothing out of reach was tried at tier '+t)
+ }
+})
+
 T('no out-of-tier content reaches the player',()=>{
  for(let t=0;t<grades.length;t++){
   const s=start(t)
