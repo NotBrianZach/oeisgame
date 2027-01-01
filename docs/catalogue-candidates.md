@@ -191,6 +191,11 @@ which is the six new Atlas links doing what they were added for.
 
 ### A gate that the catalogue growth exposed rather than caused
 
+> **Since closed.** `castPreview` now refuses a target outside `inPool`, so a
+> transform stays inside the complexity and the lesson. Over 40 paired seeds per
+> cell the best policy went from 23 to 28 wins on Master at High school and from
+> 31 to 30 at College, so no coefficient changed. The original finding follows.
+
 High school's pool is also unchanged, yet High school moved and Elementary did
 not. The difference is Transform, which Elementary does not have:
 `transformChoices` takes its target from `matches(out).keys()` — **the whole
